@@ -811,3 +811,5 @@ main > .zones:last-child { border-bottom: 0; border-top: 1px solid var(--ink); }
   .overview, .uses { order: 2; }
   .parts { order: 3; }
 }
+.ep-frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--ink); margin-bottom: 0.55rem; display: block; background: var(--ink); }
+.ep a[data-play] img { cursor: pointer; }

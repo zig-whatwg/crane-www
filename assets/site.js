@@ -112,6 +112,25 @@
     slot.querySelector("svg")?.replaceWith(frame);
   }
 
+  // Crane Weekly plays on the page: a click swaps the cover for the episode (privacy-enhanced embed).
+  for (const link of document.querySelectorAll("a[data-play]")) {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const id = link.dataset.play;
+      const frame = Object.assign(document.createElement("iframe"), {
+        src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
+        title: link.querySelector(".ep-title")?.textContent || "Crane Weekly",
+        allow: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture",
+        allowFullscreen: true,
+      });
+      frame.className = "ep-frame";
+      link.querySelector("img")?.replaceWith(frame);
+      link.removeAttribute("href");
+      frame.focus();
+    });
+  }
+
   // Spec steps and their lines of source light as one row.
   for (const step of document.querySelectorAll(".step")) {
     step.addEventListener("pointerenter", () => step.classList.add("is-active"));

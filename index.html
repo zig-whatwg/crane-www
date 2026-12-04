@@ -13,9 +13,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9bb59b62">
+<link rel="stylesheet" href="assets/site.css?v=544984d9">
 <script>(function(d,q){d.classList.remove("no-js");if(/[?&]still\b/.test(q))d.classList.add("still");var t=/[?&]theme=(light|dark)/.exec(q);if(t)d.dataset.theme=t[1];if(!/[?&]still\b/.test(q)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("js-draw")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=9bb59b62" defer></script>
+<script src="assets/site.js?v=544984d9" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,22 +48,11 @@
       <div class="install" id="install">
         <div class="install-head">
           <h2 id="install-title">Install the nightly</h2>
-          <span class="label">Pre-0.1 · <span data-nightly>nightly-2026-12-03</span></span>
+          <span class="label">Pre-0.1 · macOS and Linux · arm64 and x86_64</span>
         </div>
-        <div class="targets" data-targets role="group" aria-label="Platform">
-          <button type="button" value="macos-arm64" aria-pressed="true">macos-arm64</button>
-          <button type="button" value="macos-x86_64" aria-pressed="false">macos-x86_64</button>
-          <button type="button" value="linux-x86_64" aria-pressed="false">linux-x86_64</button>
-          <button type="button" value="linux-arm64" aria-pressed="false">linux-arm64</button>
-        </div>
-        <div class="cmd"><pre><code>tag=<span data-nightly>nightly-2026-12-03</span> target=<span data-target>macos-arm64</span>
-base=https://github.com/zig-whatwg/crane/releases/download/$tag
-curl -fLO $base/crane-$tag-$target.tar.gz
-curl -fLO $base/SHA256SUMS.txt
-<span data-os="macos">shasum -a 256 -c --ignore-missing SHA256SUMS.txt</span><span data-os="linux" hidden>sha256sum -c --ignore-missing SHA256SUMS.txt</span>
-tar -xzf crane-$tag-$target.tar.gz
-./crane-$tag-$target/bin/crane --version</code></pre></div>
-        <p class="install-note">macOS 13 or newer (Apple silicon, Intel) and Linux with glibc 2.31 or newer (x86_64, arm64), each archive checked against its SHA-256 sums. <a href="get-started/">What is in it, and what next</a> · <a href="https://github.com/zig-whatwg/crane/releases">All releases</a></p>
+        <div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash
+crane-nightly --version</code></pre></div>
+        <p class="install-note">The installer picks the newest nightly for this machine, checks it against its SHA-256 sums, unpacks it into <code>~/.crane/nightly/</code> and links <code>~/.local/bin/crane-nightly</code>. It never touches a release's <code>crane</code>. <a href="get-started/">Options, and what next</a> · <a href="https://github.com/zig-whatwg/crane/blob/main/install">Read the installer</a></p>
       </div>
     </section>
 
@@ -81,18 +70,18 @@ tar -xzf crane-$tag-$target.tar.gz
 
       <article class="use" id="use-cli" aria-labelledby="use-cli-title">
         <h3 id="use-cli-title"><span class="balloon-sm" aria-hidden="true">1</span>From the command line</h3>
-        <p><code>crane</code> is a headless browser daemon. It prints the CDP WebSocket URL, the MCP endpoint and its bearer token, then logs what the page does (navigations, <code>console.*</code>, uncaught errors) until Ctrl-C.</p>
-        <div class="cmd"><pre><code>crane                          <span class="c"># about:blank</span>
-crane https://example.com      <span class="c"># open a page</span>
-crane --help                   <span class="c"># every switch</span></code></pre></div>
+        <p><code>crane-nightly</code> (a release will be <code>crane</code>) is a headless browser daemon. It prints the CDP WebSocket URL, the MCP endpoint and its bearer token, then logs what the page does (navigations, <code>console.*</code>, uncaught errors) until Ctrl-C.</p>
+        <div class="cmd"><pre><code>crane-nightly                          <span class="c"># about:blank</span>
+crane-nightly https://example.com      <span class="c"># open a page</span>
+crane-nightly --help                   <span class="c"># every switch</span></code></pre></div>
         <a class="more" href="get-started/#run">Switches and output</a>
       </article>
 
       <article class="use g-proto" id="use-mcp" aria-labelledby="use-mcp-title">
         <h3 id="use-mcp-title"><span class="balloon-sm" aria-hidden="true">2</span>From an AI agent, over MCP</h3>
         <p>Crane's MCP server has chrome-devtools-mcp's tools, in the browser's own process: no Node, no separate Chrome.</p>
-        <div class="cmd"><pre><code>claude mcp add crane -- crane --mcp</code></pre></div>
-        <div class="cmd"><pre><code>{ <span class="k">"mcpServers"</span>: { <span class="k">"crane"</span>: { <span class="k">"command"</span>: <span class="k">"crane"</span>, <span class="k">"args"</span>: [<span class="k">"--mcp"</span>] } } }</code></pre></div>
+        <div class="cmd"><pre><code>claude mcp add crane -- crane-nightly --mcp</code></pre></div>
+        <div class="cmd"><pre><code>{ <span class="k">"mcpServers"</span>: { <span class="k">"crane"</span>: { <span class="k">"command"</span>: <span class="k">"crane-nightly"</span>, <span class="k">"args"</span>: [<span class="k">"--mcp"</span>] } } }</code></pre></div>
         <a class="more" href="get-started/#agents">HTTP transport, tokens and flags</a>
       </article>
 
@@ -408,7 +397,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
   </div>
   <ol class="episodes" reversed>
     <li class="ep ep-latest">
-      <a href="https://www.youtube.com/watch?v=6I92EVW68qY&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=6I92EVW68qY&amp;list=PLP0yDTwEK-aI" data-play="6I92EVW68qY">
         <img src="assets/weekly/ep06.webp" width="960" height="540" alt="" loading="eager" decoding="async">
         <span class="ep-n">Episode 6</span>
         <span class="ep-title">Audit week</span>
@@ -416,7 +405,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
       </a><p>Nine audits went through the recent work before 0.1, and the gaps they found are closing.</p>
     </li>
     <li class="ep">
-      <a href="https://www.youtube.com/watch?v=gnBaNBQpPug&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=gnBaNBQpPug&amp;list=PLP0yDTwEK-aI" data-play="gnBaNBQpPug">
         <img src="assets/weekly/ep05.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         <span class="ep-n">Episode 5</span>
         <span class="ep-title">Unblocked</span>
@@ -424,7 +413,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
       </a><p>On 22 November, for the first time, no file on the 0.1 worklist blocked.</p>
     </li>
     <li class="ep">
-      <a href="https://www.youtube.com/watch?v=n0LcDh2_oNU&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=n0LcDh2_oNU&amp;list=PLP0yDTwEK-aI" data-play="n0LcDh2_oNU">
         <img src="assets/weekly/ep04.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         <span class="ep-n">Episode 4</span>
         <span class="ep-title">Past 1.9 million</span>
@@ -432,7 +421,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
       </a><p>Crane passes 1.9 million Web Platform Tests subtests.</p>
     </li>
     <li class="ep">
-      <a href="https://www.youtube.com/watch?v=jSwhRgzCNig&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=jSwhRgzCNig&amp;list=PLP0yDTwEK-aI" data-play="jSwhRgzCNig">
         <img src="assets/weekly/ep03.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         <span class="ep-n">Episode 3</span>
         <span class="ep-title">The memory diet</span>
@@ -440,7 +429,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
       </a>
     </li>
     <li class="ep">
-      <a href="https://www.youtube.com/watch?v=f8Pcc0NqjPE&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=f8Pcc0NqjPE&amp;list=PLP0yDTwEK-aI" data-play="f8Pcc0NqjPE">
         <img src="assets/weekly/ep02.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         <span class="ep-n">Episode 2</span>
         <span class="ep-title">Deterministic tests</span>
@@ -448,7 +437,7 @@ crane --help                   <span class="c"># every switch</span></code></pre
       </a>
     </li>
     <li class="ep">
-      <a href="https://www.youtube.com/watch?v=dpp-nEZfR5M&amp;list=PLP0yDTwEK-aI">
+      <a href="https://www.youtube.com/watch?v=dpp-nEZfR5M&amp;list=PLP0yDTwEK-aI" data-play="dpp-nEZfR5M">
         <img src="assets/weekly/ep01.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         <span class="ep-n">Episode 1</span>
         <span class="ep-title">What six weeks built</span>
