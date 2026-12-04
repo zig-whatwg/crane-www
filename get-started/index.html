@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started with Crane</title>
+<meta name="description" content="Download a nightly build of Crane, run it, and connect Playwright, Puppeteer, an AI agent over MCP, or your own Zig or C program.">
+<meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d,q){d.classList.remove("no-js");if(/[?&]still\b/.test(q))d.classList.add("still");var t=/[?&]theme=(light|dark)/.exec(q);if(t)d.dataset.theme=t[1]})(document.documentElement,location.search)</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="../" aria-label="Crane, home">
+    <svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>
+    CRANE
+  </a>
+  <span class="sheet-no label">Sheet 2 of 2 · Assembly instructions</span>
+  <nav aria-label="Site">
+    <a href="./" aria-current="page">Get started</a>
+    <a href="https://zig-whatwg.github.io/crane/">Evidence</a>
+    <a href="https://github.com/zig-whatwg/crane">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+  <aside class="sheet-index">
+    <nav aria-labelledby="index-title">
+      <span class="label" id="index-title">On this sheet</span>
+      <ol>
+        <li><a href="#download"><span>1</span>Download</a></li>
+        <li><a href="#run"><span>2</span>Run</a></li>
+        <li><a href="#connect"><span>3</span>Connect</a></li>
+        <li class="sub"><a href="#automate">Playwright and Puppeteer</a></li>
+        <li class="sub"><a href="#agents">AI agents over MCP</a></li>
+        <li class="sub"><a href="#embed">Embed in Zig or C</a></li>
+        <li><a href="#limits"><span>4</span>Know the limits</a></li>
+        <li><a href="#source"><span>5</span>Build from source</a></li>
+        <li><a href="#bugs"><span>6</span>Report a bug</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <div class="sheet-body">
+    <header>
+      <h1>Get started</h1>
+      <p>Download a build, run <code>crane</code>, and connect whatever drives it: Playwright, Puppeteer, an AI agent, or your own program.</p>
+      <p class="status">Crane is pre-0.1. Until 0.1 is tagged there are nightly pre-releases of <code>main</code> (tags <code>nightly-YYYY-MM-DD</code>, the last three kept), built on Crane's own build hosts, each binary run on its target before it ships.</p>
+    </header>
+
+    <section class="callout-step" id="download" aria-labelledby="download-title">
+      <span class="balloon" aria-hidden="true">1</span>
+      <div>
+        <h2 id="download-title">Download a nightly</h2>
+        <p>Pick your platform, then download, check and unpack the archive. The commands below fill in the newest nightly's tag.</p>
+        <div class="targets" data-targets role="group" aria-label="Platform">
+          <button type="button" value="macos-arm64" aria-pressed="true">macos-arm64</button>
+          <button type="button" value="macos-x86_64" aria-pressed="false">macos-x86_64</button>
+          <button type="button" value="linux-x86_64" aria-pressed="false">linux-x86_64</button>
+          <button type="button" value="linux-arm64" aria-pressed="false">linux-arm64</button>
+        </div>
+        <div class="cmd"><pre><code>tag=<span data-nightly>nightly-2026-12-03</span> target=<span data-target>macos-arm64</span>
+curl -fLO https://github.com/zig-whatwg/crane/releases/download/$tag/crane-$tag-$target.tar.gz
+curl -fLO https://github.com/zig-whatwg/crane/releases/download/$tag/SHA256SUMS.txt
+<span data-os="macos">shasum -a 256 -c --ignore-missing SHA256SUMS.txt</span><span data-os="linux" hidden>sha256sum -c --ignore-missing SHA256SUMS.txt</span>
+tar -xzf crane-$tag-$target.tar.gz
+./crane-$tag-$target/bin/crane --version</code></pre></div>
+        <table class="assets">
+          <thead><tr><th scope="col" class="label">Asset</th><th scope="col" class="label">Runs on</th></tr></thead>
+          <tbody>
+            <tr><td><code>crane-&lt;tag&gt;-macos-arm64.tar.gz</code></td><td>macOS 13 or newer, Apple silicon</td></tr>
+            <tr><td><code>crane-&lt;tag&gt;-macos-x86_64.tar.gz</code></td><td>macOS 13 or newer, Intel</td></tr>
+            <tr><td><code>crane-&lt;tag&gt;-linux-x86_64.tar.gz</code></td><td>Linux x86_64, glibc 2.31 or newer (Ubuntu 20.04+, Debian 11+, RHEL 9+)</td></tr>
+            <tr><td><code>crane-&lt;tag&gt;-linux-arm64.tar.gz</code></td><td>Linux arm64, glibc 2.31 or newer</td></tr>
+          </tbody>
+        </table>
+        <p>Each archive holds <code>bin/crane</code>, <code>bin/whatwg_snapshot.bin</code> (V8's startup snapshot, read from beside the binary), on macOS <code>bin/crane.dSYM</code> (keep it beside <code>crane</code>: crash traces read their source lines from it), <code>lib/libcrane.a</code>, <code>include/crane.h</code>, the licences and <code>BUILD_INFO.txt</code>. All releases are on <a href="https://github.com/zig-whatwg/crane/releases">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="callout-step" id="run" aria-labelledby="run-title">
+      <span class="balloon" aria-hidden="true">2</span>
+      <div>
+        <h2 id="run-title">Run crane</h2>
+        <p>With no arguments it opens <code>about:blank</code>; give it a URL to open a page.</p>
+        <div class="cmd"><pre><code>crane                          <span class="c"># CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223</span>
+crane https://example.com      <span class="c"># and open a page</span></code></pre></div>
+        <p>On start it prints the CDP WebSocket URL, the MCP endpoint and its bearer token (and the TLS certificate's fingerprint when TLS is on), then what the page does: navigations, <code>console.*</code>, uncaught errors and rejections. Ctrl-C or SIGTERM stops it cleanly. <code>crane --help</code> lists every switch: Chrome's, chrome-devtools-mcp's and Crane's own.</p>
+      </div>
+    </section>
+
+    <section class="callout-step" id="connect" aria-labelledby="connect-title">
+      <span class="balloon" aria-hidden="true">3</span>
+      <div>
+        <h2 id="connect-title">Connect what drives it</h2>
+        <p>Three ways in. Each uses the daemon from step 2, or launches <code>crane</code> itself.</p>
+
+        <h3 id="automate"><span class="balloon-sm" aria-hidden="true">A</span>Playwright and Puppeteer</h3>
+        <p>Connect to a running daemon over the Chrome DevTools Protocol:</p>
+        <div class="cmd"><pre><code><span class="k">import</span> { chromium } <span class="k">from</span> <span class="k">"playwright-core"</span>;
+<span class="k">const</span> browser = <span class="k">await</span> chromium.connectOverCDP(<span class="k">"http://127.0.0.1:9222"</span>);</code></pre></div>
+        <div class="cmd"><pre><code><span class="k">import</span> puppeteer <span class="k">from</span> <span class="k">"puppeteer-core"</span>;
+<span class="k">const</span> browser = <span class="k">await</span> puppeteer.connect({ browserURL: <span class="k">"http://127.0.0.1:9222"</span> });</code></pre></div>
+        <p>Or launch <code>crane</code> as the browser executable (<code>executablePath: "/path/to/crane"</code>): a Chrome launcher's command line, <code>--remote-debugging-port</code> or <code>--remote-debugging-pipe</code> with Chrome's other switches, is served the way Chrome serves it.</p>
+
+        <h3 id="agents"><span class="balloon-sm" aria-hidden="true">B</span>AI agents over MCP</h3>
+        <p>Crane's MCP server matches <code>chrome-devtools-mcp</code>'s tools, in the browser's own process. For Claude Code, over stdio:</p>
+        <div class="cmd"><pre><code>claude mcp add crane -- crane --mcp</code></pre></div>
+        <p>For any client that reads an <code>mcpServers</code> config:</p>
+        <div class="cmd"><pre><code>{ <span class="k">"mcpServers"</span>: { <span class="k">"crane"</span>: { <span class="k">"command"</span>: <span class="k">"crane"</span>, <span class="k">"args"</span>: [<span class="k">"--mcp"</span>] } } }</code></pre></div>
+        <p>Over HTTP, the daemon serves <code>http://127.0.0.1:9223/mcp</code> and takes the bearer token it prints (<code>Authorization: Bearer &lt;token&gt;</code>). <code>--mcp-port=&lt;n&gt;</code> (0 for any free port), <code>--mcp-tls</code>, <code>--mcp-host=&lt;addr&gt;</code> (a non-loopback address always uses TLS) and <code>--mcp-cert</code> / <code>--mcp-key</code> configure it. Case-by-case parity with chrome-devtools-mcp is in the <a href="https://zig-whatwg.github.io/crane/mcp/">MCP differential report</a>.</p>
+
+        <h3 id="embed"><span class="balloon-sm" aria-hidden="true">C</span>Embed in Zig or C</h3>
+        <p>Crane is a Zig package. V8 is not in it: point <code>-Dv8-dir</code> at an unpacked V8 15.7.112.43 archive from the <a href="https://github.com/zig-whatwg/crane/releases/tag/v8-prebuilt-15.7.112.43">prebuilt V8 release</a>.</p>
+        <div class="cmd"><pre><code>zig fetch --save git+https://github.com/zig-whatwg/crane#main</code></pre></div>
+        <div class="cmd"><pre><code><span class="c">// build.zig</span>
+<span class="k">const</span> crane = b.dependency(<span class="k">"crane"</span>, .{
+    .target = target,
+    .optimize = optimize,
+    .@<span class="k">"v8-dir"</span> = b.option([]<span class="k">const</span> u8, <span class="k">"v8-dir"</span>, <span class="k">"An unpacked V8 15.7.112.43 archive"</span>) <span class="k">orelse</span> <span class="k">""</span>,
+});
+exe.root_module.addImport(<span class="k">"crane"</span>, crane.module(<span class="k">"crane"</span>));</code></pre></div>
+        <div class="cmd"><pre><code><span class="k">const</span> crane = @import(<span class="k">"crane"</span>);
+
+<span class="k">var</span> rt = <span class="k">try</span> crane.initRuntime(.{ .snapshot_path = <span class="k">""</span> });
+<span class="k">defer</span> rt.deinit();
+<span class="k">var</span> browser = <span class="k">try</span> crane.Browser.create(allocator, .{});
+<span class="k">defer</span> browser.deinit();
+<span class="k">try</span> browser.navigate(<span class="k">"data:text/html,&lt;title&gt;Hello&lt;/title&gt;"</span>);
+<span class="k">var</span> result = <span class="k">try</span> browser.eval(<span class="k">"\"ran \" + (6 * 7)"</span>);
+<span class="k">defer</span> result.deinit();</code></pre></div>
+        <p>For C, link <code>libcrane.a</code> and include <a href="https://github.com/zig-whatwg/crane/blob/main/include/crane.h"><code>crane.h</code></a> (Zig callers: the <code>crane-c</code> module). The C ABI is thread-safe: every call blocks until the Browser's thread answers, and each options struct begins with <code>struct_size</code>. <a href="https://github.com/zig-whatwg/crane/tree/main/examples/zig-consumer"><code>examples/zig-consumer/</code></a> is a complete consumer of both; it prints <code>ran 42</code>.</p>
+      </div>
+    </section>
+
+    <section class="callout-step" id="limits" aria-labelledby="limits-title">
+      <span class="balloon" aria-hidden="true">4</span>
+      <div>
+        <h2 id="limits-title">Know the limits</h2>
+        <p>Crane has no layout in 0.1, so wherever Chrome works from geometry the results differ:</p>
+        <ul>
+          <li><code>clientX</code> and <code>clientY</code> are 0, and nothing is scrolled into view first.</li>
+          <li>An overlay never takes the click: the element you name is the target.</li>
+          <li>An element hit testing would pass over (<code>pointer-events: none</code>, <code>visibility: hidden</code>, <code>inert</code>) is refused with the reason, where Chrome clicks whatever lies under the element's centre.</li>
+          <li>Coordinate clicks and screenshots need a renderer.</li>
+        </ul>
+        <p>What a locator waits for, Crane waits for the same way: an element with no box is acted on once it has one, a disabled control once it is enabled, and a fill that cannot be made yet is retried every 100 ms until the locator's timeout. Geometry arrives with a renderer (roadmap <code>approx-layout</code>, 0.2).</p>
+      </div>
+    </section>
+
+    <section class="callout-step" id="source" aria-labelledby="source-title">
+      <span class="balloon" aria-hidden="true">5</span>
+      <div>
+        <h2 id="source-title">Build from source</h2>
+        <p>For macOS (arm64, x86_64) and Linux (x86_64, arm64). <code>build.zig</code> refuses any Zig but the pinned one, and Crane links V8 built against Chromium's hardened <code>libc++</code>, so a system or Homebrew V8 will not link.</p>
+        <table class="assets">
+          <thead><tr><th scope="col" class="label">Needs</th><th scope="col" class="label">Where</th></tr></thead>
+          <tbody>
+            <tr><td>Zig <code>0.17.1-dev+77c319a0f0</code></td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/toolchain-zig-0.17.1-dev.77c319a0f0">Toolchain pre-release</a>, all four targets</td></tr>
+            <tr><td>V8 15.7.112.43 with ICU</td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/v8-prebuilt-15.7.112.43">Prebuilt archives</a>, or <code>scripts/build-v8-15.7.sh all</code></td></tr>
+            <tr><td>Python 3</td><td>For the WPT server and building V8 from source</td></tr>
+          </tbody>
+        </table>
+        <div class="cmd"><pre><code>zig build crane-release -j2 -Dv8-dir=$HOME/v8/v8-15.7.112.43-&lt;target&gt;-static</code></pre></div>
+        <div class="note warn"><span class="label">Never run a bare zig build</span>Name a step and pass <code>-j2</code>. A bare build compiles about nineteen artifacts at once, each analysing the whole tree at about 6 GB of memory.</div>
+        <p>The <a href="https://github.com/zig-whatwg/crane#building-from-source">README</a> and <a href="https://github.com/zig-whatwg/crane/blob/main/docs/building-v8.md"><code>docs/building-v8.md</code></a> have every step; contributors start with <a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md"><code>AGENTS.md</code></a>.</p>
+      </div>
+    </section>
+
+    <section class="callout-step" id="bugs" aria-labelledby="bugs-title">
+      <span class="balloon" aria-hidden="true">6</span>
+      <div>
+        <h2 id="bugs-title">Report a bug</h2>
+        <p>Search the <a href="https://github.com/zig-whatwg/crane/issues?q=is%3Aissue">open and closed issues</a> first, then <a href="https://github.com/zig-whatwg/crane/issues/new">open one</a>. A crash prints a banner that already holds what an issue needs (the stack trace with source lines, the build, the command line): copy it whole, or hand it to an AI agent, whose instructions are in it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="titleblock">
+  <div>
+    <span class="big"><svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</span>
+    <p>A headless web platform engine written in Zig. MIT licence, © 2025 Brian Cardarella.</p>
+  </div>
+  <div><span class="label">Status</span>Pre-0.1: nightly builds of <code>main</code></div>
+  <div><span class="label">Source</span><a href="https://github.com/zig-whatwg/crane">zig-whatwg/crane</a><br><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></div>
+  <div><span class="label">Evidence</span><a href="https://zig-whatwg.github.io/crane/">Results, every run</a></div>
+  <div><span class="label">Sheet</span>2 of 2 · assembly instructions</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linejoin="round">
+  <style>.i{fill:#1a1b1e;stroke:#1a1b1e}.g{stroke:#f7f8f9}.d{stroke:#1a1b1e}@media (prefers-color-scheme:dark){.i{fill:#e8e6e0;stroke:#e8e6e0}.g{stroke:#16171a}.d{stroke:#e8e6e0}}</style>
+  <path class="i" d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" stroke-width="1.5"/>
+  <path class="i g" d="M16 11 L29 17 L16 23 L3 17 Z" stroke-width="1.5"/>
+  <path class="d" d="M16 2 L29 8 L16 14 L3 8 Z" stroke-width="1.8" stroke-dasharray="3 2.2"/>
+</svg>

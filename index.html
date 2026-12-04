@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crane: the browser, minus the pixels</title>
+<meta name="description" content="Crane is a headless web platform engine written in Zig. It implements the WHATWG and W3C algorithms step by step on V8, with the Chrome DevTools Protocol and a built-in MCP server, and leaves out only layout and paint.">
+<meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Crane: the browser, minus the pixels">
+<meta property="og:description" content="A headless web platform engine written in Zig, built from the specifications step by step and measured in public.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(d,q){d.classList.remove("no-js");if(/[?&]still\b/.test(q))d.classList.add("still");var t=/[?&]theme=(light|dark)/.exec(q);if(t)d.dataset.theme=t[1]})(document.documentElement,location.search)</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="./" aria-label="Crane, home">
+    <svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>
+    CRANE
+  </a>
+  <span class="sheet-no label">Sheet 1 of 2 · General arrangement</span>
+  <nav aria-label="Site">
+    <a href="get-started/">Get started</a>
+    <a href="https://zig-whatwg.github.io/crane/">Evidence</a>
+    <a href="https://github.com/zig-whatwg/crane">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="assembly">
+  <div class="assembly-text">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">The browser, <span class="minus">minus the pixels.</span></h1>
+      <p class="lede">Crane is a headless web platform engine written in Zig. It implements the WHATWG and W3C specifications algorithm by algorithm (DOM, HTML, CSS, Fetch, workers, storage, the event loop) on V8, and leaves out only layout and paint.</p>
+      <p class="lede">Drive it with Playwright or Puppeteer, hand it to an AI agent over MCP, or link it into your own program.</p>
+
+      <div class="picker" data-tabs>
+        <div class="picker-head">
+          <h2 id="paths-title">Pick your path</h2>
+          <span class="label">Pre-0.1 · nightly builds</span>
+        </div>
+        <div class="tabs" role="tablist" aria-labelledby="paths-title">
+          <button role="tab" id="tab-automate" aria-controls="path-automate" aria-selected="true">Automate</button>
+          <button role="tab" id="tab-agents" aria-controls="path-agents" aria-selected="false" tabindex="-1">Agents</button>
+          <button role="tab" id="tab-embed" aria-controls="path-embed" aria-selected="false" tabindex="-1">Embed</button>
+          <button role="tab" id="tab-evidence" aria-controls="path-evidence" aria-selected="false" tabindex="-1">Evidence</button>
+        </div>
+        <div class="panel" role="tabpanel" id="path-automate" aria-labelledby="tab-automate">
+          <p>Start the daemon, then point Playwright or Puppeteer at it over the Chrome DevTools Protocol on 127.0.0.1:9222.</p>
+          <div class="cmd"><pre><code>crane</code></pre></div>
+          <div class="cmd"><pre><code><span class="k">const</span> browser = <span class="k">await</span> chromium
+  .connectOverCDP(<span class="k">"http://127.0.0.1:9222"</span>);</code></pre></div>
+          <a class="more" href="get-started/#automate">The full Playwright and Puppeteer recipe</a>
+        </div>
+        <div class="panel" role="tabpanel" id="path-agents" aria-labelledby="tab-agents" hidden>
+          <p>Crane's MCP server has chrome-devtools-mcp's tools, in the browser's own process: no Node, no separate Chrome.</p>
+          <div class="cmd"><pre><code>claude mcp add crane -- crane --mcp</code></pre></div>
+          <a class="more" href="get-started/#agents">Other clients, HTTP and flags</a>
+        </div>
+        <div class="panel" role="tabpanel" id="path-embed" aria-labelledby="tab-embed" hidden>
+          <p>Crane is a Zig package with a thread-safe C ABI. Fetch it, then point <code>-Dv8-dir</code> at an unpacked V8 archive.</p>
+          <div class="cmd"><pre><code>zig fetch --save git+https://github.com/zig-whatwg/crane#main</code></pre></div>
+          <a class="more" href="get-started/#embed">build.zig, the Zig API and the C ABI</a>
+        </div>
+        <div class="panel" role="tabpanel" id="path-evidence" aria-labelledby="tab-evidence" hidden>
+          <p>Crane's own results, regenerated with every run: <a href="https://zig-whatwg.github.io/crane/">Web Platform Tests</a>, <a href="https://zig-whatwg.github.io/crane/frameworks/">JavaScript frameworks</a>, <a href="https://zig-whatwg.github.io/crane/performance/">performance and memory</a>, and <a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity</a>.</p>
+          <a class="more" href="#measured">This page's summary of them</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="parts" id="parts" aria-labelledby="parts-title">
+      <h2 id="parts-title">Parts list</h2>
+      <p>Each part names the specification it follows and the tests that measure it. Hover or focus one to lift it out of the drawing.</p>
+      <ol>
+        <li class="part absent" data-part="1">
+          <span class="balloon" aria-hidden="true">1</span>
+          <h3>Pixels: layout and paint</h3>
+          <p>Not in 0.1, by design. Whatever needs a box (geometry, hit testing, screenshots) waits for a renderer behind the platform's layout backend.</p>
+          <div class="refs"><a href="#not-in-01">What that means for you</a><a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">Roadmap: approximate layout, 0.2</a></div>
+        </li>
+        <li class="part" data-part="2">
+          <span class="balloon" aria-hidden="true">2</span>
+          <h3>CDP and MCP</h3>
+          <p>The Chrome DevTools Protocol on 127.0.0.1:9222 for Playwright and Puppeteer, and a Model Context Protocol server with chrome-devtools-mcp's tools on :9223/mcp or stdio.</p>
+          <div class="refs"><a href="https://chromedevtools.github.io/devtools-protocol/">CDP</a><a href="https://modelcontextprotocol.io/">MCP</a><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity report</a></div>
+        </li>
+        <li class="part" data-part="3">
+          <span class="balloon" aria-hidden="true">3</span>
+          <h3>Accessibility tree</h3>
+          <p>Roles, names and states computed the way browsers compute them: the tree an agent's page snapshot reads.</p>
+          <div class="refs"><a href="https://www.w3.org/TR/wai-aria/">WAI-ARIA</a><a href="https://www.w3.org/TR/accname/">accname</a><a href="https://zig-whatwg.github.io/crane/html-aam/">WPT html-aam/</a><a href="https://zig-whatwg.github.io/crane/accname/">WPT accname/</a></div>
+        </li>
+        <li class="part" data-part="4">
+          <span class="balloon" aria-hidden="true">4</span>
+          <h3>Event loop</h3>
+          <p>HTML's event loop with its task sources, microtasks and timers, so a page's script runs in the order a browser runs it.</p>
+          <div class="refs"><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">HTML: event loops</a><a href="https://zig-whatwg.github.io/crane/html/">WPT html/</a></div>
+        </li>
+        <li class="part" data-part="5">
+          <span class="balloon" aria-hidden="true">5</span>
+          <h3>Networking</h3>
+          <p>Fetch over HTTP/1.1 and HTTP/2 (libcurl, nghttp2, mbedTLS), with CORS, CSP, cookies, WebSockets and EventSource.</p>
+          <div class="refs"><a href="https://fetch.spec.whatwg.org/">Fetch</a><a href="https://zig-whatwg.github.io/crane/fetch/">WPT fetch/</a><a href="https://zig-whatwg.github.io/crane/websockets/">WPT websockets/</a></div>
+        </li>
+        <li class="part" data-part="6">
+          <span class="balloon" aria-hidden="true">6</span>
+          <h3>Workers and storage</h3>
+          <p>Dedicated, shared and service workers; IndexedDB, Web Storage, WebCrypto and Streams.</p>
+          <div class="refs"><a href="https://w3c.github.io/ServiceWorker/">Service Workers</a><a href="https://zig-whatwg.github.io/crane/service-workers/">WPT service-workers/</a><a href="https://zig-whatwg.github.io/crane/IndexedDB/">WPT IndexedDB/</a></div>
+        </li>
+        <li class="part" data-part="7">
+          <span class="balloon" aria-hidden="true">7</span>
+          <h3>CSS</h3>
+          <p>The cascade and computed style: what <code>getComputedStyle</code> answers, without any boxes.</p>
+          <div class="refs"><a href="https://www.w3.org/TR/css-cascade-5/">CSS Cascade</a><a href="https://zig-whatwg.github.io/crane/css/">WPT css/</a></div>
+        </li>
+        <li class="part" data-part="8">
+          <span class="balloon" aria-hidden="true">8</span>
+          <h3>DOM and HTML</h3>
+          <p>The DOM Standard and HTML's parser, elements and events, every algorithm written with its numbered steps (<a href="#detail-a">Detail A</a>).</p>
+          <div class="refs"><a href="https://dom.spec.whatwg.org/">DOM</a><a href="https://html.spec.whatwg.org/">HTML</a><a href="https://zig-whatwg.github.io/crane/dom/">WPT dom/</a></div>
+        </li>
+        <li class="part" data-part="9">
+          <span class="balloon" aria-hidden="true">9</span>
+          <h3>V8 15.7</h3>
+          <p>Chrome 157's JavaScript engine with ICU and Temporal, reached through WebIDL bindings generated from the IDL in w3c/webref.</p>
+          <div class="refs"><a href="https://webidl.spec.whatwg.org/">Web IDL</a><a href="https://github.com/w3c/webref">w3c/webref</a><a href="https://zig-whatwg.github.io/crane/webidl/">WPT webidl/</a></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <figure class="drawing" aria-label="Figure 1">
+<svg class="exploded" viewBox="0 0 760 936" preserveAspectRatio="xMidYMax meet" role="group" aria-labelledby="fig1-title">
+  <title id="fig1-title">Crane drawn as an exploded view: nine stacked plates, from V8 at the base up to the CDP and MCP servers, with the top plate, Pixels, drawn as an empty dashed outline because layout and paint are not in 0.1.</title>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--face-left)"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+  <path class="axis" d="M250 4 V932"/>
+  <g class="plate" data-part="9" style="--depth:0;--order:0" tabindex="0" role="button" aria-label="Part 9: V8 15.7, JavaScript · ICU · Temporal">
+    <path class="left" d="M85 826 L250 908 L250 924 L85 842 Z"/><path class="right" d="M250 908 L415 826 L415 842 L250 924 Z"/><path class="top" d="M250 744 L415 826 L250 908 L85 826 Z"/>
+    <path class="lead" d="M415 826 H461"/><circle class="dot" cx="415" cy="826" r="2.6"/>
+    <circle class="bal" cx="477" cy="826" r="15"/><text class="bal-n" x="477" y="826.5">9</text>
+    <text class="name" x="503" y="823">V8 15.7</text><text class="sub" x="503" y="840">JavaScript · ICU · Temporal</text>
+  </g>
+  <g class="plate" data-part="8" style="--depth:71;--order:1" tabindex="0" role="button" aria-label="Part 8: DOM and HTML, nodes · events · parser">
+    <path class="left" d="M85 736 L250 818 L250 834 L85 752 Z"/><path class="right" d="M250 818 L415 736 L415 752 L250 834 Z"/><path class="top" d="M250 654 L415 736 L250 818 L85 736 Z"/>
+    <path class="lead" d="M415 736 H461"/><circle class="dot" cx="415" cy="736" r="2.6"/>
+    <circle class="bal" cx="477" cy="736" r="15"/><text class="bal-n" x="477" y="736.5">8</text>
+    <text class="name" x="503" y="733">DOM and HTML</text><text class="sub" x="503" y="750">nodes · events · parser</text>
+  </g>
+  <g class="plate" data-part="7" style="--depth:142;--order:2" tabindex="0" role="button" aria-label="Part 7: CSS, cascade · computed style">
+    <path class="left" d="M85 646 L250 728 L250 744 L85 662 Z"/><path class="right" d="M250 728 L415 646 L415 662 L250 744 Z"/><path class="top" d="M250 564 L415 646 L250 728 L85 646 Z"/>
+    <path class="lead" d="M415 646 H461"/><circle class="dot" cx="415" cy="646" r="2.6"/>
+    <circle class="bal" cx="477" cy="646" r="15"/><text class="bal-n" x="477" y="646.5">7</text>
+    <text class="name" x="503" y="643">CSS</text><text class="sub" x="503" y="660">cascade · computed style</text>
+  </g>
+  <g class="plate" data-part="6" style="--depth:213;--order:3" tabindex="0" role="button" aria-label="Part 6: Workers and storage, service workers · IndexedDB">
+    <path class="left" d="M85 556 L250 638 L250 654 L85 572 Z"/><path class="right" d="M250 638 L415 556 L415 572 L250 654 Z"/><path class="top" d="M250 474 L415 556 L250 638 L85 556 Z"/>
+    <path class="lead" d="M415 556 H461"/><circle class="dot" cx="415" cy="556" r="2.6"/>
+    <circle class="bal" cx="477" cy="556" r="15"/><text class="bal-n" x="477" y="556.5">6</text>
+    <text class="name" x="503" y="553">Workers and storage</text><text class="sub" x="503" y="570">service workers · IndexedDB</text>
+  </g>
+  <g class="plate" data-part="5" style="--depth:284;--order:4" tabindex="0" role="button" aria-label="Part 5: Networking, Fetch · HTTP/2 · WebSockets">
+    <path class="left" d="M85 466 L250 548 L250 564 L85 482 Z"/><path class="right" d="M250 548 L415 466 L415 482 L250 564 Z"/><path class="top" d="M250 384 L415 466 L250 548 L85 466 Z"/>
+    <path class="lead" d="M415 466 H461"/><circle class="dot" cx="415" cy="466" r="2.6"/>
+    <circle class="bal" cx="477" cy="466" r="15"/><text class="bal-n" x="477" y="466.5">5</text>
+    <text class="name" x="503" y="463">Networking</text><text class="sub" x="503" y="480">Fetch · HTTP/2 · WebSockets</text>
+  </g>
+  <g class="plate" data-part="4" style="--depth:355;--order:5" tabindex="0" role="button" aria-label="Part 4: Event loop, tasks · microtasks · timers">
+    <path class="left" d="M85 376 L250 458 L250 474 L85 392 Z"/><path class="right" d="M250 458 L415 376 L415 392 L250 474 Z"/><path class="top" d="M250 294 L415 376 L250 458 L85 376 Z"/>
+    <path class="lead" d="M415 376 H461"/><circle class="dot" cx="415" cy="376" r="2.6"/>
+    <circle class="bal" cx="477" cy="376" r="15"/><text class="bal-n" x="477" y="376.5">4</text>
+    <text class="name" x="503" y="373">Event loop</text><text class="sub" x="503" y="390">tasks · microtasks · timers</text>
+  </g>
+  <g class="plate" data-part="3" style="--depth:426;--order:6" tabindex="0" role="button" aria-label="Part 3: Accessibility tree, ARIA · HTML-AAM · accname">
+    <path class="left" d="M85 286 L250 368 L250 384 L85 302 Z"/><path class="right" d="M250 368 L415 286 L415 302 L250 384 Z"/><path class="top" d="M250 204 L415 286 L250 368 L85 286 Z"/>
+    <path class="lead" d="M415 286 H461"/><circle class="dot" cx="415" cy="286" r="2.6"/>
+    <circle class="bal" cx="477" cy="286" r="15"/><text class="bal-n" x="477" y="286.5">3</text>
+    <text class="name" x="503" y="283">Accessibility tree</text><text class="sub" x="503" y="300">ARIA · HTML-AAM · accname</text>
+  </g>
+  <g class="plate" data-part="2" style="--depth:497;--order:7" tabindex="0" role="button" aria-label="Part 2: CDP and MCP, :9222 · :9223/mcp">
+    <path class="left" d="M85 196 L250 278 L250 294 L85 212 Z"/><path class="right" d="M250 278 L415 196 L415 212 L250 294 Z"/><path class="top" d="M250 114 L415 196 L250 278 L85 196 Z"/>
+    <path class="lead" d="M415 196 H461"/><circle class="dot" cx="415" cy="196" r="2.6"/>
+    <circle class="bal" cx="477" cy="196" r="15"/><text class="bal-n" x="477" y="196.5">2</text>
+    <text class="name" x="503" y="193">CDP and MCP</text><text class="sub" x="503" y="210">:9222 · :9223/mcp</text>
+  </g>
+  <g class="plate absent" data-part="1" style="--depth:568;--order:8" tabindex="0" role="button" aria-label="Part 1: Pixels, layout and paint · not in 0.1">
+    <path class="left" d="M85 106 L250 188 L250 204 L85 122 Z"/><path class="right" d="M250 188 L415 106 L415 122 L250 204 Z"/><path class="top" d="M250 24 L415 106 L250 188 L85 106 Z"/>
+    <path class="lead" d="M415 106 H461"/><circle class="dot" cx="415" cy="106" r="2.6"/>
+    <circle class="bal" cx="477" cy="106" r="15"/><text class="bal-n" x="477" y="106.5">1</text>
+    <text class="name" x="503" y="103">Pixels</text><text class="sub" x="503" y="120">layout and paint · not in 0.1</text>
+  </g>
+</svg>
+    <figcaption class="drawing-caption">
+      <span class="label">Fig. 1 · Crane, exploded. Parts 2 to 9 ship in 0.1; part 1 does not.</span>
+      <a class="label" href="#measured">Measured · WPT generation 242 · 3 Dec 2026</a>
+    </figcaption>
+  </figure>
+</div>
+
+<section class="section" id="detail-a" aria-labelledby="detail-title">
+  <div class="section-head">
+    <h2 id="detail-title">Written from the spec, step by step</h2>
+    <p>Crane's algorithms are the specifications' algorithms. Each function carries the spec's numbered steps as comments, in order, so either can be checked against the other line by line. Here is the DOM Standard's <em>pre-insert</em> beside Crane's source.</p>
+  </div>
+
+  <div class="detail" data-detail>
+    <div class="detail-tag">
+      <span class="label">Detail A · DOM Standard § 4.2.5 · pre-insert</span>
+      <a class="label" href="https://github.com/zig-whatwg/crane/blob/9c073b850a79599c145cca16e0410021ea6356bc/src/dom/mutation.zig#L785-L813">src/dom/mutation.zig, lines 785 to 813</a>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-col-head"><a class="label" href="https://dom.spec.whatwg.org/#concept-node-pre-insert">The DOM Standard</a></div>
+      <div class="detail-col-head src-head"><span class="label">Crane, in Zig</span></div>
+
+      <div class="step">
+        <div class="spec"><span class="n">1.</span><span>Ensure pre-insertion validity of <var>node</var> into <var>parent</var> before <var>child</var>.</span></div>
+        <pre class="src"><code><span class="cm">// Step 1: Ensure pre-insertion validity</span>
+<span class="kw">try</span> ensurePreInsertValidity(node, parent, child);</code></pre>
+      </div>
+      <div class="step">
+        <div class="spec"><span class="n">2.</span><span>Let <var>referenceChild</var> be <var>child</var>.</span></div>
+        <pre class="src"><code><span class="cm">// Step 2: Let referenceChild be child</span></code></pre>
+      </div>
+      <div class="step">
+        <div class="spec"><span class="n">3.</span><span>If <var>referenceChild</var> is <var>node</var>, then set <var>referenceChild</var> to <var>node</var>'s next sibling.</span></div>
+        <pre class="src"><code><span class="cm">// Step 3: If referenceChild is node, set to node's next sibling</span>
+<span class="kw">const</span> referenceChild = <span class="kw">if</span> (child != <span class="kw">null</span> <span class="kw">and</span> child.? == node) node.next_sibling <span class="kw">else</span> child;</code></pre>
+      </div>
+      <div class="step">
+        <div class="spec"><span class="n">4.</span><span>Insert <var>node</var> into <var>parent</var> before <var>referenceChild</var>.</span></div>
+        <pre class="src"><code><span class="cm">// Step 4: Insert node into parent before referenceChild</span>
+<span class="kw">try</span> insert(node, parent, referenceChild, <span class="kw">false</span>);</code></pre>
+      </div>
+      <div class="step">
+        <div class="spec"><span class="n">5.</span><span>Return <var>node</var>.</span></div>
+        <pre class="src"><code><span class="cm">// Step 5: Return node</span>
+<span class="kw">return</span> node;</code></pre>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <p>Every interface's bindings are generated from the IDL in <a href="https://github.com/w3c/webref">w3c/webref</a>, and each implementation is reachable only through its generated interface; a lint in <code>zig build test</code> holds that boundary.</p>
+      <p>The same discipline runs through the tree: a failing test first, no leaks, every lint green. <a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a> is the rulebook for people and agents alike.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="measured" aria-labelledby="measured-title">
+  <div class="section-head">
+    <h2 id="measured-title">Measured in public, every run</h2>
+    <p>These figures were copied from Crane's published results on 3 December 2026, and they change with every run. Follow a row to its run for today's number, the commit and the method.</p>
+  </div>
+
+  <table class="schedule">
+    <thead>
+      <tr><th scope="col" class="label">Measure</th><th scope="col" class="label">Crane</th><th scope="col" class="label">Beside it</th><th scope="col" class="label">Run</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Web Platform Tests<small>15,126 files of the 0.1 worklist, 72 suites</small></th>
+        <td><span class="figure pass">1,908,500 <span class="of">/ 1,916,620</span></span><span class="figure-note">WPT subtests passing; <span class="zero">0 files</span> block the 0.1 gate</span></td>
+        <td class="beside">Chrome's own run of the same files is published beside Crane's and never counted in it.</td>
+        <td class="run">Generation 242<br>3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/">Read the run</a></td>
+      </tr>
+      <tr>
+        <th scope="row">JavaScript frameworks<small>each project's own browser tests: Angular, htmx, jQuery, React, Svelte, Vue</small></th>
+        <td><span class="figure pass">19,672 <span class="of">/ 19,692</span></span><span class="figure-note">the frameworks' own tests passing in Crane</span></td>
+        <td class="beside"><dl><dt>Chrome</dt><dd>19,792 / 19,804</dd></dl></td>
+        <td class="run">3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/frameworks/">Read the run</a></td>
+      </tr>
+      <tr>
+        <th scope="row">MCP parity<small>the same tool calls sent to chrome-devtools-mcp 1.13.0 and to Crane</small></th>
+        <td><span class="figure pass">98 <span class="of">/ 112</span></span><span class="figure-note">cases answered the same; 14 differ where expected, <span class="zero">0</span> unexpectedly</span></td>
+        <td class="beside">Of its 66 tools: 40 equal, 6 expected differences, 8 need a renderer, 10 Chrome-only, 2 not implemented yet.</td>
+        <td class="run">3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/mcp/">Read the run</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Memory<small>geometric mean over 60 to 63 workloads, Apple M4 Pro</small></th>
+        <td><span class="figure">5 to 28%</span><span class="figure-note">of each browser's memory</span></td>
+        <td class="beside"><dl><dt>Chrome</dt><dd>8%</dd><dt>Firefox</dt><dd>5%</dd><dt>Safari</dt><dd>12%</dd><dt>Ladybird</dt><dd>15%</dd><dt>Lightpanda</dt><dd>28%</dd></dl></td>
+        <td class="run">Round 13<br>3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/performance/">Read the run</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Time<small>geometric mean over 58 to 61 workloads, same host and pages</small></th>
+        <td><span class="figure">196 to 350%</span><span class="figure-note slower">of each browser's time: <strong>Crane is slower today</strong></span></td>
+        <td class="beside"><dl><dt>Chrome</dt><dd>288%</dd><dt>Firefox</dt><dd>257%</dd><dt>Safari</dt><dd>216%</dd><dt>Ladybird</dt><dd>196%</dd><dt>Lightpanda</dt><dd>350%</dd></dl>Crane's own time is 35% of what it was in round 0 (6 Nov 2026).</td>
+        <td class="run">Round 13<br>3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/performance/">Read the run</a></td>
+      </tr>
+    </tbody>
+    <caption>Scope: WPT counts testharness tests only; reftests and tests that need layout are out of scope, and <code>encoding/</code> holds 60% of the reported subtests. Performance runs on one host with pinned browser versions, and Crane is its ReleaseSafe release build.</caption>
+  </table>
+</section>
+
+<section class="section" id="materials" aria-labelledby="bom-title">
+  <div class="section-head">
+    <h2 id="bom-title">One binary. Every library compiled in.</h2>
+    <p>A release build of <code>crane</code> loads only the system's C library (and, on macOS, the system frameworks); <code>zig build check-release-linkage</code> holds every release to that. It is built ReleaseSafe with its debug information, so a crash prints a stack trace with source lines and a block ready to paste into an issue.</p>
+  </div>
+  <div class="bom">
+    <div>
+      <h3>In the archive</h3>
+      <table>
+        <thead><tr><th scope="col" class="label">Qty</th><th scope="col" class="label">Item</th><th scope="col" class="label">For</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>bin/crane</code></td><td>The daemon: CDP, MCP and the engine</td></tr>
+          <tr><td>1</td><td><code>bin/whatwg_snapshot.bin</code></td><td>V8's startup snapshot</td></tr>
+          <tr><td>1</td><td><code>bin/crane.dSYM</code></td><td>Crash source lines, macOS only</td></tr>
+          <tr><td>1</td><td><code>lib/libcrane.a</code></td><td>Crane as a static library</td></tr>
+          <tr><td>1</td><td><code>include/crane.h</code></td><td>The C ABI</td></tr>
+          <tr><td>1</td><td><code>BUILD_INFO.txt</code></td><td>Where and how this asset was built</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Compiled into crane</h3>
+      <table>
+        <thead><tr><th scope="col" class="label">No.</th><th scope="col" class="label">Library</th><th scope="col" class="label">For</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>V8 15.7 with ICU data</td><td>JavaScript, Intl and Temporal</td></tr>
+          <tr><td>2</td><td>Chromium's libc++</td><td>V8's C++ runtime</td></tr>
+          <tr><td>3</td><td>libcurl, nghttp2</td><td>HTTP/1.1 and HTTP/2</td></tr>
+          <tr><td>4</td><td>mbedTLS</td><td>TLS</td></tr>
+          <tr><td>5</td><td>zlib, Brotli</td><td>Content encodings</td></tr>
+          <tr><td>6</td><td>libjpeg-turbo, NanoSVG</td><td>Image decoding</td></tr>
+          <tr><td>7</td><td>Expat</td><td>XML</td></tr>
+          <tr><td>8</td><td>SQLite</td><td>Storage</td></tr>
+        </tbody>
+      </table>
+      <p>Built for Linux x86_64 and arm64 (glibc 2.31 or newer) and macOS 13 or newer on Apple silicon and Intel, each binary run on its target before it ships.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="not-in-01" aria-labelledby="absent-title">
+  <div class="absent-band">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M100 6 L194 53 L100 100 L6 53 Z"/><path d="M6 53 L6 67 L100 114 L194 67 L194 53"/><path d="M100 100 L100 114"/></svg>
+    <div>
+      <h2 id="absent-title">Not in 0.1: the pixels</h2>
+      <p>Crane computes style but lays nothing out. So <code>clientX</code> and <code>clientY</code> are 0, nothing is scrolled into view, and a click lands on the element you name rather than on whatever a renderer would find under its centre. Screenshots and coordinate clicks need a renderer.</p>
+      <p>The 171 WPT files that fail only for want of geometry are listed on the <a href="https://zig-whatwg.github.io/crane/#exempt-needs-renderer">results page</a>, each with its assertion. Approximate geometry, an emulated layout renderer, is on the <a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">roadmap for 0.2</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start" aria-labelledby="start-title">
+  <div class="section-head">
+    <h2 id="start-title">Start where you are</h2>
+    <p>Each path ends in a command you can run today against a nightly build of <code>main</code>.</p>
+  </div>
+  <nav class="paths" aria-labelledby="start-title">
+    <a class="path" href="get-started/#automate"><h3>Automate</h3><p>Playwright and Puppeteer connect over CDP, or launch <code>crane</code> as their browser.</p><span class="go">Connect Playwright</span></a>
+    <a class="path" href="get-started/#agents"><h3>Agents</h3><p>One command adds Crane's MCP server to Claude Code. No Node, no separate Chrome.</p><span class="go">Add the MCP server</span></a>
+    <a class="path" href="get-started/#embed"><h3>Embed</h3><p>Link Crane into a Zig or C program: the Zig package and a thread-safe C ABI.</p><span class="go">Embed crane-lib</span></a>
+    <a class="path" href="https://zig-whatwg.github.io/crane/"><h3>Evidence</h3><p>WPT, frameworks, performance and MCP parity, regenerated with every run.</p><span class="go">Read the results</span></a>
+  </nav>
+</section>
+
+</main>
+
+<footer class="titleblock">
+  <div>
+    <span class="big"><svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</span>
+    <p>A headless web platform engine written in Zig. MIT licence, © 2025 Brian Cardarella.</p>
+  </div>
+  <div><span class="label">Status</span>Pre-0.1: nightly builds of <code>main</code></div>
+  <div><span class="label">Source</span><a href="https://github.com/zig-whatwg/crane">zig-whatwg/crane</a><br><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></div>
+  <div><span class="label">Evidence</span><a href="https://zig-whatwg.github.io/crane/">Results, every run</a></div>
+  <div><span class="label">Sheet</span>1 of 2 · figures as of 3 Dec 2026</div>
+</footer>
+</body>
+</html>
