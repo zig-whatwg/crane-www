@@ -13,9 +13,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0da3682b">
+<link rel="stylesheet" href="assets/site.css?v=802a3056">
 <script>(function(d,q){d.classList.remove("no-js");if(/[?&]still\b/.test(q))d.classList.add("still");var t=/[?&]theme=(light|dark)/.exec(q);if(t)d.dataset.theme=t[1];if(!/[?&]still\b/.test(q)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("js-draw")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=0da3682b" defer></script>
+<script src="assets/site.js?v=802a3056" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -334,11 +334,11 @@
         <thead><tr><th scope="col" class="label">Qty</th><th scope="col" class="label">Item</th><th scope="col" class="label">For</th></tr></thead>
         <tbody>
           <tr><td>1</td><td><code>bin/crane</code></td><td>The daemon: CDP, MCP and the engine</td></tr>
-          <tr><td>1</td><td><code>bin/whatwg_snapshot.bin</code></td><td>V8's startup snapshot</td></tr>
-          <tr><td>1</td><td><code>bin/crane.dSYM</code></td><td>Crash source lines, macOS only</td></tr>
-          <tr><td>1</td><td><code>lib/libcrane.a</code></td><td>Crane as a static library</td></tr>
-          <tr><td>1</td><td><code>include/crane.h</code></td><td>The C ABI</td></tr>
-          <tr><td>1</td><td><code>BUILD_INFO.txt</code></td><td>Where and how this asset was built</td></tr>
+          <tr><td>1</td><td><code>bin/<wbr>whatwg_<wbr>snapshot.bin</code></td><td>V8's startup snapshot</td></tr>
+          <tr><td>1</td><td><code>bin/<wbr>crane.dSYM</code></td><td>Crash source lines, macOS only</td></tr>
+          <tr><td>1</td><td><code>lib/<wbr>libcrane.a</code></td><td>Crane as a static library</td></tr>
+          <tr><td>1</td><td><code>include/<wbr>crane.h</code></td><td>The C ABI</td></tr>
+          <tr><td>1</td><td><code>BUILD_<wbr>INFO.txt</code></td><td>Where and how this asset was built</td></tr>
         </tbody>
       </table>
     </div>
@@ -404,8 +404,8 @@
   <div><span class="label">Evidence</span><a href="https://zig-whatwg.github.io/crane/">Results, every run</a></div>
   <div><span class="label">Sheet</span>1 of 2 · figures as of 3 Dec 2026</div>
   <div class="revisions">
-    <table>
-      <caption class="label">Revisions</caption>
+    <span class="label" id="rev-title">Revisions</span>
+    <table aria-labelledby="rev-title">
       <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Build</th></tr></thead>
       <tbody data-revisions>
         <tr><td>C</td><td>3 Dec 2026</td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/nightly-2026-12-03">nightly-2026-12-03</a></td></tr>

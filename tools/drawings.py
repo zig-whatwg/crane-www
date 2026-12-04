@@ -221,10 +221,10 @@ def fig_download():
     for k, name in enumerate(items):
         z = 70 + k * 52
         x, y = I(105, 45, z + 6)
-        parts.append(leader(x, y, 318, y) + balloon(331, y, k + 1) + label(350, y + 5, name))
+        parts.append(leader(x, y, 318, y) + balloon(331, y, k + 1) + f'<text class="path" x="350" y="{f(y + 5)}">{name}</text>')
     x, y = I(130, 45, 17)
-    parts.append(leader(x, y, 318, y) + label(326, y + 5, "the .tar.gz"))
-    return figure("fig21", 520, 400, "The release archive drawn apart: bin/crane, the V8 snapshot, libcrane.a and crane.h lifted out of the .tar.gz.", "".join(parts))
+    parts.append(leader(x, y, 318, y) + f'<text class="path" x="326" y="{f(y + 5)}">crane-&lt;tag&gt;.tar.gz</text>')
+    return figure("fig21", 600, 400, "The release archive drawn apart: bin/crane, the V8 snapshot, libcrane.a and crane.h lifted out of the .tar.gz.", "".join(parts))
 
 
 def fig_run():
@@ -238,7 +238,7 @@ def fig_run():
         ty = 150 + k * 46
         parts.append(leader(x, y, 330, ty) + label(338, ty + 5, txt, sub))
     parts.append(caption_under(I, 110, 80, 0, "crane", "one process"))
-    return figure("fig22", 520, 300, "The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.", "".join(parts))
+    return figure("fig22", 560, 300, "The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.", "".join(parts))
 
 
 def fig_connect():
@@ -256,7 +256,7 @@ def fig_connect():
             parts.append(block(I, 80, 16, 70, 38, 14, "blk part", 34))
             parts.append(caption_under(I, 170, 70, 0, left))
             x, y = I(150, 35, 41)
-            parts.append(leader(x, y, 370, y) + label(378, y + 5, "libcrane.a", "Zig or C ABI"))
+            parts.append(leader(x, y, 370, y) + f'<text class="path" x="378" y="{f(y + 5)}">libcrane.a</text>' + f'<text class="sub" x="378" y="{f(y + 24)}">Zig or C ABI</text>')
         else:
             parts.append(block(I, 0, 0, 70, 50, 28, "blk"))
             parts.append(block(I, 190, -40, 70, 50, 28, "blk"))
@@ -267,7 +267,7 @@ def fig_connect():
             mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
             parts.append(f'<text class="sub via" x="{f(mx)}" y="{f(my-12)}" text-anchor="middle">{via}</text>')
         parts.append('</g>')
-    return figure("fig23", 520, 500, "Three ways in: A, Playwright over CDP to crane; B, an AI agent to crane over MCP; C, your program with libcrane linked inside it.", "".join(parts))
+    return figure("fig23", 560, 510, "Three ways in: A, Playwright over CDP to crane; B, an AI agent to crane over MCP; C, your program with libcrane linked inside it.", "".join(parts))
 
 
 def fig_absent():
