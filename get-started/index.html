@@ -27,9 +27,9 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=2dc3bc24">
+<link rel="stylesheet" href="../assets/site.css?v=db2381ae">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="../assets/site.js?v=2dc3bc24" defer></script>
+<script src="../assets/site.js?v=db2381ae" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -89,7 +89,7 @@
     <div class="wrap">
       <h1>Get started</h1>
       <p class="lede">From the one-line install to a first success on each of Crane's four paths, with the limits that come with each and what to do when something fails. Written from Crane's README.</p>
-      <p class="status"><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases">Nightly builds of <code>main</code></a> · pre-0.1, no release yet</span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64 · no Windows build yet</span></p>
+      <p class="status"><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases">Nightly builds of <code>main</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> · pre-0.1, no release yet</span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64 · no Windows build yet</span></p>
     </div>
   </div>
 
@@ -104,7 +104,7 @@
           <li class="sub"><a href="#path">Command not found</a></li>
           <li class="sub"><a href="#by-hand">By hand</a></li>
           <li class="sub"><a href="#quarantine">macOS quarantine</a></li>
-          <li class="sub"><a href="#nightlies">Recent nightlies</a></li>
+          <li class="sub"><a href="#nightlies">Nightly releases</a></li>
           <li class="sub"><a href="#archive">What is in the archive</a></li>
           <li><a href="#cli">Run it</a></li>
           <li><a href="#mcp">AI agents, over MCP</a></li>
@@ -156,7 +156,7 @@ shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 tar -xzf crane-$tag-$target.tar.gz
 mkdir -p ~/.local/bin
 ln -sf &quot;$PWD/crane-$tag-$target/bin/crane-nightly&quot; ~/.local/bin/crane-nightly
-crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre><code><span class="ln c"># a tag from Recent nightlies, and your target: linux-x86_64, linux-arm64, macos-arm64 or macos-x86_64</span><span class="ln">tag=nightly-YYYY-MM-DD target=macos-arm64</span><span class="ln">curl -fLO <span class="nw">https://github.com</span><wbr><span class="nw">/zig-whatwg</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/$tag</span><wbr><span class="nw">/crane-$tag-$target.tar.gz</span></span><span class="ln">curl -fLO <span class="nw">https://github.com</span><wbr><span class="nw">/zig-whatwg</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/$tag</span><wbr><span class="nw">/SHA256SUMS.txt</span></span><span class="ln c"># Linux: sha256sum -c --ignore-missing SHA256SUMS.txt</span><span class="ln">shasum -a 256 -c --ignore-missing SHA256SUMS.txt</span><span class="ln">tar -xzf crane-$tag-$target.tar.gz</span><span class="ln">mkdir -p ~/.local/bin</span><span class="ln">ln -sf &quot;$PWD/crane-$tag-$target/bin/crane-nightly&quot; ~/.local/bin/crane-nightly</span><span class="ln">crane-nightly --version</span></code></pre></div>
+crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre><code><span class="ln c"># a nightly-YYYY-MM-DD tag from the Releases page, and your target: linux-x86_64, linux-arm64, macos-arm64 or macos-x86_64</span><span class="ln">tag=nightly-YYYY-MM-DD target=macos-arm64</span><span class="ln">curl -fLO <span class="nw">https://github.com</span><wbr><span class="nw">/zig-whatwg</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/$tag</span><wbr><span class="nw">/crane-$tag-$target.tar.gz</span></span><span class="ln">curl -fLO <span class="nw">https://github.com</span><wbr><span class="nw">/zig-whatwg</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/$tag</span><wbr><span class="nw">/SHA256SUMS.txt</span></span><span class="ln c"># Linux: sha256sum -c --ignore-missing SHA256SUMS.txt</span><span class="ln">shasum -a 256 -c --ignore-missing SHA256SUMS.txt</span><span class="ln">tar -xzf crane-$tag-$target.tar.gz</span><span class="ln">mkdir -p ~/.local/bin</span><span class="ln">ln -sf &quot;$PWD/crane-$tag-$target/bin/crane-nightly&quot; ~/.local/bin/crane-nightly</span><span class="ln">crane-nightly --version</span></code></pre></div>
         <p>Keep the extracted directory where it is: <code>crane-nightly</code> reads <code>whatwg_snapshot.bin</code> (and on macOS <code>crane-nightly.dSYM</code>) from beside the binary the link points to. Instead of <code>~/.local/bin</code> you can link into <code>/opt/homebrew/bin</code> (Homebrew on Apple silicon) or <code>/usr/local/bin</code> (with <code>sudo</code>). Nightlies built before the rename ship <code>bin/crane</code>: link that file as <code>crane-nightly</code>, as the installer does.</p>
         <table class="table">
           <thead><tr><th scope="col">Asset</th><th scope="col">Runs on</th></tr></thead>
@@ -172,7 +172,7 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <p>The nightly binaries are not yet signed with a Developer ID or notarized by Apple. macOS quarantines a file that a browser downloads, and Gatekeeper refuses to run a quarantined binary that is not notarized. A file that <code>curl</code> fetches (the installer, or the steps above) or that <code>gh release download</code> fetches is not quarantined, and runs. After a browser download, clear the quarantine from the extracted directory once; Gatekeeper stays on for everything else:</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="xattr -dr com.apple.quarantine crane-nightly-YYYY-MM-DD-macos-arm64"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre><code><span class="ln">xattr -dr com.apple.quarantine crane-nightly-YYYY-MM-DD-macos-arm64</span></code></pre></div>
 
-        <h3 id="nightlies">Recent nightlies</h3>
+        <h3 id="nightlies">Nightly releases</h3>
         <p>Nightly pre-releases of <code>main</code> are tagged <code>nightly-YYYY-MM-DD</code>, and the last three are kept on <a class="ext" href="https://github.com/zig-whatwg/crane/releases">the Releases page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. The installer always takes the newest; <code>--version nightly-YYYY-MM-DD</code> picks another, and <code>--list</code> shows what is installed.</p>
 
         <h3 id="archive">What is in the archive</h3>
