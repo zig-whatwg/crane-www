@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T03:47:18+00:00",
+  "generatedAt": "2026-12-04T13:13:33+00:00",
   "title": "Design System: Crane",
   "extensions": {
     "colorMeta": {
@@ -900,40 +900,6 @@
           "oklch(0.950 0.005 256.7)"
         ],
         "darkScheme": "#a8aab0"
-      },
-      "title-rule": {
-        "role": "tertiary",
-        "displayName": "Hairline on Title Block",
-        "canonical": "#3a3d43",
-        "tonalRamp": [
-          "oklch(0.150 0.005 264.4)",
-          "oklch(0.264 0.006 264.4)",
-          "oklch(0.379 0.008 264.4)",
-          "oklch(0.493 0.010 264.4)",
-          "oklch(0.607 0.010 264.4)",
-          "oklch(0.721 0.008 264.4)",
-          "oklch(0.836 0.006 264.4)",
-          "oklch(0.950 0.005 264.4)"
-        ],
-        "darkScheme": "#3a3d43",
-        "note": "Declared locally on the footer title block, not on :root."
-      },
-      "title-link": {
-        "role": "tertiary",
-        "displayName": "Link on Title Block",
-        "canonical": "oklch(0.85 0.07 240)",
-        "tonalRamp": [
-          "oklch(0.150 0.029 240.0)",
-          "oklch(0.264 0.041 240.0)",
-          "oklch(0.379 0.053 240.0)",
-          "oklch(0.493 0.064 240.0)",
-          "oklch(0.607 0.064 240.0)",
-          "oklch(0.721 0.053 240.0)",
-          "oklch(0.836 0.041 240.0)",
-          "oklch(0.950 0.029 240.0)"
-        ],
-        "darkScheme": "oklch(0.85 0.07 240)",
-        "note": "Declared locally on the footer title block, not on :root."
       }
     },
     "typographyMeta": {
@@ -943,7 +909,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section, parts-list, absence-band and Get started step headings."
+        "purpose": "Get started step headings (to 2.15rem)."
       },
       "figure": {
         "displayName": "Figure",
@@ -971,15 +937,23 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase drawing lettering: column heads, figure captions, sheet number, detail tag, title-block fields."
+        "purpose": "Uppercase drawing lettering: column heads, figure captions, sheet number, detail tag, title-block fields; zone letters 700 at 0.78rem, column-strip numerals 650 at 0.72rem."
       },
       "callout": {
         "displayName": "Callout",
-        "purpose": "Uppercase plate names in the exploded view (19px in the 790-unit viewBox); sub-lines 18px, 450, width 92%; balloon numerals 18px, 700."
+        "purpose": "Uppercase plate names in Fig. 1 (19px in the 790-unit viewBox); sub-lines 18px, 450, width 92%; balloon numerals 18px, 700; Get started figures use 20px names, 19px sub-lines, paths in Source Code Pro 18px."
       },
       "code": {
         "displayName": "Code",
         "purpose": "Commands and Zig source; ligatures off."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "The larger section heads: Parts list, Detail A, measured, bill of materials, Not in 0.1, Get started; display voice at 2.2rem to 4.1rem."
+      },
+      "peak": {
+        "displayName": "Peak",
+        "purpose": "The WPT figure only, 3.2rem to 8.6rem, tabular lining numerals; denominator at 360 in ink-2."
       }
     },
     "colorSchemes": {
@@ -1001,17 +975,37 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one easing curve, for the settle and every state change."
+        "purpose": "The one easing curve, for the settle, the drawing-in and every state change."
       },
       {
         "name": "explode",
         "value": "1300ms, delay 150ms, every plate together, from translateY(depth px) to 0",
-        "purpose": "The single authored motion: plates start stacked and separate on load. Off under reduced motion and on phones."
+        "purpose": "The authored arrival: plates start stacked and separate on load. Off under reduced motion, under ?still and on phones."
       },
       {
         "name": "callout-in",
         "value": "opacity 0 to 1, 420ms, delay 1250ms + order x 55ms",
         "purpose": "Callouts fade in once the plates have settled."
+      },
+      {
+        "name": "leader-draw",
+        "value": "stroke-dashoffset 1 to 0 (pathLength 1), 520ms, delay 1250ms + order x 55ms",
+        "purpose": "Leader lines draw in after the assembly."
+      },
+      {
+        "name": "glyph-draw",
+        "value": "stroke-dashoffset 1 to 0, 900ms, delay 1350ms + order x 70ms",
+        "purpose": "Each plate's own geometry is drawn in. Hidden on phones; the Pixels glyph is dotted and not animated."
+      },
+      {
+        "name": "detail-ref",
+        "value": "tag fade 500ms at 2000ms; leader draw 700ms at 2100ms",
+        "purpose": "The Detail A ring tag and leader arrive last."
+      },
+      {
+        "name": "scroll-draw",
+        "value": "1000ms leaders, wires and dimension lines (wires +150ms); WPT bar scaleX 1400ms; triggered once at 15% above the viewport foot",
+        "purpose": "Figures draw as they scroll in. Everything is already drawn without script or under reduced motion."
       },
       {
         "name": "plate-lift",
@@ -1032,6 +1026,14 @@
       {
         "name": "phone",
         "value": "max-width: 44rem"
+      },
+      {
+        "name": "figure-unfloat",
+        "value": "max-width: 56rem (Get started figures stop floating)"
+      },
+      {
+        "name": "frame-wide",
+        "value": "max-width: 80rem (Get started figures narrow to 22rem)"
       }
     ],
     "linework": {
@@ -1040,15 +1042,26 @@
       "hatch": "45deg, 6px pitch, ink at 40%",
       "absent-plate-dash": "7 5",
       "absent-balloon-dash": "4 3",
-      "axis-dash": "14 4 2 4"
+      "axis-dash": "14 4 2 4",
+      "frame": "1.5px ink side rails (1.75rem) and 1px ink strip rules",
+      "glyph": "1.15px ink at 72%, 1.7px in the subsystem hue when lifted",
+      "detail-ring": "dashed 7 5, 1.3px, with a 1px leader and a 1.5px tag",
+      "dimension": "1.1px ink dimension lines, 0.8px ink-2 extension lines, 1px ink end ticks",
+      "absent-figure-dash": "8 6"
     },
     "mark": {
       "status": "approved",
-      "description": "Three stacked isometric plates, the lower two filled, the top one dashed. Awaiting the user's approval; do not treat as settled.",
+      "description": "Three stacked isometric plates, the lower two filled, the top one dashed. Approved by the user, 2026-12-03 (\"the logo is fine\").",
       "files": [
         "assets/mark.svg",
         "favicon.svg"
       ]
+    },
+    "provisional": {
+      "note": "The north star name 'The Service Manual Sheet' and the colour display names were proposed during the build and are not confirmed by the user."
+    },
+    "workflow": {
+      "figures": "python3 tools/drawings.py regenerates fig1, fig3 (index.html) and fig21-fig23 (get-started/index.html) between <!--name:start--> and <!--name:end--> markers, and stamps ?v=<8-char sha1 of site.css+site.js> on both pages. Rerun after any CSS or JS change."
     }
   },
   "components": [
@@ -1096,9 +1109,9 @@
       "name": "Detail A Frame",
       "kind": "card",
       "refersTo": "detail-tag",
-      "description": "A detail-view frame in document blue: spec step beside Crane's source, row by row.",
-      "html": "<div class=\"ds-detail\"><div class=\"ds-detail-tag\">Detail A · DOM Standard § 4.2.5 · pre-insert</div><div class=\"ds-step\" tabindex=\"0\"><div class=\"ds-spec\"><span>1.</span>Ensure pre-insertion validity of <em>node</em> into <em>parent</em> before <em>child</em>.</div><pre class=\"ds-src\">// Step 1: Ensure pre-insertion validity\ntry ensurePreInsertValidity(node, parent, child);</pre></div></div>",
-      "css": ".ds-detail { border: 1.5px solid var(--doc, oklch(0.50 0.15 255)); max-width: 48rem; } .ds-detail-tag { background: var(--doc, oklch(0.50 0.15 255)); color: var(--doc-on, #fff); padding: 0.65rem 1rem; font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-step { display: grid; grid-template-columns: 5fr 7fr; } .ds-step > * { padding: 0.85rem 1rem; margin: 0; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-spec { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.5rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 1rem; line-height: 1.5; color: var(--ink, #1a1b1e); } .ds-spec span { font-family: var(--sans, Archivo, Arial, sans-serif); font-weight: 700; color: var(--doc, oklch(0.50 0.15 255)); } .ds-src { border-left: 1px solid var(--rule, #d3d7dc); background: var(--code-bg, #eef0f3); font-family: var(--mono, 'Source Code Pro', Menlo, monospace); font-size: 0.84rem; line-height: 1.6; color: var(--blue-ink, #0a4a8f); overflow-x: auto; } .ds-step:hover > *, .ds-step:focus-visible > * { background: var(--doc-tint, oklch(0.93 0.035 255)); } .ds-step:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: 3px; }"
+      "description": "Detail view in ink: a paper-2 head band with a dashed round mark and label, spec step beside Crane's source on code ground, row by row.",
+      "html": "<div class=\"ds-detail\"><div class=\"ds-detail-tag\"><span class=\"ds-detail-name\"><span class=\"ds-detail-mark\">A</span>Detail A &middot; DOM Standard &sect; 4.2.5 &middot; pre-insert</span></div><div class=\"ds-step\" tabindex=\"0\"><div class=\"ds-spec\"><span>1.</span>Ensure pre-insertion validity of <em>node</em> into <em>parent</em> before <em>child</em>.</div><pre class=\"ds-src\">// Step 1: Ensure pre-insertion validity\ntry ensurePreInsertValidity(node, parent, child);</pre></div></div>",
+      "css": ".ds-detail { border: 1.5px solid var(--ink, #1a1b1e); max-width: 48rem; } .ds-detail-tag { padding: 0.65rem 1rem; border-bottom: 1px solid var(--ink, #1a1b1e); background: var(--paper-2, #eceef1); font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #1a1b1e); } .ds-detail-name { display: inline-flex; align-items: center; gap: 0.6rem; } .ds-detail-mark { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.4px dashed var(--ink, #1a1b1e); display: inline-grid; place-items: center; font-weight: 750; font-size: 0.85rem; } .ds-step { display: grid; grid-template-columns: 5fr 7fr; } .ds-step > * { padding: 0.85rem 1rem; margin: 0; border-bottom: 1px solid var(--rule, #d3d7dc); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-spec { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.5rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 1rem; line-height: 1.5; color: var(--ink, #1a1b1e); } .ds-spec span { font-family: var(--sans, Archivo, Arial, sans-serif); font-weight: 700; color: var(--doc, oklch(0.50 0.15 255)); } .ds-src { border-left: 1px solid var(--rule, #d3d7dc); background: var(--code-bg, #eef0f3); font-family: var(--mono, 'Source Code Pro', Menlo, monospace); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink, #1a1b1e); } .ds-step:hover > *, .ds-step:focus-visible > * { background: var(--doc-tint, oklch(0.93 0.035 255)); } .ds-step:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: -2px; }"
     },
     {
       "name": "Title Block Footer",
@@ -1106,7 +1119,7 @@
       "refersTo": "titleblock",
       "description": "The drawing's title block on ink: wordmark and colophon, then labelled fields divided by title rules.",
       "html": "<footer class=\"ds-tb\"><div><strong>CRANE</strong><p>A headless web platform engine written in Zig.</p></div><div><span>Status</span>Pre-0.1: nightly builds</div><div><span>Evidence</span><a href=\"#\">Results, every run</a></div><div><span>Sheet</span>1 of 2</div></footer>",
-      "css": ".ds-tb { display: grid; grid-template-columns: 2fr repeat(3, 1fr); background: var(--title, #1a1b1e); color: var(--on-title, #eef0f3); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.92rem; } .ds-tb > div { padding: 0.8rem 1rem 1rem; border-right: 1px solid var(--title-rule, #3a3d43); } .ds-tb > div:last-child { border-right: 0; } .ds-tb strong { font-weight: 800; font-stretch: 118%; letter-spacing: 0.06em; font-size: 1.15rem; } .ds-tb p { font-family: var(--serif, 'Source Serif 4', Georgia, serif); color: var(--on-title-2, #a9aeb5); margin: 0.35rem 0 0; } .ds-tb span { display: block; margin-bottom: 0.3rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-title-2, #a9aeb5); } .ds-tb a { color: var(--title-link, oklch(0.85 0.07 240)); } .ds-tb a:hover { text-decoration-color: currentColor; } .ds-tb a:focus-visible { outline: 2px solid var(--on-title, #eef0f3); outline-offset: 3px; }"
+      "css": ".ds-tb { display: grid; grid-template-columns: 2fr repeat(3, 1fr); background: var(--title, #1a1b1e); color: var(--on-title, #eef0f3); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.92rem; } .ds-tb > div { padding: 0.8rem 1rem 1rem; border-right: 1px solid #3a3d43; } .ds-tb > div:last-child { border-right: 0; } .ds-tb strong { font-weight: 800; font-stretch: 118%; letter-spacing: 0.06em; font-size: 1.15rem; } .ds-tb p { font-family: var(--serif, 'Source Serif 4', Georgia, serif); color: var(--on-title-2, #a9aeb5); margin: 0.35rem 0 0; } .ds-tb span { display: block; margin-bottom: 0.3rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-title-2, #a9aeb5); } .ds-tb a { color: oklch(0.85 0.07 240); } .ds-tb a:hover { text-decoration-color: currentColor; } .ds-tb a:focus-visible { outline: 2px solid var(--on-title, #eef0f3); outline-offset: 3px; }"
     },
     {
       "name": "Note and Warning",
@@ -1115,23 +1128,54 @@
       "description": "A dashed hairline note with a label title; a warning turns the frame solid ink.",
       "html": "<div class=\"ds-note\"><span>Note</span>Each archive is checked against SHA256SUMS.</div><div class=\"ds-note ds-warn\"><span>Never run a bare zig build</span>Name a step and pass -j2.</div>",
       "css": ".ds-note { border: 1px dashed var(--rule-strong, #a6acb4); padding: 0.9rem 1.1rem; max-width: 40rem; margin: 0 0 1rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 0.98rem; color: var(--ink, #1a1b1e); background: var(--paper, #f7f8f9); } .ds-note span { display: block; margin-bottom: 0.3rem; font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #1a1b1e); } .ds-warn { border-style: solid; border-color: var(--ink, #1a1b1e); }"
+    },
+    {
+      "name": "Sheet Frame Zone Strip",
+      "kind": "custom",
+      "refersTo": "zone-strip",
+      "description": "The drawing sheet's border: an 8-cell numbered column strip and a zone letter on the rail.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-zones\"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class=\"ds-zone\"><b>B</b><p>Section content sits inside the rails.</p></div></div>",
+      "css": ".ds-frame { margin: 0 1.75rem; border-inline: 1.5px solid var(--ink, #1a1b1e); max-width: 40rem; } .ds-zones { display: grid; grid-template-columns: repeat(8, 1fr); border-bottom: 1px solid var(--ink, #1a1b1e); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.72rem; font-weight: 650; font-stretch: 80%; color: var(--ink-2, #55585e); font-variant-numeric: tabular-nums; } .ds-zones span { text-align: center; padding: 0.2rem 0; border-left: 1px solid var(--rule, #d3d7dc); } .ds-zones span:first-child { border-left: 0; } .ds-zone { position: relative; padding: 1rem; } .ds-zone b { position: absolute; top: -1px; left: calc(-1.75rem - 1.5px); width: 1.75rem; padding: 0.45rem 0; border-top: 1.5px solid var(--ink, #1a1b1e); text-align: center; font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.78rem; font-weight: 700; } .ds-zone p { margin: 0; font-family: var(--serif, 'Source Serif 4', Georgia, serif); }"
+    },
+    {
+      "name": "Peak Figure with Dimension Bar",
+      "kind": "custom",
+      "refersTo": "peak-figure",
+      "description": "The one oversized number in passing green over a dimensioned bar whose passing share fills green.",
+      "html": "<figure class=\"ds-peak\"><p class=\"ds-peak-n\"><span>1,908,500</span><span class=\"ds-of\"> / 1,916,620</span></p><div class=\"ds-dim\"><span>1,908,500 passing</span></div><div class=\"ds-bar\"><div class=\"ds-pass\"></div></div></figure>",
+      "css": ".ds-peak { margin: 0; max-width: 44rem; } .ds-peak-n { font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 3.4rem; font-weight: 770; font-stretch: 104%; letter-spacing: -0.04em; line-height: 0.9; margin: 0 0 1rem; font-variant-numeric: tabular-nums lining-nums; color: var(--pass, #2e7d32); } .ds-of { color: var(--ink-2, #55585e); font-weight: 360; } .ds-dim { position: relative; height: 1.7rem; display: flex; align-items: center; justify-content: center; border-inline: 1px solid var(--ink, #1a1b1e); width: 99.6%; font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.82rem; font-stretch: 86%; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2, #55585e); } .ds-dim::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink, #1a1b1e); } .ds-dim span { position: relative; background: var(--paper, #f7f8f9); padding: 0 0.6rem; } .ds-bar { display: flex; height: 2.75rem; border: 1.5px solid var(--ink, #1a1b1e); margin: 0.35rem 0; } .ds-pass { width: 99.6%; background: var(--pass, #2e7d32); }"
+    },
+    {
+      "name": "Revision Table",
+      "kind": "custom",
+      "refersTo": "revisions",
+      "description": "The title block's revision table: rev letter, date and the nightly build it links to.",
+      "html": "<div class=\"ds-rev\"><span class=\"ds-rev-t\">Revisions</span><table><thead><tr><th>Rev</th><th>Date</th><th>Build</th></tr></thead><tbody><tr><td>C</td><td>3 Dec 2026</td><td><a href=\"#\">nightly-2026-12-03</a></td></tr><tr><td>B</td><td>2 Dec 2026</td><td><a href=\"#\">nightly-2026-12-02</a></td></tr></tbody></table></div>",
+      "css": ".ds-rev { background: var(--title, #1a1b1e); color: var(--on-title, #eef0f3); padding: 0.6rem 1rem 1rem; font-family: var(--sans, Archivo, Arial, sans-serif); } .ds-rev-t { display: block; margin-bottom: 0.3rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-title-2, #a9aeb5); } .ds-rev table { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 0.86rem; } .ds-rev th, .ds-rev td { text-align: left; padding: 0.25rem 1.25rem 0.25rem 0; border-bottom: 1px solid #3a3d43; font-weight: 450; } .ds-rev th { color: var(--on-title-2, #a9aeb5); font-weight: 600; } .ds-rev td:first-child { font-weight: 700; width: 3rem; } .ds-rev a { color: oklch(0.85 0.07 240); }"
     }
   ],
   "narrative": {
     "northStar": "The Service Manual Sheet",
-    "overview": "Crane is drawn the way an engine is documented in a service manual. The site is a set of drawing sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), and every surface is a part a draughtsman would recognise: an exploded axonometric of the engine, numbered callout balloons on leader lines, a parts list keyed to them, a detail-view frame, schedule tables with hairlines, and a title block for a footer. The top plate of the drawing, Pixels, is an empty dashed outline: \"minus the pixels\" made literal, and the reason dashed grey means absence everywhere in the system.\n\nThe ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration: each engine subsystem keeps one hue on its balloons and key, and a plate takes its hue only while it is lifted (hovered, focused or read); at rest the drawing is ink on paper. Every section sits on the same paper; only the footer's title block is ink. Green and red are held back for pass and fail. Type is Archivo on its width axis (expanded for display, condensed for lettering), with Source Serif 4 for reading and Source Code Pro for commands.\n\nThe density is a working drawing's: generous margins around tight, ruled tables. Motion is one authored event, the assembly coming apart on arrival, plus a plate lifting along its leader line when its part is pointed at. The mark (three stacked isometric plates, the top one dashed) is a **proposal awaiting the user's approval**; PRODUCT.md forbids treating any mark as settled until then.",
+    "overview": "\n**Creative North Star: \"The Service Manual Sheet\"**\n\nCrane is drawn the way an engine is documented in a service manual, and the site is the drawing sheet itself. It is two sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), each inside a ruled frame: ink side rails carrying zone letters (A to F, one per section, on both rails) and a numbered column strip, 1 to 8, along the top and the bottom edge. Inside the frame every surface is a part a draughtsman would recognise: an exploded axonometric of the engine with the parts' own geometry drawn on each plate, numbered callout balloons on leader lines, a Detail A ring pointing to the spec-beside-source view, a parts list keyed to the balloons, schedule tables with hairlines, dimensioned figures, and a title block with a revision table for a footer. The top plate, Pixels, is an empty dashed outline: \"minus the pixels\" made literal, and the reason dashed grey means absence everywhere in the system. It returns in \"Not in 0.1\" as a dashed plate dimensioned clientX 0 and clientY 0.\n\nThe ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration, and it is restrained (the user, 2026-12-03: \"too much color, I just didn't want to go monochromatic\"): plates rest as ink on paper and take their subsystem hue only while lifted; colour lives in the balloons, the colour key, the selected path tab and the step balloons. Every section sits on paper; only the footer title block is ink. Green and red are held back for pass and fail, and green appears only on passing figures. Type is Archivo on its width axis (expanded for display, condensed for lettering), Source Serif 4 for reading, Source Code Pro for commands.\n\nThe site was called \"too basic\" by the user, who chose the drawing's own vocabulary as the answer: part geometry, the frame, larger section heads, paced sections and drawn motion. Density follows the drawing, not a template: sections are paced as dense (tight, ruled tables), peak (the WPT result at full scale) and quiet (the absence band, with room around it). Motion is drawing: the assembly comes apart once on arrival, then the pen lines draw themselves in; figures lower on the page draw their leaders, wires and dimension lines as they scroll in.\n\nThe mark (three stacked isometric plates, the top one dashed) is **approved** (the user, 2026-12-03: \"the logo is fine\"). The name \"The Service Manual Sheet\" and the colour names below were proposed during the build and have not been confirmed by the user; they stand until the build contradicts them.",
     "keyCharacteristics": [
-      "Exploded axonometric of nine plates, numbered 1 to 9, the top plate dashed and empty.",
-      "Colour-keyed assembly: protocols magenta-violet, runtime amber, network and storage teal, document blue, engine slate.",
+      "A framed drawing sheet: side rails with zone letters, a numbered 1-8 column strip, a title block with revisions.",
+      "Exploded axonometric of nine plates, numbered 1 to 9, each with its own drawn geometry; the top plate dashed and empty; a Detail A ring leading to the source.",
+      "Restrained, keyed colour: ink on paper at rest, subsystem hue only when lifted or on balloons and the key.",
       "Hairline-ruled, square-cornered parts: tables, frames and title blocks instead of cards.",
       "Archivo's width axis carries the voice: expanded headings, condensed caps lettering.",
       "No shadows, no gradients; depth is drawn, not lit.",
-      "Dashed grey always means \"not here\" (not in 0.1, not yet)."
+      "Dashed grey always means \"not here\" (not in 0.1, not yet).",
+      "Figures are generated from `tools/drawings.py`, never hand-edited."
     ],
     "rules": [
       {
         "name": "The Subsystem Key Rule",
-        "body": "A subsystem keeps one hue everywhere it appears (plate, balloon, key dot, active row tint), and no subsystem may be green or red.",
+        "body": "A subsystem keeps one hue everywhere it appears (balloon, key dot, lifted plate and glyph, active row tint), and no subsystem may be green or red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink At Rest Rule",
+        "body": "A plate is ink on paper until it is lifted. Colour is earned by interaction, not applied by default (the user: \"too much color\").",
         "section": "colors"
       },
       {
@@ -1141,7 +1185,7 @@
       },
       {
         "name": "The One Paper Rule",
-        "body": "Every section sits on paper; the footer title block alone is ink, and it re-binds the ink tokens rather than restyling its children. Colour lives in the subsystem key, the selected path and the step balloons, never in section grounds (the user, 2026-12-03: \"too much color\").",
+        "body": "Every section sits on paper; the footer title block alone is ink, and it re-binds the ink tokens rather than restyling its children. Never tint a section ground.",
         "section": "colors"
       },
       {
@@ -1151,7 +1195,7 @@
       },
       {
         "name": "The Width Axis Rule",
-        "body": "Width carries hierarchy: expanded (108 to 118%) for display, headlines and the wordmark; condensed (78 to 90%) for labels, callouts and balloon numerals; normal for UI.",
+        "body": "Width carries hierarchy: expanded (104 to 118%) for display, section heads and the wordmark; condensed (78 to 90%) for labels, callouts and balloon numerals; normal for UI.",
         "section": "typography"
       },
       {
@@ -1165,21 +1209,28 @@
         "section": "typography"
       },
       {
+        "name": "The One Peak Rule",
+        "body": "Only one number on the site is set at Peak size: the WPT result. Everything else stays at Figure or below.",
+        "section": "typography"
+      },
+      {
         "name": "The Drawn Depth Rule",
         "body": "Depth comes from the drawing's geometry and hatching, never from light. If a surface needs to stand forward, rule it or draw it; do not shadow it.",
         "section": "elevation"
       },
       {
-        "name": "The One Motion Rule",
-        "body": "The assembly comes apart once, on arrival. Everything else is a state change of at most 360ms.",
+        "name": "The Drawn Motion Rule",
+        "body": "Motion is the pen drawing, not an object moving: the assembly separates once, lines draw on and are done; nothing loops, bounces or follows the pointer. State changes are at most 360ms.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put every new surface on paper; keep colour to the subsystem key and the few blue actions, and never tint a whole section.",
-      "**Do** key anything about a subsystem to its hue family (`proto`, `run`, `net`, `doc`, `eng`) across plate, balloon, key and active tint.",
+      "**Do** put every new surface on paper; keep colour to the subsystem key, balloons, the selected path and step balloons, and never tint a whole section.",
+      "**Do** leave plates ink on paper at rest and let the subsystem hue appear only when lifted.",
+      "**Do** key anything about a subsystem to its hue family (`proto`, `run`, `net`, `doc`, `eng`) across balloon, key and lifted plate.",
       "**Do** draw absence as a dashed absence-grey outline, and say in words what is absent.",
-      "**Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames and title blocks.",
+      "**Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames, zone strips and title blocks.",
+      "**Do** give a new figure its own drawn geometry in the plates' vocabulary, generated from `tools/drawings.py`, with leaders and dimension lines that draw on scroll.",
       "**Do** set reading text in Source Serif 4 at 64ch and lettering in condensed Archivo caps at 0.78rem.",
       "**Do** keep every figure in tabular lining numerals, with its run and date beside it.",
       "**Do** use the approved mark as drawn: three plates, the top one dashed, never filled."
@@ -1187,8 +1238,9 @@
     "donts": [
       "**Don't** use shadows, gradients or rounded cards; depth is drawn, and corners are square except the 2px hairline radius and the circular balloons.",
       "**Don't** use green, red or blocking grey for anything but pass, failure and blocking, and never give a subsystem a green or red hue.",
-      "**Don't** use a dashed outline as decoration; dashed means not here.",
-      "**Don't** add motion beyond the single assembly-to-exploded settle and sub-400ms state changes; reduced motion gets the settled drawing.",
+      "**Don't** use a dashed outline as decoration; dashed means not here (the Detail A ring is the one drafting-convention exception).",
+      "**Don't** add motion that loops, bounces or follows the pointer; motion is the assembly settling, pen lines drawing on once, and state changes of at most 360ms. Reduced motion gets the settled drawing.",
+      "**Don't** set a second number at Peak size, or section heads smaller than the Section role.",
       "**Don't** reach for the category's split hero with a terminal card, a three-up feature grid, dark neon or terminal costume."
     ]
   }

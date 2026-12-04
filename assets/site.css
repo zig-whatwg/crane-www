@@ -308,7 +308,7 @@ strong { font-weight: 650; }
   margin: 0;
 }
 .cmd + .cmd { margin-top: 0.5rem; }
-.cmd pre { margin: 0; padding: 0.7rem 0.85rem; white-space: pre; overflow-x: auto; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
+.cmd pre { margin: 0; padding: 0.7rem 0.85rem; white-space: pre; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
 .cmd .c { color: var(--ink-2); }
 .cmd .k { color: var(--blue-ink); }
 .copy {
