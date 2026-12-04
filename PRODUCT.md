@@ -54,7 +54,8 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   until 0.1 is tagged; four targets (linux-x86_64, linux-arm64 with glibc 2.31+, macos-arm64,
   macos-x86_64, macOS 13+). Each archive: `bin/crane`, the V8 snapshot, `lib/libcrane.a`,
   `include/crane.h`, licences and `BUILD_INFO.txt`, checked with SHA256SUMS.
-- Use: `crane [url]` starts a daemon - CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223/mcp (or stdio with
+- Install (the user, 2026-12-04; README since 2026-12-03): one line, `curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash`, then `crane-nightly --version`. The installer picks the newest nightly for the machine, checks SHA256SUMS, unpacks into `~/.crane/nightly/<tag>/` and links `~/.local/bin/crane-nightly`; options after `bash -s --` (`--version`, `--bin-dir`, `--modify-path`, `--list`, `--rollback`, `--uninstall`). Nightlies install as `crane-nightly`, a release (none yet) as `crane`; they never share a name. Installation must be one of the first things a visitor sees (the user, 2026-12-04).
+- Use: `crane-nightly [url]` (a release: `crane [url]`) starts a daemon - CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223/mcp (or stdio with
   `--mcp`); Playwright `chromium.connectOverCDP`, Puppeteer `connect({browserURL})`, or crane as the
   `executablePath`; `claude mcp add crane -- crane --mcp`; Zig `zig fetch --save
   git+https://github.com/zig-whatwg/crane#main` and the C ABI.
@@ -84,6 +85,12 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - Building from source needs a pinned Zig (0.17.1-dev+77c319a0f0) and V8 15.7.112.43; never a bare
   `zig build`.
 - Status: pre-0.1. No tagged release yet.
+
+## Media
+
+- Crane Weekly (the user's weekly video series): playlist https://www.youtube.com/playlist?list=PLP0yDTwEK-aI ; six episodes as of 2026-12-04 (Ep 1 dpp-nEZfR5M "What six weeks built", Ep 2 f8Pcc0NqjPE "Deterministic tests", Ep 3 jSwhRgzCNig "The memory diet", Ep 4 n0LcDh2_oNU "Past 1.9 million", Ep 5 gnBaNBQpPug "Unblocked", Ep 6 6I92EVW68qY "Audit week"); covers in ~/projects/crane_explainer/videos/crane-weekly-0N-*/thumbnail.png. Videos play inline on the site, never redirecting (the user, 2026-12-04).
+- An overview video of what Crane is and its goals is in production by the user; the site carries a placeholder until it exists.
+- Roadmap content comes from docs/roadmap.toml (0.1 requirements, 0.2 items, later), shown dated.
 
 ## Brand Commitments
 
