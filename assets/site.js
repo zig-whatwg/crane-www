@@ -98,6 +98,20 @@
     for (const el of drawn) el.classList.add("is-drawn");
   }
 
+  // The overview video: once a YouTube id is set on the slot, the slot plays it (privacy-enhanced embed).
+  for (const slot of document.querySelectorAll(".video-slot[data-youtube]")) {
+    const id = slot.dataset.youtube.trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue;
+    const frame = Object.assign(document.createElement("iframe"), {
+      src: `https://www.youtube-nocookie.com/embed/${id}`,
+      title: "Crane: an overview",
+      loading: "lazy",
+      allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture",
+      allowFullscreen: true,
+    });
+    slot.querySelector("svg")?.replaceWith(frame);
+  }
+
   // Spec steps and their lines of source light as one row.
   for (const step of document.querySelectorAll(".step")) {
     step.addEventListener("pointerenter", () => step.classList.add("is-active"));

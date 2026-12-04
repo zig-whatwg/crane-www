@@ -339,15 +339,15 @@ Each family carries a base (balloon fill and key dot), `-tint` (plate top), `-mi
 
 ## Layout
 
-The page is a drawing sheet. `main` is a frame: 1.75rem side rails (`rail`) with 1.5px ink inner borders, and an 8-column numbered strip (1 to 8) across the top and again at the bottom edge, each cell divided by a hairline. Each section carries a zone letter on both rails: A to F on Sheet 1 (assembly, Detail A, measured, bill of materials, Not in 0.1, Get started) and A to F on Sheet 2 (one per step, placed beside the step's balloon). The strip's height (`zones-h`) is subtracted from the sticky drawing so Fig. 1 still fills the viewport. On phones the rails go to zero, the frame borders drop, the strip shows four columns, and zone letters become small tabs at the section's top-left corner.
+The page is a drawing sheet. `main` is a frame: 1.75rem side rails (`rail`) with 1.5px ink inner borders, and an 8-column numbered strip (1 to 8) across the top and again at the bottom edge, each cell divided by a hairline. Each section carries a zone letter on both rails: A to F on Sheet 1 (assembly, Detail A, measured, roadmap, Crane Weekly, bill of materials) and A to F on Sheet 2 (one per step, placed beside the step's balloon). The strip's height (`zones-h`) is subtracted from the sticky drawing so Fig. 1 still fills the viewport. On phones the rails go to zero, the frame borders drop, the strip shows four columns, and zone letters become small tabs at the section's top-left corner.
 
-The recurring grid is a 5:7 split (`minmax(0, 5fr) minmax(0, 7fr)`): the home assembly (text and picker left, drawing right), every section head (heading left, intro right, bottom-aligned), the Detail A spec and source columns, its footer, and the bill of materials. The Get started sheet is a 15rem sheet index beside the body, with small figures floated right of their step (26rem, 42% wide; unfloated at 56rem).
+The home assembly is an 11:13 split (`minmax(0, 11fr) minmax(0, 13fr)`): one long text column (headline, install block, overview video slot, four ways to use it, parts list) beside the sticky drawing. The recurring grid elsewhere is a 5:7 split (`minmax(0, 5fr) minmax(0, 7fr)`): every section head (heading left, intro right, bottom-aligned), the Detail A spec and source columns, its footer, and the bill of materials. The Get started sheet is a 15rem sheet index beside the body, with small figures floated right of their step (26rem, 42% wide; unfloated at 56rem).
 
-Pacing varies on purpose. Sections pad by `section` (3rem to 5.5rem); dense sections (Detail A, bill of materials) tighten to 2.5rem to 4rem; the quiet section (Not in 0.1) opens to 4.5rem to 8rem. The peak section sets the WPT result at full scale above a dimension bar. Sections are separated by a full-width 1px ink rule. Prose is held to 64ch; ledes to 40 to 44ch; part descriptions to 52ch.
+Pacing varies on purpose. Sections pad by `section` (3rem to 5.5rem); dense sections (Detail A, bill of materials) tighten to 2.5rem to 4rem; the roadmap and Crane Weekly hold the standard pad. The peak section sets the WPT result at full scale above a dimension bar. Sections are separated by a full-width 1px ink rule. Prose is held to 64ch; ledes to 40 to 44ch; part descriptions to 52ch.
 
 The masthead is a sticky title-block strip 3.5rem tall (3.25rem on phones), split by vertical ink rules into the wordmark, the sheet number and three nav cells. On desktop the drawing is sticky beside the parts list, so plates lift beside the rows being read.
 
-Breakpoints: at 68rem the assembly collapses to one column (hero, then drawing, then parts), the 5:7 splits stack, the title block goes to two columns and the sheet index becomes a two-column list. At 44rem the drawing leads the page, cropped to 20.5rem and held half assembled with balloons only (no names, larger numerals, no glyphs and no Detail A tag), the path tabs go 2 by 2, Detail A stacks spec over source, schedules become stacked rows, the release-target switch becomes 2 by 2, the title block goes to one column, the sheet index hides, and the frame is reduced as above.
+Breakpoints: at 68rem the assembly collapses to one column (hero, then drawing, then parts), the 5:7 splits stack, the title block goes to two columns and the sheet index becomes a two-column list. At 44rem the headline and install block lead the page (installation is the first thing a visitor sees, the user 2026-12-04), then the drawing, cropped to 20.5rem and held half assembled with balloons only (no names, larger numerals, no glyphs and no Detail A tag), the install platform switch goes 2 by 2 with Copy above the first line, Detail A stacks spec over source, schedules become stacked rows, the release-target switch becomes 2 by 2, the title block goes to one column, the sheet index hides, and the frame is reduced as above.
 
 ## Elevation & Depth
 
@@ -385,10 +385,22 @@ The mark (approved by the user, 2026-12-03) is three stacked isometric plates, t
 - **Rails:** 1.75rem side margins ruled in 1.5px ink; a zone letter (Archivo 700) sits at the top of each section on both rails, over a 1.5px ink rule.
 - **Strip:** 8 cells numbered 1 to 8, label-size, in ink-2, hairline-divided, ruled in ink along the top and the bottom. Decorative (`aria-hidden`).
 
-### Path picker (tabs)
-- **Character:** the page's primary action, a working tablist set like a drawing's revision table.
-- **Shape:** four square cells in a 1px ink frame, divided by ink rules; the selected panel hangs beneath in the same frame.
-- **States:** hover `paper-2`; selected fills document blue with white text, its inline balloon turning paper. Arrow keys, Home and End move between tabs. Without script, every panel shows in sequence.
+### Install block (the primary action)
+- **Character:** the first instruction on the sheet: the README's nightly install, set where the hero's action would be (the user, 2026-12-04: "one of the first things people see").
+- **Shape:** a heading row (Install the nightly, and the newest tag in label type), a four-cell platform switch in a 1px ink frame, then the command block in the same frame: `tag` and `target`, a `base` URL, two `curl -fLO`, the SHA-256 check (shasum on macOS, sha256sum on Linux), `tar -xzf`, `crane --version`. Copy sits top right over the short first line.
+- **States:** the selected platform fills document blue; script fills the newest `nightly-*` tag from GitHub's releases API and the platform guessed from the visitor's OS. Without script, macOS arm64 and the tag the page was written with.
+
+### Overview video slot
+A 16:9 dashed frame with a dashed play triangle (dashed means not yet, as on the Pixels plate) and a caption, "Fig. 2 · Overview video, in production". Setting `data-youtube` on the figure to an 11-character video id makes site.js replace the frame with a privacy-enhanced YouTube embed; nothing else changes.
+
+### Four ways to use it
+Four articles in the assembly column, each a heading with an inline balloon (keyed: MCP and CDP in the protocol hue, embedding in the engine hue, the CLI in ink), one sentence, its commands and a "full recipe" link to Get started: the command line, an AI agent over MCP, Playwright or Puppeteer over CDP, a Zig or C program.
+
+### Roadmap (0.1, then 0.2)
+A 1.5px ink frame split in two milestones. Each opens with its version at display scale (0.1 in ink at 780; 0.2 in ink-2 at 420) and a title. 0.1 states its gate (0 blocking WPT files, green on the figure) and lists its requirements; 0.2 opens with the Pixels plate figure (approximate layout) and lists what follows; a closing line names what comes later. Status marks are drawn circles: filled (done), half-filled (in progress), dashed in absence grey (to do), with a legend. Content comes from `docs/roadmap.toml`, dated.
+
+### Crane Weekly
+The series as plates: a three-column grid, newest episode spanning two columns and two rows, the rest in order; each a 16:9 cover (the episode's own thumbnail, WebP, 1px ink frame), "Episode n" in label type, the title, the dates it covers and, where the episode's post copy gives one, a sentence. Each links to the episode on YouTube within the playlist. Hover lifts the cover 4px.
 
 ### Command block and copy button
 - **Style:** `code-bg` with a 1px `rule` border and 2px radius; commands in Source Code Pro at 0.86rem, comments in ink-2, keywords in `blue-ink`.
@@ -413,10 +425,10 @@ Nine plates on a dash-dot centre axis, each a focusable button with a leader lin
 ### Measurement: the peak and the schedule
 - **Peak:** the WPT result at Peak size in passing green with a dimension bar beneath: a 2.75rem bar in a 1.5px ink frame, its passing share filled green, bracketed by dimension lines (1px ink end ticks, uppercase condensed Archivo caption) and a leader to the remainder note. The bar fills on scroll.
 - **Schedule:** Archivo rows ruled in hairlines, a 1.5px header rule, row heads at 26% width with serif small print, big tabular figures (passing figures in conformance green), a "beside it" comparison list and a dated run link. The caption sits below, in serif. On phones each row stacks.
-- The same schedule pattern, on paper, lists the four paths ("Start where you are") and the bill of materials, whose paths break only at `/` and `_`.
+- The same schedule pattern, on paper, lists the bill of materials, whose paths break only at `/` and `_`.
 
-### Small figures (Get started 2.1 to 2.3, Not in 0.1)
-Generated isometric blocks, ports, wires and leaders in the plates' own drawing vocabulary: 2.1 the archive drawn apart, 2.2 one process with two ports, 2.3 three ways in (Playwright over CDP, an agent over MCP, a program with libcrane). Balloons are keyed only where a subsystem is meant; labels at callout size, paths in mono. The Not in 0.1 figure is the Pixels plate dashed, dimensioned clientX 0 and clientY 0. Leaders, wires and dimension lines draw on scroll. A caption in label type sits under a `rule`.
+### Small figures (Get started 2.1 to 2.3, the roadmap's Pixels plate)
+Generated isometric blocks, ports, wires and leaders in the plates' own drawing vocabulary: 2.1 the archive drawn apart, 2.2 one process with two ports, 2.3 three ways in (Playwright over CDP, an agent over MCP, a program with libcrane). Balloons are keyed only where a subsystem is meant; labels at callout size, paths in mono. The roadmap's 0.2 figure is the Pixels plate dashed, dimensioned clientX 0 and clientY 0. Leaders, wires and dimension lines draw on scroll. A caption in label type sits under a `rule`.
 
 ### Title block (footer)
 A five-column grid (2fr, then four 1fr) on title ink: the wordmark and colophon, then Status, Source, Evidence and Sheet fields, each headed by a label and divided by a dark hairline. Below, a full-width revision table (Rev, Date, Build) lists the last three nightlies as revisions C, B, A, each linking its release; script refreshes it from the releases API, and the markup carries the last known three. Two columns at 68rem, one at 44rem.
