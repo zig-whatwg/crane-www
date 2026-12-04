@@ -179,17 +179,6 @@
             <pre><code><span class="ln">claude mcp add crane -- crane-nightly --mcp</span></code></pre>
           </div>
           <p class="after">Then ask your agent to open a page.</p>
-          <div class="code">
-            <div class="box-head"><span class="what">mcpServers JSON · Cursor and most clients</span><button class="copy" type="button" data-what="the mcpServers JSON" data-copy='{ "mcpServers": { "crane": { "command": "/Users/&lt;you&gt;/.local/bin/crane-nightly", "args": ["--mcp"] } } }'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the mcpServers JSON</span></button></div>
-<pre><code>{
-  <span class="str">"mcpServers"</span>: {
-    <span class="str">"crane"</span>: {
-      <span class="str">"command"</span>: <span class="str">"/Users/&lt;you&gt;/.local/bin/crane-nightly"</span>,
-      <span class="str">"args"</span>: [<span class="str">"--mcp"</span>]
-    }
-  }
-}</code></pre>
-          </div>
         </div>
       </section>
 
@@ -207,11 +196,6 @@
             <div class="box-head"><span class="what">Playwright · playwright-core</span><button class="copy" type="button" data-what="the Playwright lines" data-copy='import { chromium } from "playwright-core";&#10;const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Playwright lines</span></button></div>
 <pre><code><span class="kw">import</span> { chromium } <span class="kw">from</span> <span class="str">"playwright-core"</span>;
 <span class="kw">const</span> browser = <span class="kw">await</span> chromium.connectOverCDP(<span class="str">"http://127.0.0.1:9222"</span>);</code></pre>
-          </div>
-          <div class="code">
-            <div class="box-head"><span class="what">Puppeteer · puppeteer-core</span><button class="copy" type="button" data-what="the Puppeteer lines" data-copy='import puppeteer from "puppeteer-core";&#10;const browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:9222" });'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Puppeteer lines</span></button></div>
-<pre><code><span class="kw">import</span> puppeteer <span class="kw">from</span> <span class="str">"puppeteer-core"</span>;
-<span class="kw">const</span> browser = <span class="kw">await</span> puppeteer.connect({ browserURL: <span class="str">"http://127.0.0.1:9222"</span> });</code></pre>
           </div>
         </div>
       </section>
