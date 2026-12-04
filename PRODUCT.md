@@ -91,7 +91,8 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 ## Site decisions (the user, 2026-12-04, design pass)
 
 - No analytics. Encourage visitors to star and fork Crane on GitHub (header star button, closing band, footer).
-- Roadmap open items from the GitHub milestones 0.1 and 0.2 (scripted, dated).
+- Roadmap: a static scope of what 0.1 and 0.2 are for, with links to the GitHub milestones; no status, counts or
+  in-progress marks to keep current (the user, 2026-12-04).
 - No MCP parity number on the home page; link the parity report.
 - State prominently that Crane is built in public by people and AI agents (AGENTS.md, merge gates).
 - The overview video keeps a large 16:9 placeholder until its YouTube id exists.

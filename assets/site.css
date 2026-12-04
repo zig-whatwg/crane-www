@@ -679,3 +679,8 @@ footer .about .btn { color: var(--ink); }
 .transcript figcaption { padding: 0 var(--s-4) var(--s-4); font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-2); }
 .transcript.compact .tx li { grid-template-columns: minmax(0, 1fr) auto; }
 .tx-tag { justify-self: end; font-family: var(--sans); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em; color: var(--ink-2); border: 1px solid var(--rule-strong); padding: 0 var(--s-2); line-height: 1.6; margin-top: 0.15em; }
+
+/* Roadmap scope: what each release is for, no status to keep current. */
+.scope { list-style: none; margin: var(--s-4) 0 0; padding: 0; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: var(--fs-ui); line-height: var(--lh-ui); }
+.scope li { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.scope .no { color: var(--ink-2); font-size: var(--fs-small); }

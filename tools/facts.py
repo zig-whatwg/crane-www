@@ -4,11 +4,11 @@
     python3 tools/facts.py --dry-run  # fetch, then print the diff; write nothing
 
 A figure lives in the pages between <!--fact:NAME--> and <!--/fact:NAME-->, once per page, and nowhere else: the
-results site (https://zig-whatwg.github.io/crane/) and the GitHub API are the only sources, and this script is the
+results site (https://zig-whatwg.github.io/crane/) is the only source, and this script is the
 only writer. It never invents a value: when a source cannot be fetched, or does not say what this script expects
 (a figure, its date, a run id), the region keeps what it had and the script says so and exits 1.
 
-Python 3 standard library only. Set GITHUB_TOKEN (or GH_TOKEN) to lift the API's 60-requests-an-hour limit.
+Python 3 standard library only.
 """
 import argparse
 import datetime
@@ -26,18 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "get-started/index.html"]
 RESULTS = "https://zig-whatwg.github.io/crane/"
 REPO = "https://github.com/zig-whatwg/crane"
-API = "https://api.github.com/repos/zig-whatwg/crane"
 TODAY = datetime.date.today()
 
-# Milestone 0.2 items the home page names, in this order (approximate geometry, #53, has its own box).
-SELECTED_02 = [47, 55, 46, 38]
-# Open issues are grouped by their first matching label.
-THEMES = [
-    ("Bugs", {"bug"}),
-    ("Conformance", {"conformance"}),
-    ("Tooling and build", {"tooling", "build", "refactor", "wpt-runner"}),
-    ("Docs", {"docs"}),
-]
 
 
 class FactError(Exception):
@@ -115,9 +105,6 @@ def page(path):
 
 
 @functools.lru_cache(None)
-def api(path):
-    return fetch(API + path, "application/vnd.github+json")
-
 
 # ------------------------------------------------------------------ parsers
 
@@ -200,31 +187,7 @@ def parse_performance(html):
 
 
 
-def parse_milestone(text, title):
-    for m in json.loads(text):
-        if m.get("title") == title:
-            return {"number": m["number"], "title": title, "open": m["open_issues"], "closed": m["closed_issues"],
-                    "url": m["html_url"]}
-    raise FactError(f"no milestone {title}")
 
-
-def parse_issues(text):
-    return [{"number": i["number"], "title": i["title"], "url": i["html_url"],
-             "labels": [label["name"] for label in i.get("labels", [])]}
-            for i in json.loads(text) if "pull_request" not in i]
-
-
-def group_issues(issues):
-    groups = {name: [] for name, _ in THEMES}
-    groups["Other"] = []
-    for i in issues:
-        for name, labels in THEMES:
-            if labels & set(i["labels"]):
-                groups[name].append(i)
-                break
-        else:
-            groups["Other"].append(i)
-    return [(name, items) for name, items in groups.items() if items]
 
 
 # ------------------------------------------------------------------ renderers
@@ -284,51 +247,6 @@ def render_perf(d):
         '''
 
 
-def render_renderer(d):
-    return (f'<a href="{RESULTS}#exempt-needs-renderer">{fmt(d["renderer"])} WPT files</a> wait on it '
-            f'(generation {d["generation"]}, {time(d["date"])})')
-
-
-
-
-def issue_item(i, doing_label="in-progress"):
-    doing = doing_label in i["labels"]
-    state = '<span class="vh">In progress: </span>' if doing else ""
-    return (f'<li class="{"st-doing" if doing else "st-todo"}"><span class="st" aria-hidden="true"></span>'
-            f'<span class="what">{state}<a href="{esc(i["url"])}">{esc(i["title"])}</a> <span class="no">#{i["number"]}</span></span></li>')
-
-
-def render_m01(ms, issues, today):
-    total = ms["open"] + ms["closed"]
-    share = 100 * ms["closed"] / total if total else 0
-    shown = [i for i in issues if "bug" in i["labels"] or "in-progress" in i["labels"]]
-    lis = "\n".join(f"            {issue_item(i)}" for i in shown)
-    return f'''
-        <p class="ms-count"><b>{ms["closed"]}</b> of {total} issues closed <span>in milestone {ms["title"]}, {time(today)}</span></p>
-        <div class="bar" role="img" aria-label="{ms["closed"]} of {total} issues closed"><span style="width: {share:.1f}%"></span></div>
-        <div class="open">
-          <h4 class="label">Bugs and work in progress</h4>
-          <ul class="items">
-{lis}
-          </ul>
-        </div>
-        <p class="ms-link"><a class="ext" href="{ms["url"]}">Milestone {ms["title"]}: all {ms["open"]} open{EXT}</a></p>
-        '''
-
-
-def render_m02(ms, issues, today):
-    by_number = {i["number"]: i for i in issues}
-    chosen = [by_number[n] for n in SELECTED_02 if n in by_number]
-    if not chosen:
-        raise FactError("none of the selected 0.2 issues is open in the milestone")
-    lis = "\n".join(f"          {issue_item(i)}" for i in chosen)
-    return f'''
-        <p class="ms-count">Selected from <b>{ms["open"]}</b> open issues <span>in milestone {ms["title"]}, {time(today)}</span></p>
-        <ul class="items">
-{lis}
-        </ul>
-        <p class="ms-link"><a class="ext" href="{ms["url"]}">Milestone {ms["title"]}: all {ms["open"]} open{EXT}</a></p>
-        '''
 
 
 # ------------------------------------------------------------------ the facts
@@ -347,13 +265,6 @@ def perf():
 
 
 
-def milestone(title):
-    ms = parse_milestone(api("/milestones?state=all"), title)
-    issues = parse_issues(api(f"/issues?milestone={ms['number']}&state=open&per_page=100"))
-    if len(issues) != ms["open"]:
-        raise FactError(f"milestone {title} counts {ms['open']} open issues, the list has {len(issues)}")
-    return ms, issues
-
 
 def read_date():
     # Only claim a fresh copy when every figure it introduces was fetched.
@@ -365,10 +276,7 @@ FACTS = {
     "wpt": lambda: render_wpt(wpt()),
     "frameworks": lambda: render_frameworks(frameworks()),
     "perf": lambda: render_perf(perf()),
-    "renderer": lambda: render_renderer(wpt()),
     "read": read_date,
-    "m01": lambda: render_m01(*milestone("0.1"), TODAY),
-    "m02": lambda: render_m02(*milestone("0.2"), TODAY),
 }
 
 

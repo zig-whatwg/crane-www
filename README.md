@@ -36,11 +36,10 @@ per page, and `tools/facts.py` rewrites them from their sources with the date of
 
 | Fact | Source |
 | :--- | :--- |
-| `wpt`, `renderer` | The WPT results page: subtests, files, the 0.1 gate and its revision history, the needs-renderer exemptions |
+| `wpt` | The WPT results page: subtests, files and the 0.1 gate |
 | `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
 | `perf` | The performance page: memory and time beside each browser, its round and date |
 | `read` | The date the figures were copied (written only when all three above were fetched) |
-| `m01`, `m02` | GitHub milestones 0.1 and 0.2: counts, and the open issues grouped by label (0.2: a selection) |
 
 ```bash
 python3 tools/facts.py            # fetch and rewrite
@@ -49,8 +48,7 @@ python3 -m unittest discover -s tools -p 'test_facts.py'
 ```
 
 It never invents a value: when a source cannot be fetched or does not say what the script expects, that region
-keeps what it had, the script names it, and it exits 1. Python 3 standard library only. Set `GITHUB_TOKEN` (or
-`GH_TOKEN`) to lift the GitHub API's limit of 60 requests an hour. Run it before every deploy and commit the result.
+keeps what it had, the script names it, and it exits 1. Python 3 standard library only. Run it before every deploy and commit the result.
 
 The site never names a nightly tag or date (nightlies change every night; the user, 2026-12-04): it links the Releases
 page instead. In the browser, `assets/site.js` shows the GitHub star count when the GitHub API answers; when it does

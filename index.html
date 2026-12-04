@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=719e3000">
+<link rel="stylesheet" href="assets/site.css?v=66d70a92">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=719e3000" defer></script>
+<script src="assets/site.js?v=66d70a92" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -480,45 +480,30 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="roadmap-title">Roadmap: 0.1, then 0.2</h2>
-      <div>
-        <p>Open work, from the GitHub milestones.</p>
-        <ul class="legend" aria-label="Status key"><li class="st-doing"><span class="st" aria-hidden="true"></span>In progress</li><li class="st-todo"><span class="st" aria-hidden="true"></span>Open</li><li class="st-done"><span class="st" aria-hidden="true"></span>Done</li></ul>
-      </div>
+      <div><p>What each release is for. Every issue is on GitHub.</p></div>
     </div>
     <div class="road">
       <div class="ms">
-        <div class="ms-h"><span class="ver">0.1</span><h3>The release in progress</h3></div>
-        <!--fact:m01-->
-        <p class="ms-count"><b>67</b> of 78 issues closed <span>in milestone 0.1, <time datetime="2026-12-04">4 Dec 2026</time></span></p>
-        <div class="bar" role="img" aria-label="67 of 78 issues closed"><span style="width: 85.9%"></span></div>
-        <div class="open">
-          <h4 class="label">Bugs and work in progress</h4>
-          <ul class="items">
-            <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what"><span class="vh">In progress: </span><a href="https://github.com/zig-whatwg/crane/issues/30">Exposed interfaces no browser ships: CSSColorValue, CSSRGB, CSSColor and others</a> <span class="no">#30</span></span></li>
-            <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what"><span class="vh">In progress: </span><a href="https://github.com/zig-whatwg/crane/issues/21">About 130 queueTask sites name no document; add global/element task helpers</a> <span class="no">#21</span></span></li>
-          </ul>
-        </div>
-        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/1">Milestone 0.1: all 11 open<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
-        <!--/fact:m01-->
-        
+        <div class="ms-h"><span class="ver">0.1</span><h3>The first release</h3></div>
+        <ul class="scope">
+          <li>The web platform engine: DOM, HTML, CSS, Fetch, workers, storage and the event loop, on V8</li>
+          <li>The Chrome DevTools Protocol, for Playwright and Puppeteer</li>
+          <li>A built-in MCP server with chrome-devtools-mcp's tools</li>
+          <li>The <code>crane</code> CLI for macOS and Linux, and <code>crane-lib</code> for Zig and C</li>
+          <li>Released when no WPT file on the 0.1 worklist blocks</li>
+        </ul>
+        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/1">Everything in milestone 0.1<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </div>
       <div class="ms">
-        <div class="ms-h"><span class="ver">0.2</span><h3>After 0.1</h3></div>
-        <div class="approx">
-          <svg viewBox="30 30 450 280" aria-hidden="true"><path class="absent" d="M250 40 L450 140 L250 240 L50 140 Z M50 140 L250 240 L250 258 L50 158 M450 140 L450 158 L250 258"/><path class="dim" d="M38.3 184 L238.3 284"/><path class="ext-l" d="M50 164 l-13 34 M250 264 l-13 34"/><path class="dim" d="M261.7 284 L461.7 184"/><path class="ext-l" d="M250 264 l13 34 M450 164 l13 34"/></svg>
-          <p><strong>Approximate geometry</strong> (<a href="https://github.com/zig-whatwg/crane/issues/53">#53</a>): an emulated layout that unblocks Playwright's and Puppeteer's clicks. <!--fact:renderer--><a href="https://zig-whatwg.github.io/crane/#exempt-needs-renderer">171 WPT files</a> wait on it (generation 242, <time datetime="2026-12-03">3 Dec 2026</time>)<!--/fact:renderer-->.</p>
-        </div>
-        <!--fact:m02-->
-        <p class="ms-count">Selected from <b>38</b> open issues <span>in milestone 0.2, <time datetime="2026-12-04">4 Dec 2026</time></span></p>
-        <ul class="items">
-          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/47">CDP part 2: DOMSnapshot, CSS domain, Storage, Emulation, Debugger, Profiler, Tracing</a> <span class="no">#47</span></span></li>
-          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/55">WebMCP (imperative and declarative APIs, CDP WebMCP domain)</a> <span class="no">#55</span></span></li>
-          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/46">Canvas 2D pixel output</a> <span class="no">#46</span></span></li>
-          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/38">HTTP/3 and QUIC, then WebTransport</a> <span class="no">#38</span></span></li>
+        <div class="ms-h"><span class="ver">0.2</span><h3>Next</h3></div>
+        <ul class="scope">
+          <li><a href="https://github.com/zig-whatwg/crane/issues/53">Approximate geometry, so clicks, hover and <code>elementFromPoint</code> work</a> <span class="no">#53</span></li>
+          <li><a href="https://github.com/zig-whatwg/crane/issues/47">Chrome DevTools Protocol, part 2</a> <span class="no">#47</span></li>
+          <li><a href="https://github.com/zig-whatwg/crane/issues/55">WebMCP</a> <span class="no">#55</span></li>
+          <li><a href="https://github.com/zig-whatwg/crane/issues/46">Canvas 2D pixel output</a> <span class="no">#46</span></li>
+          <li><a href="https://github.com/zig-whatwg/crane/issues/38">HTTP/3 and QUIC</a> <span class="no">#38</span></li>
         </ul>
-        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/2">Milestone 0.2: all 38 open<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
-        <!--/fact:m02-->
-        <p class="later">Later: WebAssembly ESM integration, once V8 supports it.</p>
+        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/2">Everything in milestone 0.2<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </div>
     </div>
   </div>

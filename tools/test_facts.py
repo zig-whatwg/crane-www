@@ -52,17 +52,7 @@ PERF = """
 """
 
 
-MILESTONES = json.dumps([
-    {"number": 1, "title": "0.1", "open_issues": 3, "closed_issues": 66, "html_url": "https://github.com/x/milestone/1"},
-    {"number": 2, "title": "0.2", "open_issues": 38, "closed_issues": 0, "html_url": "https://github.com/x/milestone/2"},
-])
 
-ISSUES = json.dumps([
-    {"number": 112, "title": "A <bug>", "html_url": "i112", "labels": [{"name": "bug"}]},
-    {"number": 30, "title": "Exposed interfaces", "html_url": "i30", "labels": [{"name": "conformance"}, {"name": "in-progress"}]},
-    {"number": 116, "title": "libcrane.a", "html_url": "i116", "labels": []},
-    {"number": 7, "title": "A pull request", "html_url": "p7", "labels": [], "pull_request": {}},
-])
 
 
 class Parsers(unittest.TestCase):
@@ -102,24 +92,9 @@ class Parsers(unittest.TestCase):
         self.assertEqual((d["time"], d["memory"], d["workloads"]), ((196, 350), (5, 28), (58, 63)))
 
 
-    def test_milestone(self):
-        ms = facts.parse_milestone(MILESTONES, "0.1")
-        self.assertEqual((ms["closed"], ms["open"], ms["number"]), (66, 3, 1))
-        issues = facts.parse_issues(ISSUES)
-        self.assertEqual([i["number"] for i in issues], [112, 30, 116])  # pull requests are not issues
-        groups = facts.group_issues(issues)
-        self.assertEqual([g for g, _ in groups], ["Bugs", "Conformance", "Other"])
-
-    def test_milestone_missing_raises(self):
-        with self.assertRaises(facts.FactError):
-            facts.parse_milestone(MILESTONES, "0.3")
 
 
 class Rendering(unittest.TestCase):
-    def test_titles_are_escaped(self):
-        html = facts.render_m01(facts.parse_milestone(MILESTONES, "0.1"), facts.parse_issues(ISSUES), facts.TODAY)
-        self.assertIn("A &lt;bug&gt;", html)
-        self.assertNotIn("A <bug>", html)
 
     def test_every_fact_carries_a_date(self):
         d = facts.parse_wpt(WPT)
