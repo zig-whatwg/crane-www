@@ -1,0 +1,114 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Delegated (the user, 2026-12-03: "your recommendation"): hand-written static HTML and CSS with a small
+amount of progressive-enhancement JavaScript, no build step and no Node toolchain, deployable to GitHub
+Pages or any static host. Chosen because the sibling results site (crane/tools/wpt_site) already holds
+the rule "content is HTML, script only enhances", and Crane's project has no Node dependency to inherit.
+Deploy target and domain: undecided.
+
+## Users
+
+Evaluators of all kinds (the user, 2026-12-03): engineers, companies and embedders deciding whether Crane
+fits what they need. They arrive from a link, a post or a search, want the honest shape of what Crane is
+and does within a minute, and then leave toward the entry point that fits them:
+- browser-automation users (Playwright / Puppeteer over CDP);
+- AI-agent builders (the built-in MCP server);
+- Zig and C embedders (crane-lib);
+- spec-minded engineers who want the evidence (the published results).
+The site routes each of them; none is privileged over the others.
+
+## Product Purpose
+
+crane-www is Crane's front door: the project home that explains what Crane is, proves it with the
+continuously published evidence, and gets a visitor to install it, connect to it, embed it or read the
+results. Success: a first-time visitor can say what Crane is, why it is credible, and what to do next.
+
+Crane itself (github.com/zig-whatwg/crane, MIT): a headless web platform engine written in Zig - "the
+browser, minus the pixels". DOM, the HTML parser, the CSS cascade and computed style, Fetch with HTTP/1.1
+and HTTP/2, WebSockets, Service Workers, IndexedDB, Web Storage, WebCrypto, Streams, the accessibility
+tree and HTML's event loop, on V8 15.7 (Chrome 157's), with the Chrome DevTools Protocol and a built-in
+Model Context Protocol server.
+
+## Positioning
+
+Lead claim (the user, 2026-12-03): **the spec-faithful engine**. Crane implements WHATWG and W3C
+algorithms step by step in Zig, with the spec's numbered steps as comments, and measures itself in public
+against the web-platform-tests and against the browsers - every number traced to a run (commit, WPT
+revision, date). Conformance, footprint, framework parity and MCP parity are the proof under that claim,
+not the headline.
+
+No layout or pixel rendering in 0.1, by design. Everything non-visual follows the same specifications and
+algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (roadmap `approx-layout`, 0.2).
+
+## Operating Context
+
+- Distribution: nightly pre-releases of `main` on GitHub Releases (`nightly-YYYY-MM-DD`, last three kept)
+  until 0.1 is tagged; four targets (linux-x86_64, linux-arm64 with glibc 2.31+, macos-arm64,
+  macos-x86_64, macOS 13+). Each archive: `bin/crane`, the V8 snapshot, `lib/libcrane.a`,
+  `include/crane.h`, licences and `BUILD_INFO.txt`, checked with SHA256SUMS.
+- Use: `crane [url]` starts a daemon - CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223/mcp (or stdio with
+  `--mcp`); Playwright `chromium.connectOverCDP`, Puppeteer `connect({browserURL})`, or crane as the
+  `executablePath`; `claude mcp add crane -- crane --mcp`; Zig `zig fetch --save
+  git+https://github.com/zig-whatwg/crane#main` and the C ABI.
+- Evidence lives at https://zig-whatwg.github.io/crane/ (WPT), /frameworks/, /performance/, /mcp/,
+  regenerated with every run. crane-www links to it and must never restate a figure without its date
+  and source.
+- Development is public and agent-driven: AGENTS.md is the rulebook for people and agents alike; work
+  lands as named lanes with A/B WPT gates, bug-finding builds and cost checks.
+
+## Capabilities and Constraints
+
+- One binary with every external library compiled in (V8 + ICU, Chromium's libc++, libcurl, mbedTLS,
+  nghttp2, zlib, Brotli, libjpeg-turbo, Expat, NanoSVG, SQLite); loads only the system C library (and
+  macOS system frameworks). ReleaseSafe with debug info: a crash prints a stack trace and an
+  issue-ready block.
+- MCP: matches chrome-devtools-mcp's tools in the browser's own process - no Node, no separate Chrome.
+- No layout: `clientX/clientY` are 0, no scroll-into-view, coordinate clicks need a renderer. The site
+  must say so plainly wherever it compares Crane with a browser.
+- Performance truth (round 13, 2026-12-03, Apple M4 Pro): Crane's time is 196-350% of the browsers'
+  (slower), its memory 5-28% of theirs. The site may not imply Crane is faster.
+- Snapshot figures as of 2026-12-03 (must be shown dated and linked, never as timeless):
+  WPT 1,908,500 / 1,916,620 subtests passing over 15,126 files of the 0.1 worklist, 0 blocking files,
+  `encoding/` holding 60% of subtests; frameworks' own tests 19,672 / 19,692 (jQuery, htmx, React, Vue,
+  Svelte, Angular) beside Chrome's 19,792 / 19,804; MCP 106 / 120 cases equal, 14 expected differences,
+  0 unexpected; perf as above.
+- Building from source needs a pinned Zig (0.17.1-dev+77c319a0f0) and V8 15.7.112.43; never a bare
+  `zig build`.
+- Status: pre-0.1. No tagged release yet.
+
+## Brand Commitments
+
+- Name: Crane. Tagline: "the browser, minus the pixels" (README: "A headless web platform engine written
+  in Zig - the browser, minus the pixels").
+- Voice: plain, exact, evidential - sentences that name the spec, the run and the date; no hype.
+- No logo exists yet. Do not invent a mark silently; any mark proposed is flagged as a proposal.
+- The results site's "Living Standard" world (crane/tools/wpt_site/DESIGN.md) is the evidence site's
+  identity. crane-www must not clash with it - a visitor crossing from one to the other should feel the
+  same project (the user, 2026-12-03) - yet must not read as dry or spec-document-like either. Its
+  semantic colour meanings (green = passing, red = failure, grey = blocking) carry across wherever
+  crane-www shows results.
+- The user, 2026-12-03, named as wrong: a generic dev-tool look (dark + neon, gradients, terminal
+  costume, "blazing fast"), overclaiming, clashing with the results site, and a dry spec-like page.
+- Mark: the user asked for a proposed mark (2026-12-03); it ships flagged as a proposal until approved.
+
+## Evidence on Hand
+
+Real: the published results pages above, the README, CHANGELOG.md, docs/roadmap.toml, the GitHub repo
+(17 stars, 2026-12-03), examples/zig-consumer. Absent and never to be invented: customers, testimonials,
+logos of adopters, endorsements, press, pricing, speed claims.
+
+## Product Principles
+
+1. Prove, don't claim: every figure links to the run that produced it, with its date.
+2. Scope beside every number: no layout in 0.1, testharness-only WPT, `encoding/`'s share.
+3. The spec is the authority: Crane's claim is fidelity to WHATWG/W3C algorithms, shown not asserted.
+4. Every evaluator leaves with a next step that works today (install, connect, embed, read).
+5. Honest about trade-offs: memory is small, time is not yet; say both.
