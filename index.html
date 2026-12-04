@@ -4,511 +4,701 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crane: the browser, minus the pixels</title>
-<meta name="description" content="Crane is a headless web platform engine written in Zig. It implements the WHATWG and W3C algorithms step by step on V8, with the Chrome DevTools Protocol and a built-in MCP server, and leaves out only layout and paint.">
-<meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Crane: the browser, minus the pixels">
-<meta property="og:description" content="A headless web platform engine written in Zig, built from the specifications step by step and measured in public.">
+<meta name="description" content="Crane is a headless web platform engine written in Zig: the WHATWG and W3C specifications implemented algorithm by algorithm on V8, with the Chrome DevTools Protocol and a built-in MCP server. Measured in public, every run.">
+<meta name="theme-color" content="#16171a">
+<link rel="canonical" href="https://zig-whatwg.github.io/crane-www/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Crane">
+<meta property="og:title" content="Crane: the browser, minus the pixels">
+<meta property="og:description" content="A headless web platform engine written in Zig: the WHATWG and W3C specifications, algorithm by algorithm, on V8. CDP for Playwright and Puppeteer, a built-in MCP server, and a Zig and C library.">
+<meta property="og:url" content="https://zig-whatwg.github.io/crane-www/">
+<meta property="og:image" content="https://zig-whatwg.github.io/crane-www/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crane's mark, three stacked plates with the top one dashed, beside the line: The browser, minus the pixels.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crane: the browser, minus the pixels">
+<meta name="twitter:description" content="A headless web platform engine written in Zig: the WHATWG and W3C specifications, algorithm by algorithm, on V8.">
+<meta name="twitter:image" content="https://zig-whatwg.github.io/crane-www/assets/og.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=544984d9">
-<script>(function(d,q){d.classList.remove("no-js");if(/[?&]still\b/.test(q))d.classList.add("still");var t=/[?&]theme=(light|dark)/.exec(q);if(t)d.dataset.theme=t[1];if(!/[?&]still\b/.test(q)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("js-draw")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=544984d9" defer></script>
+<link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=7738a1b5">
+<script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
+<script src="assets/site.js?v=7738a1b5" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5V2.5H2.5V10.5H3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.2 3.8L4 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path d="M6 13c-3 .9-3-1.5-4.2-1.8M10.2 14.5v-2.3a2 2 0 0 0-.6-1.6c2-.2 4-1 4-4.4a3.4 3.4 0 0 0-1-2.4 3.2 3.2 0 0 0 0-2.4s-.8-.2-2.5 1a8.6 8.6 0 0 0-4.4 0C4 1.2 3.2 1.4 3.2 1.4a3.2 3.2 0 0 0 0 2.4 3.4 3.4 0 0 0-1 2.4c0 3.4 2 4.2 4 4.4a2 2 0 0 0-.6 1.6v2.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 16 16"><circle cx="4" cy="3" r="1.5"/><circle cx="12" cy="3" r="1.5"/><circle cx="8" cy="13" r="1.5"/><path d="M4 4.5V6a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4.5M8 8v3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <a class="brand" href="./" aria-label="Crane, home">
-    <svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>
-    CRANE
-  </a>
-  <span class="sheet-no label">Sheet 1 of 2 · General arrangement</span>
-  <nav aria-label="Site">
-    <a href="#install" class="nav-install">Install</a>
-    <a href="get-started/">Get started</a>
-    <a href="#roadmap" class="nav-wide">Roadmap</a>
-    <a href="#weekly" class="nav-wide">Weekly</a>
-    <a href="https://zig-whatwg.github.io/crane/">Evidence</a>
-    <a href="https://github.com/zig-whatwg/crane">GitHub</a>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Crane, home">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path class="gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>
+      CRANE
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a class="wide" href="#install">Install</a>
+      <a class="wide" href="#use">Use it</a>
+      <a class="wide" href="#results">Results</a>
+      <a class="wide mid" href="#spec">Spec</a>
+      <a class="wide" href="#roadmap">Roadmap</a>
+      <a class="wide mid" href="#weekly">Weekly</a>
+      <a class="star" href="https://github.com/zig-whatwg/crane" aria-label="Star Crane on GitHub"><svg class="icon round" aria-hidden="true"><use href="#i-gh"/></svg>Star<span class="count" data-stars hidden></span></a>
+      <details class="menu">
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</summary>
+        <div class="menu-panel">
+          <a href="#install">Install</a>
+          <a href="#use">Use it</a>
+          <a class="sub" href="#use-cli">Command line (CLI)</a>
+          <a class="sub" href="#use-mcp">AI agents (MCP)</a>
+          <a class="sub" href="#use-cdp">Playwright and Puppeteer (CDP)</a>
+          <a class="sub" href="#use-zig">Zig and C</a>
+          <a href="#results">Results</a>
+          <a href="#spec">Spec</a>
+          <a href="#inside">Inside</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#weekly">Weekly</a>
+          <hr>
+          <a class="ext" href="https://github.com/zig-whatwg/crane">Star Crane on GitHub<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="ext" href="https://zig-whatwg.github.io/crane/">The results site<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+      </details>
+      <a class="cta" href="get-started/">Get started</a>
+    </nav>
+  </div>
 </header>
 
-<main id="main" class="sheet-frame">
-<div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+<main id="main">
 
-<div class="assembly" data-zone="A">
-  <div class="assembly-text">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">The browser, <span class="minus">minus the pixels.</span></h1>
-      <p class="lede">Crane is a headless web platform engine written in Zig: the WHATWG and W3C specifications implemented algorithm by algorithm on V8, with the Chrome DevTools Protocol and a built-in MCP server. Everything a browser does but layout and paint.</p>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <svg class="hero-mark mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true">
+      <path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.1"/>
+      <path class="p-mid gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.1"/>
+      <path class="p-top" d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2.2 1.6"/>
+    </svg>
+    <h1 id="title">The browser, <span class="minus">minus the pixels.</span></h1>
+    <p class="lede"><strong>Crane</strong> is a headless web platform engine written in Zig: the WHATWG and W3C specifications, implemented algorithm by algorithm on V8.</p>
 
-      <div class="install" id="install">
-        <div class="install-head">
-          <h2 id="install-title">Install the nightly</h2>
-          <span class="label">Pre-0.1 · macOS and Linux · arm64 and x86_64</span>
+    <div class="install" id="install">
+      <div class="box-head">
+        <span class="what">Install the nightly</span>
+        <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
+        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+      </div>
+      <pre><code><span class="ln"><span class="nw">curl -fsSL</span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw">| bash</span></span><span class="ln">crane-nightly --version</span><span class="ln c"># prints the nightly's date and commit</span></code></pre>
+    </div>
+    <p class="status"><span><!--fact:nightly--><a href="https://github.com/zig-whatwg/crane/releases" data-nightly>nightly-2026-12-04</a><!--/fact:nightly--> · pre-0.1, no release yet</span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64 · no Windows build yet</span></p>
+    <p class="status">
+      <a href="#results">Measured in public<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a href="#built">Built in public by people and AI agents<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a href="get-started/#install">Installer options</a>
+    </p>
+
+    <figure class="video" id="overview" data-youtube="">
+      <div class="video-frame">
+        <div class="slot">
+          <svg class="slot-mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" stroke="currentColor" stroke-width="0.55"/>
+            <path d="M16 11 L29 17 L16 23 L3 17 Z" stroke="currentColor" stroke-width="0.55"/>
+            <path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="0.55" stroke-dasharray="1.4 1"/>
+          </svg>
+          <p class="slot-title">An overview of Crane</p>
+          <p>What Crane is, what it is for and where it is going, from the person building it.</p>
+          <p class="soon label">In production</p>
         </div>
-        <div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash
-crane-nightly --version</code></pre></div>
-        <p class="install-note">The installer picks the newest nightly for this machine, checks it against its SHA-256 sums, unpacks it into <code>~/.crane/nightly/</code> and links <code>~/.local/bin/crane-nightly</code>. It never touches a release's <code>crane</code>. <a href="get-started/">Options, and what next</a> · <a href="https://github.com/zig-whatwg/crane/blob/main/install">Read the installer</a></p>
       </div>
-    </section>
-
-    <section class="overview" id="overview" aria-labelledby="overview-title">
-      <h2 id="overview-title" class="visually-hidden">Crane in one video</h2>
-      <figure class="video-slot" data-youtube="">
-        <svg viewBox="0 0 160 90" aria-hidden="true"><rect x="1" y="1" width="158" height="88"/><path d="M70 33 L92 45 L70 57 Z"/></svg>
-        <figcaption><span class="label">Fig. 2 · Overview video, in production</span><span>What Crane is and where it is going, from the person building it. It will play here.</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="uses" id="use" aria-labelledby="use-title">
-      <h2 id="use-title">Four ways to use it</h2>
-      <p class="uses-intro">The same binary serves all four. Each ends in a full recipe on <a href="get-started/">Get started</a>.</p>
-
-      <article class="use" id="use-cli" aria-labelledby="use-cli-title">
-        <h3 id="use-cli-title"><span class="balloon-sm" aria-hidden="true">1</span>From the command line</h3>
-        <p><code>crane-nightly</code> (a release will be <code>crane</code>) is a headless browser daemon. It prints the CDP WebSocket URL, the MCP endpoint and its bearer token, then logs what the page does (navigations, <code>console.*</code>, uncaught errors) until Ctrl-C.</p>
-        <div class="cmd"><pre><code>crane-nightly                          <span class="c"># about:blank</span>
-crane-nightly https://example.com      <span class="c"># open a page</span>
-crane-nightly --help                   <span class="c"># every switch</span></code></pre></div>
-        <a class="more" href="get-started/#run">Switches and output</a>
-      </article>
-
-      <article class="use g-proto" id="use-mcp" aria-labelledby="use-mcp-title">
-        <h3 id="use-mcp-title"><span class="balloon-sm" aria-hidden="true">2</span>From an AI agent, over MCP</h3>
-        <p>Crane's MCP server has chrome-devtools-mcp's tools, in the browser's own process: no Node, no separate Chrome.</p>
-        <div class="cmd"><pre><code>claude mcp add crane -- crane-nightly --mcp</code></pre></div>
-        <div class="cmd"><pre><code>{ <span class="k">"mcpServers"</span>: { <span class="k">"crane"</span>: { <span class="k">"command"</span>: <span class="k">"crane-nightly"</span>, <span class="k">"args"</span>: [<span class="k">"--mcp"</span>] } } }</code></pre></div>
-        <a class="more" href="get-started/#agents">HTTP transport, tokens and flags</a>
-      </article>
-
-      <article class="use g-proto" id="use-cdp" aria-labelledby="use-cdp-title">
-        <h3 id="use-cdp-title"><span class="balloon-sm" aria-hidden="true">3</span>From Playwright or Puppeteer, over CDP</h3>
-        <p>Connect to the running daemon on 127.0.0.1:9222, or launch <code>crane</code> as the browser executable.</p>
-        <div class="cmd"><pre><code><span class="k">const</span> browser = <span class="k">await</span> chromium.connectOverCDP(<span class="k">"http://127.0.0.1:9222"</span>);</code></pre></div>
-        <div class="cmd"><pre><code><span class="k">const</span> browser = <span class="k">await</span> puppeteer.connect({ browserURL: <span class="k">"http://127.0.0.1:9222"</span> });</code></pre></div>
-        <a class="more" href="get-started/#automate">The Playwright and Puppeteer recipe</a>
-      </article>
-
-      <article class="use g-eng" id="use-embed" aria-labelledby="use-embed-title">
-        <h3 id="use-embed-title"><span class="balloon-sm" aria-hidden="true">4</span>Embedded in a Zig or C program</h3>
-        <p>Crane is a Zig package with a thread-safe C ABI (<code>libcrane.a</code> and <code>crane.h</code>). Point <code>-Dv8-dir</code> at an unpacked V8 archive.</p>
-        <div class="cmd"><pre><code>zig fetch --save git+https://github.com/zig-whatwg/crane#main</code></pre></div>
-        <div class="cmd"><pre><code><span class="k">var</span> browser = <span class="k">try</span> crane.Browser.create(allocator, .{});
-<span class="k">defer</span> browser.deinit();
-<span class="k">try</span> browser.navigate(<span class="k">"data:text/html,&lt;title&gt;Hello&lt;/title&gt;"</span>);
-<span class="k">var</span> result = <span class="k">try</span> browser.eval(<span class="k">"\"ran \" + (6 * 7)"</span>);</code></pre></div>
-        <a class="more" href="get-started/#embed">build.zig and the C ABI</a>
-      </article>
-    </section>
-
-    <section class="parts" id="parts" aria-labelledby="parts-title">
-      <h2 id="parts-title">Parts list</h2>
-      <p>Each part names the specification it follows and the tests that measure it. Its number is its balloon in Fig. 1.</p>
-      <ul class="key" aria-label="Colour key">
-        <li class="g-proto">Protocols</li><li class="g-run">Runtime</li><li class="g-net">Network and storage</li><li class="g-doc">Document</li><li class="g-eng">Engine</li><li class="g-none">Not in 0.1</li>
-      </ul>
-      <ol>
-        <li class="part absent" data-part="1">
-          <span class="balloon" aria-hidden="true">1</span>
-          <h3>Pixels: layout and paint</h3>
-          <p>Not in 0.1, by design. Whatever needs a box (geometry, hit testing, screenshots) waits for a renderer behind the platform's layout backend.</p>
-          <div class="refs"><a href="#not-in-01">What that means for you</a><a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">Roadmap: approximate layout, 0.2</a></div>
-        </li>
-        <li class="part g-proto" data-part="2">
-          <span class="balloon" aria-hidden="true">2</span>
-          <h3>CDP and MCP</h3>
-          <p>The Chrome DevTools Protocol on 127.0.0.1:9222 for Playwright and Puppeteer, and a Model Context Protocol server with chrome-devtools-mcp's tools on :9223/mcp or stdio.</p>
-          <div class="refs"><a href="https://chromedevtools.github.io/devtools-protocol/">CDP</a><a href="https://modelcontextprotocol.io/">MCP</a><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity report</a></div>
-        </li>
-        <li class="part g-run" data-part="3">
-          <span class="balloon" aria-hidden="true">3</span>
-          <h3>Accessibility tree</h3>
-          <p>Roles, names and states computed the way browsers compute them: the tree an agent's page snapshot reads.</p>
-          <div class="refs"><a href="https://www.w3.org/TR/wai-aria/">WAI-ARIA</a><a href="https://www.w3.org/TR/accname/">accname</a><a href="https://zig-whatwg.github.io/crane/html-aam/">WPT html-aam/</a><a href="https://zig-whatwg.github.io/crane/accname/">WPT accname/</a></div>
-        </li>
-        <li class="part g-run" data-part="4">
-          <span class="balloon" aria-hidden="true">4</span>
-          <h3>Event loop</h3>
-          <p>HTML's event loop with its task sources, microtasks and timers, so a page's script runs in the order a browser runs it.</p>
-          <div class="refs"><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">HTML: event loops</a><a href="https://zig-whatwg.github.io/crane/html/">WPT html/</a></div>
-        </li>
-        <li class="part g-net" data-part="5">
-          <span class="balloon" aria-hidden="true">5</span>
-          <h3>Networking</h3>
-          <p>Fetch over HTTP/1.1 and HTTP/2 (libcurl, nghttp2, mbedTLS), with CORS, CSP, cookies, WebSockets and EventSource.</p>
-          <div class="refs"><a href="https://fetch.spec.whatwg.org/">Fetch</a><a href="https://zig-whatwg.github.io/crane/fetch/">WPT fetch/</a><a href="https://zig-whatwg.github.io/crane/websockets/">WPT websockets/</a></div>
-        </li>
-        <li class="part g-net" data-part="6">
-          <span class="balloon" aria-hidden="true">6</span>
-          <h3>Workers and storage</h3>
-          <p>Dedicated, shared and service workers; IndexedDB, Web Storage, WebCrypto and Streams.</p>
-          <div class="refs"><a href="https://w3c.github.io/ServiceWorker/">Service Workers</a><a href="https://zig-whatwg.github.io/crane/service-workers/">WPT service-workers/</a><a href="https://zig-whatwg.github.io/crane/IndexedDB/">WPT IndexedDB/</a></div>
-        </li>
-        <li class="part g-doc" data-part="7">
-          <span class="balloon" aria-hidden="true">7</span>
-          <h3>CSS</h3>
-          <p>The cascade and computed style: what <code>getComputedStyle</code> answers, without any boxes.</p>
-          <div class="refs"><a href="https://www.w3.org/TR/css-cascade-5/">CSS Cascade</a><a href="https://zig-whatwg.github.io/crane/css/">WPT css/</a></div>
-        </li>
-        <li class="part g-doc" data-part="8">
-          <span class="balloon" aria-hidden="true">8</span>
-          <h3>DOM and HTML</h3>
-          <p>The DOM Standard and HTML's parser, elements and events, every algorithm written with its numbered steps (<a href="#detail-a">Detail A</a>).</p>
-          <div class="refs"><a href="https://dom.spec.whatwg.org/">DOM</a><a href="https://html.spec.whatwg.org/">HTML</a><a href="https://zig-whatwg.github.io/crane/dom/">WPT dom/</a></div>
-        </li>
-        <li class="part g-eng" data-part="9">
-          <span class="balloon" aria-hidden="true">9</span>
-          <h3>V8 15.7</h3>
-          <p>Chrome 157's JavaScript engine with ICU and Temporal, reached through WebIDL bindings generated from the IDL in w3c/webref.</p>
-          <div class="refs"><a href="https://webidl.spec.whatwg.org/">Web IDL</a><a href="https://github.com/w3c/webref">w3c/webref</a><a href="https://zig-whatwg.github.io/crane/webidl/">WPT webidl/</a></div>
-        </li>
-      </ol>
-    </section>
-  </div>
-
-  <figure class="drawing" aria-label="Figure 1">
-<!--fig1:start-->
-<svg class="exploded" viewBox="0 0 830 930" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="fig1-title">
-  <title id="fig1-title">Crane drawn as an exploded view: nine stacked plates, from V8 at the base up to the CDP and MCP servers, each marked with its own part geometry, with the top plate, Pixels, drawn as an empty dashed outline because layout and paint are not in 0.1. A detail circle on DOM and HTML points to Detail A.</title>
-  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
-  <path class="axis" d="M266 4 V926"/>
-  <g class="plate g-eng" data-part="9" style="--depth:0;--order:0" tabindex="0" role="button" aria-label="Part 9: V8 15.7, JavaScript · ICU · Temporal">
-    <path class="left" d="M61 798 L266 900 L266 918 L61 816 Z"/><path class="left-h" d="M61 798 L266 900 L266 918 L61 816 Z"/><path class="right" d="M266 900 L471 798 L471 816 L266 918 Z"/><path class="top" d="M266 696 L471 798 L266 900 L61 798 Z"/>
-    <path class="glyph" pathLength="1" d="M266 851 L276.2 856.1 L266 861.2 L255.8 856.1 Z M251.6 858.2 L261.9 863.3 L251.6 868.4 L241.4 863.3 Z M237.3 865.3 L247.6 870.4 L237.3 875.5 L227 870.4 Z M280.4 858.2 L290.6 863.3 L280.4 868.4 L270.1 863.3 Z M266 865.3 L276.2 870.4 L266 875.5 L255.8 870.4 Z M251.7 872.5 L261.9 877.6 L251.7 882.7 L241.4 877.6 Z M294.7 865.3 L304.9 870.4 L294.7 875.5 L284.4 870.4 Z M280.3 872.5 L290.6 877.6 L280.3 882.7 L270.1 877.6 Z M266 879.6 L276.2 884.7 L266 889.8 L255.8 884.7 Z M175.8 842.9 L165.6 848 M356.2 842.9 L366.4 848 M187.1 848.5 L176.8 853.6 M344.9 848.5 L355.2 853.6 M198.4 854.1 L188.1 859.2 M333.6 854.1 L343.9 859.2 M209.6 859.7 L199.4 864.8 M322.4 859.7 L332.6 864.8 M220.9 865.3 L210.7 870.4 M311.1 865.3 L321.4 870.4 M232.2 870.9 L221.9 876 M299.8 870.9 L310.1 876 M243.5 876.5 L233.2 881.6 M288.5 876.5 L298.8 881.6 M254.7 882.1 L244.5 887.2 M277.3 882.1 L287.5 887.2 M266 887.8 L255.8 892.9 M266 887.8 L276.2 892.9"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 798 H498"/><circle class="dot" cx="471" cy="798" r="2.6"/>
-    <circle class="bal" cx="517" cy="798" r="18"/><text class="bal-n" x="517" y="798.5">9</text>
-    <text class="name" x="547" y="795">V8 15.7</text><text class="sub" x="547" y="817">JavaScript · ICU · Temporal</text></g>
-  </g>
-  <g class="plate g-doc" data-part="8" style="--depth:63;--order:1" tabindex="0" role="button" aria-label="Part 8: DOM and HTML, nodes · events · parser">
-    <path class="left" d="M61 714 L266 816 L266 834 L61 732 Z"/><path class="left-h" d="M61 714 L266 816 L266 834 L61 732 Z"/><path class="right" d="M266 816 L471 714 L471 732 L266 834 Z"/><path class="top" d="M266 612 L471 714 L266 816 L61 714 Z"/>
-    <path class="glyph" pathLength="1" d="M266 768.1 L283.4 781.8 M266 768.1 L247.6 782.3 M283.4 781.8 L291.6 794.1 M283.4 781.8 L263.9 800.7 M247.6 782.3 L239.3 794.6 M266 763.6 L275 768.1 L266 772.5 L257 768.1 Z M283.4 777.3 L292.4 781.8 L283.4 786.3 L274.4 781.8 Z M247.6 777.9 L256.6 782.3 L247.6 786.8 L238.5 782.3 Z M291.6 789.6 L300.6 794.1 L291.6 798.6 L282.6 794.1 Z M263.9 796.2 L273 800.7 L263.9 805.2 L254.9 800.7 Z M239.3 790.1 L248.4 794.6 L239.3 799.1 L230.3 794.6 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 714 H498"/><circle class="dot" cx="471" cy="714" r="2.6"/>
-    <circle class="bal" cx="517" cy="714" r="18"/><text class="bal-n" x="517" y="714.5">8</text>
-    <text class="name" x="547" y="711">DOM and HTML</text><text class="sub" x="547" y="733">nodes · events · parser</text></g>
-  </g>
-  <g class="plate g-doc" data-part="7" style="--depth:126;--order:2" tabindex="0" role="button" aria-label="Part 7: CSS, cascade · computed style">
-    <path class="left" d="M61 630 L266 732 L266 750 L61 648 Z"/><path class="left-h" d="M61 630 L266 732 L266 750 L61 648 Z"/><path class="right" d="M266 732 L471 630 L471 648 L266 750 Z"/><path class="top" d="M266 528 L471 630 L266 732 L61 630 Z"/>
-    <path class="glyph" pathLength="1" d="M266 680 L292.6 693.2 L266 706.5 L239.3 693.2 Z M266 690.2 L292.6 703.4 L266 716.7 L239.3 703.4 Z M266 700.4 L292.6 713.6 L266 726.9 L239.3 713.6 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 630 H498"/><circle class="dot" cx="471" cy="630" r="2.6"/>
-    <circle class="bal" cx="517" cy="630" r="18"/><text class="bal-n" x="517" y="630.5">7</text>
-    <text class="name" x="547" y="627">CSS</text><text class="sub" x="547" y="649">cascade · computed style</text></g>
-  </g>
-  <g class="plate g-net" data-part="6" style="--depth:189;--order:3" tabindex="0" role="button" aria-label="Part 6: Workers and storage, service workers · IndexedDB">
-    <path class="left" d="M61 546 L266 648 L266 666 L61 564 Z"/><path class="left-h" d="M61 546 L266 648 L266 666 L61 564 Z"/><path class="right" d="M266 648 L471 546 L471 564 L266 666 Z"/><path class="top" d="M266 444 L471 546 L266 648 L61 546 Z"/>
-    <path class="glyph" pathLength="1" d="M265 596.5 L312.1 620 L299.8 626.1 L252.7 602.6 Z M280.3 604.1 L268 610.3 M248.6 604.6 L295.7 628.1 L283.4 634.2 L236.3 610.8 Z M263.9 612.3 L251.7 618.4 M232.2 612.8 L279.3 636.3 L267 642.4 L219.9 618.9 Z M247.5 620.5 L235.2 626.6"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 546 H498"/><circle class="dot" cx="471" cy="546" r="2.6"/>
-    <circle class="bal" cx="517" cy="546" r="18"/><text class="bal-n" x="517" y="546.5">6</text>
-    <text class="name" x="547" y="543">Workers and storage</text><text class="sub" x="547" y="565">service workers · IndexedDB</text></g>
-  </g>
-  <g class="plate g-net" data-part="5" style="--depth:252;--order:4" tabindex="0" role="button" aria-label="Part 5: Networking, Fetch · HTTP/2 · WebSockets">
-    <path class="left" d="M61 462 L266 564 L266 582 L61 480 Z"/><path class="left-h" d="M61 462 L266 564 L266 582 L61 480 Z"/><path class="right" d="M266 564 L471 462 L471 480 L266 582 Z"/><path class="top" d="M266 360 L471 462 L266 564 L61 462 Z"/>
-    <path class="glyph" pathLength="1" d="M170.7 499.2 L269.1 548.2 M265.4 541.9 L269.1 548.2 L256.4 546.4 M258.8 553.3 L160.4 504.3 M173.1 506.2 L160.4 504.3 L164.1 510.7 M361.3 499.2 L262.9 548.2 M266.6 541.9 L262.9 548.2 L275.6 546.4 M273.2 553.3 L371.6 504.3 M358.9 506.2 L371.6 504.3 L367.9 510.7"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 462 H498"/><circle class="dot" cx="471" cy="462" r="2.6"/>
-    <circle class="bal" cx="517" cy="462" r="18"/><text class="bal-n" x="517" y="462.5">5</text>
-    <text class="name" x="547" y="459">Networking</text><text class="sub" x="547" y="481">Fetch · HTTP/2 · WebSockets</text></g>
-  </g>
-  <g class="plate g-run" data-part="4" style="--depth:315;--order:5" tabindex="0" role="button" aria-label="Part 4: Event loop, tasks · microtasks · timers">
-    <path class="left" d="M61 378 L266 480 L266 498 L61 396 Z"/><path class="left-h" d="M61 378 L266 480 L266 498 L61 396 Z"/><path class="right" d="M266 480 L471 378 L471 396 L266 498 Z"/><path class="top" d="M266 276 L471 378 L266 480 L61 378 Z"/>
-    <path class="glyph" pathLength="1" d="M277.6 463.9 L272.6 464.7 L267.3 465.1 L261.9 465 L256.8 464.3 L251.9 463.2 L247.6 461.6 L244 459.7 L241.2 457.4 L239.4 454.9 L238.5 452.3 L238.7 449.6 L239.9 447 L242.1 444.6 L245.2 442.4 L249.1 440.6 L253.6 439.2 L258.6 438.2 L263.9 437.8 L269.2 437.8 L274.4 438.4 L279.4 439.5 L283.8 441 L287.5 442.9 L290.4 445.1 L292.4 447.6 L293.4 450.2 L293.4 452.8 L292.3 455.4 L290.3 457.9 L287.3 460.1 M269.4 460.8 L277.6 463.9 L270.2 468.4 M248.8 462.3 L246.6 462.8 L244.1 462.6 L242.3 461.8 L242 460.5 L243.1 459.4 L245.3 458.8 L247.8 459 L249.6 459.9 L250 461.2 L248.8 462.3 Z M245.3 445.8 L243.1 446.3 L240.6 446.1 L238.8 445.3 L238.4 444 L239.6 442.9 L241.8 442.4 L244.3 442.6 L246 443.4 L246.4 444.7 L245.3 445.8 Z M278.9 440.1 L276.7 440.7 L274.2 440.5 L272.4 439.6 L272 438.4 L273.2 437.3 L275.4 436.7 L277.9 436.9 L279.7 437.8 L280 439 L278.9 440.1 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 378 H498"/><circle class="dot" cx="471" cy="378" r="2.6"/>
-    <circle class="bal" cx="517" cy="378" r="18"/><text class="bal-n" x="517" y="378.5">4</text>
-    <text class="name" x="547" y="375">Event loop</text><text class="sub" x="547" y="397">tasks · microtasks · timers</text></g>
-  </g>
-  <g class="plate g-run" data-part="3" style="--depth:378;--order:6" tabindex="0" role="button" aria-label="Part 3: Accessibility tree, ARIA · HTML-AAM · accname">
-    <path class="left" d="M61 294 L266 396 L266 414 L61 312 Z"/><path class="left-h" d="M61 294 L266 396 L266 414 L61 312 Z"/><path class="right" d="M266 396 L471 294 L471 312 L266 414 Z"/><path class="top" d="M266 192 L471 294 L266 396 L61 294 Z"/>
-    <path class="glyph" pathLength="1" d="M266 348.1 L283.4 361.8 M266 348.1 L247.6 362.3 M283.4 361.8 L291.6 374.1 M247.6 362.3 L239.3 374.6 M270.1 350.1 L267.9 350.8 L265.4 350.9 L262.9 350.5 L261.1 349.6 L260.2 348.4 L260.5 347.1 L261.9 346 L264.1 345.3 L266.6 345.2 L269.1 345.6 L270.9 346.5 L271.8 347.7 L271.5 349 L270.1 350.1 Z M287.5 363.9 L285.3 364.6 L282.8 364.7 L280.3 364.3 L278.5 363.4 L277.7 362.2 L278 360.9 L279.3 359.8 L281.5 359.1 L284.1 359 L286.5 359.4 L288.3 360.3 L289.2 361.5 L288.9 362.8 L287.5 363.9 Z M251.7 364.4 L249.5 365.1 L246.9 365.2 L244.5 364.8 L242.6 363.9 L241.8 362.7 L242.1 361.4 L243.4 360.3 L245.6 359.6 L248.2 359.5 L250.6 359.9 L252.5 360.8 L253.3 362 L253 363.3 L251.7 364.4 Z M295.7 376.1 L293.5 376.8 L291 376.9 L288.5 376.5 L286.7 375.6 L285.9 374.4 L286.2 373.1 L287.5 372 L289.7 371.3 L292.3 371.2 L294.7 371.6 L296.5 372.5 L297.4 373.7 L297.1 375 L295.7 376.1 Z M243.4 376.6 L241.3 377.3 L238.7 377.4 L236.3 377 L234.4 376.1 L233.6 374.9 L233.9 373.6 L235.2 372.5 L237.4 371.9 L240 371.7 L242.4 372.1 L244.3 373 L245.1 374.3 L244.8 375.5 L243.4 376.6 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 294 H498"/><circle class="dot" cx="471" cy="294" r="2.6"/>
-    <circle class="bal" cx="517" cy="294" r="18"/><text class="bal-n" x="517" y="294.5">3</text>
-    <text class="name" x="547" y="291">Accessibility tree</text><text class="sub" x="547" y="313">ARIA · HTML-AAM · accname</text></g>
-  </g>
-  <g class="plate g-proto" data-part="2" style="--depth:441;--order:7" tabindex="0" role="button" aria-label="Part 2: CDP and MCP, :9222 · :9223/mcp">
-    <path class="left" d="M61 210 L266 312 L266 330 L61 228 Z"/><path class="left-h" d="M61 210 L266 312 L266 330 L61 228 Z"/><path class="right" d="M266 312 L471 210 L471 228 L266 330 Z"/><path class="top" d="M266 108 L471 210 L266 312 L61 210 Z"/>
-    <path class="glyph" pathLength="1" d="M177.8 247.7 L195.3 256.4 L179.9 264.1 L162.5 255.4 Z M182.5 254.1 L175.3 257.7 M203.5 260.5 L220.9 269.2 L205.5 276.8 L188.1 268.1 Z M208.1 266.9 L200.9 270.4 M229.1 273.2 L246.5 281.9 L231.1 289.6 L213.7 280.9 Z M233.7 279.6 L226.5 283.2 M254.7 286 L272.1 294.7 L256.8 302.3 L239.3 293.6 Z M259.3 292.4 L252.2 295.9 M343.9 252.8 L359.3 260.5 L341.9 269.2 L326.5 261.5 Z M318.3 265.6 L333.6 273.2 L316.2 281.9 L300.9 274.3 Z M292.6 278.3 L308 286 L290.6 294.7 L275.2 287 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 210 H498"/><circle class="dot" cx="471" cy="210" r="2.6"/>
-    <circle class="bal" cx="517" cy="210" r="18"/><text class="bal-n" x="517" y="210.5">2</text>
-    <text class="name" x="547" y="207">CDP and MCP</text><text class="sub" x="547" y="229">:9222 · :9223/mcp</text></g>
-  </g>
-  <g class="plate absent" data-part="1" style="--depth:504;--order:8" tabindex="0" role="button" aria-label="Part 1: Pixels, layout and paint · not in 0.1">
-    <path class="left" d="M61 126 L266 228 L266 246 L61 144 Z"/><path class="left-h" d="M61 126 L266 228 L266 246 L61 144 Z"/><path class="right" d="M266 228 L471 126 L471 144 L266 246 Z"/><path class="top" d="M266 24 L471 126 L266 228 L61 126 Z"/>
-    <path class="glyph" pathLength="1" d="M266 176 L278.3 182.1 L266 188.2 L253.7 182.1 Z M250 183.9 L262.3 190.1 L250 196.2 L237.7 190.1 Z M234 191.9 L246.3 198 L234 204.1 L221.7 198 Z M282 183.9 L294.3 190.1 L282 196.2 L269.7 190.1 Z M266 191.9 L278.3 198 L266 204.1 L253.7 198 Z M250 199.8 L262.3 206 L250 212.1 L237.7 206 Z M298 191.9 L310.3 198 L298 204.1 L285.7 198 Z M282 199.8 L294.3 206 L282 212.1 L269.7 206 Z M266 207.8 L278.3 213.9 L266 220 L253.7 213.9 Z"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M471 126 H498"/><circle class="dot" cx="471" cy="126" r="2.6"/>
-    <circle class="bal" cx="517" cy="126" r="18"/><text class="bal-n" x="517" y="126.5">1</text>
-    <text class="name" x="547" y="123">Pixels</text><text class="sub" x="547" y="145">layout and paint · not in 0.1</text></g>
-  </g>
-  <a class="detail-ref" href="#detail-a" aria-label="Detail A: the DOM Standard's pre-insert beside Crane's source"><circle class="detail-ring" cx="266" cy="787.4" r="44"/><path class="detail-lead" pathLength="1" d="M228 809.4 L54 846"/><circle class="detail-tag" cx="34" cy="856" r="19"/><text class="detail-letter" x="34" y="856.5">A</text></a>
-</svg>
-<!--fig1:end-->
-    <figcaption class="drawing-caption">
-      <span class="label">Fig. 1 · Crane, exploded. Parts 2 to 9 ship in 0.1; part 1 does not.</span>
-      <a class="label" href="#measured">Measured · WPT generation 242 · 3 Dec 2026</a>
-    </figcaption>
-  </figure>
-</div>
-
-<section class="section dense" id="detail-a" data-zone="B" aria-labelledby="detail-title">
-  <div class="section-head">
-    <h2 id="detail-title">Written from the spec, step by step</h2>
-    <p>Crane's algorithms are the specifications' algorithms. Each function carries the spec's numbered steps as comments, in order, so either can be checked against the other line by line. Here is the DOM Standard's <em>pre-insert</em> beside Crane's source.</p>
-  </div>
-
-  <div class="detail" data-detail>
-    <div class="detail-tag">
-      <span class="detail-name"><span class="detail-mark" aria-hidden="true">A</span><span class="label">Detail A · DOM Standard § 4.2.5 · pre-insert</span></span>
-      <a class="label" href="https://github.com/zig-whatwg/crane/blob/9c073b850a79599c145cca16e0410021ea6356bc/src/dom/mutation.zig#L785-L813">src/dom/mutation.zig, lines 785 to 813</a>
-    </div>
-    <div class="detail-grid">
-      <div class="detail-col-head"><a class="label" href="https://dom.spec.whatwg.org/#concept-node-pre-insert">The DOM Standard</a></div>
-      <div class="detail-col-head src-head"><span class="label">Crane, in Zig</span></div>
-
-      <div class="step">
-        <div class="spec"><span class="n">1.</span><span>Ensure pre-insertion validity of <var>node</var> into <var>parent</var> before <var>child</var>.</span></div>
-        <pre class="src"><code><span class="cm">// Step 1: Ensure pre-insertion validity</span>
-<span class="kw">try</span> ensurePreInsertValidity(node, parent, child);</code></pre>
-      </div>
-      <div class="step">
-        <div class="spec"><span class="n">2.</span><span>Let <var>referenceChild</var> be <var>child</var>.</span></div>
-        <pre class="src"><code><span class="cm">// Step 2: Let referenceChild be child</span></code></pre>
-      </div>
-      <div class="step">
-        <div class="spec"><span class="n">3.</span><span>If <var>referenceChild</var> is <var>node</var>, then set <var>referenceChild</var> to <var>node</var>'s next sibling.</span></div>
-        <pre class="src"><code><span class="cm">// Step 3: If referenceChild is node, set to node's next sibling</span>
-<span class="kw">const</span> referenceChild = <span class="kw">if</span> (child != <span class="kw">null</span> <span class="kw">and</span> child.? == node) node.next_sibling <span class="kw">else</span> child;</code></pre>
-      </div>
-      <div class="step">
-        <div class="spec"><span class="n">4.</span><span>Insert <var>node</var> into <var>parent</var> before <var>referenceChild</var>.</span></div>
-        <pre class="src"><code><span class="cm">// Step 4: Insert node into parent before referenceChild</span>
-<span class="kw">try</span> insert(node, parent, referenceChild, <span class="kw">false</span>);</code></pre>
-      </div>
-      <div class="step">
-        <div class="spec"><span class="n">5.</span><span>Return <var>node</var>.</span></div>
-        <pre class="src"><code><span class="cm">// Step 5: Return node</span>
-<span class="kw">return</span> node;</code></pre>
-      </div>
-    </div>
-    <div class="detail-foot">
-      <p>Every interface's bindings are generated from the IDL in <a href="https://github.com/w3c/webref">w3c/webref</a>, and each implementation is reachable only through its generated interface; a lint in <code>zig build test</code> holds that boundary.</p>
-      <p>The same discipline runs through the tree: a failing test first, no leaks, every lint green. <a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a> is the rulebook for people and agents alike.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section peak" id="measured" data-zone="C" aria-labelledby="measured-title">
-  <div class="section-head">
-    <h2 id="measured-title">Measured in public, every run</h2>
-    <p>These figures were copied from Crane's published results on 3 December 2026, and they change with every run. Follow a row to its run for today's number, the commit and the method.</p>
-  </div>
-
-  <div class="wpt-peak">
-    <p class="peak-figure"><span class="pass">1,908,500</span><span class="of"> / 1,916,620</span></p>
-    <p class="peak-caption">Web Platform Tests subtests passing, over 15,126 files of the 0.1 worklist in 72 suites. <span class="zero">0 files</span> block the 0.1 gate. Generation 242, 3 Dec 2026. <a href="https://zig-whatwg.github.io/crane/">Read the run</a></p>
-    <figure class="dimbar" aria-label="Dimensioned bar: 1,908,500 passing of 1,916,620 reported; 8,120 failed, timed out or not run">
-      <div class="dim dim-total"><span>1,916,620 reported</span></div>
-      <div class="bar"><div class="bar-pass" style="--share:99.576%"></div><div class="bar-rest"></div></div>
-      <div class="dim-row">
-        <div class="dim dim-pass" style="--share:99.576%"><span>1,908,500 passing</span></div>
-        <div class="dim-rest-note"><span>8,120 failed, timed out or not run</span></div>
-      </div>
+      <figcaption><span>Overview video</span><span>Until then: <a href="#weekly">Crane Weekly</a>, every week</span></figcaption>
     </figure>
   </div>
-
-  <table class="schedule">
-    <thead>
-      <tr><th scope="col" class="label">Measure</th><th scope="col" class="label">Crane</th><th scope="col" class="label">Beside it</th><th scope="col" class="label">Run</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">JavaScript frameworks<small>each project's own browser tests: Angular, htmx, jQuery, React, Svelte, Vue</small></th>
-        <td><span class="figure pass">19,672 <span class="of">/ 19,692</span></span><span class="figure-note">the frameworks' own tests passing in Crane</span></td>
-        <td class="beside"><dl><dt>Chrome</dt><dd>19,792 / 19,804</dd></dl></td>
-        <td class="run">3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/frameworks/">Read the run</a></td>
-      </tr>
-      <tr>
-        <th scope="row">MCP parity<small>the same tool calls sent to chrome-devtools-mcp 1.13.0 and to Crane</small></th>
-        <td><span class="figure pass">98 <span class="of">/ 112</span></span><span class="figure-note">cases answered the same; 14 differ where expected, <span class="zero">0</span> unexpectedly</span></td>
-        <td class="beside">Of its 66 tools: 40 equal, 6 expected differences, 8 need a renderer, 10 Chrome-only, 2 not implemented yet.</td>
-        <td class="run">3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/mcp/">Read the run</a></td>
-      </tr>
-      <tr>
-        <th scope="row">Memory<small>geometric mean over 60 to 63 workloads, Apple M4 Pro</small></th>
-        <td><span class="figure">5 to 28%</span><span class="figure-note">of each browser's memory</span></td>
-        <td class="beside"><dl><dt>Chrome</dt><dd>8%</dd><dt>Firefox</dt><dd>5%</dd><dt>Safari</dt><dd>12%</dd><dt>Ladybird</dt><dd>15%</dd><dt>Lightpanda</dt><dd>28%</dd></dl></td>
-        <td class="run">Round 13<br>3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/performance/">Read the run</a></td>
-      </tr>
-      <tr>
-        <th scope="row">Time<small>geometric mean over 58 to 61 workloads, same host and pages</small></th>
-        <td><span class="figure">196 to 350%</span><span class="figure-note slower">of each browser's time: <strong>Crane is slower today</strong></span></td>
-        <td class="beside"><dl><dt>Chrome</dt><dd>288%</dd><dt>Firefox</dt><dd>257%</dd><dt>Safari</dt><dd>216%</dd><dt>Ladybird</dt><dd>196%</dd><dt>Lightpanda</dt><dd>350%</dd></dl>Crane's own time is 35% of what it was in round 0 (6 Nov 2026).</td>
-        <td class="run">Round 13<br>3 Dec 2026<br><a href="https://zig-whatwg.github.io/crane/performance/">Read the run</a></td>
-      </tr>
-    </tbody>
-    <caption>Scope: WPT counts testharness tests only; reftests and tests that need layout are out of scope, and <code>encoding/</code> holds 60% of the reported subtests. Performance runs on one host with pinned browser versions, and Crane is its ReleaseSafe release build.</caption>
-  </table>
 </section>
 
-<section class="section" id="roadmap" data-zone="D" aria-labelledby="roadmap-title">
-  <div class="section-head">
-    <h2 id="roadmap-title">Roadmap: 0.1, then 0.2</h2>
-    <p>From <a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">docs/roadmap.toml</a> as of 1 December 2026, where each item is marked done, in progress or to do as work lands. 0.1 is not tagged yet; until it is, there are nightly builds of <code>main</code>.</p>
-  </div>
-  <div class="roadmap">
-    <div class="milestone m-01">
-      <h3><span class="ver">0.1</span> The release in progress</h3>
-      <p class="gate">The gate: no WPT file on the 0.1 worklist blocks. It has held since 22 November 2026; <span class="zero">0 files</span> block today.</p>
-      <ol class="items">
-        <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what">Chrome DevTools MCP, built in</span><span class="state">In progress: 64 of 66 tools; <code>list_webmcp_tools</code> and <code>execute_webmcp_tool</code> to come</span></li>
-        <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what">Web Authentication with virtual authenticators</span><span class="state">In progress: ceremonies, CDP and WebDriver done; MCP's <code>configure_webauthn</code> to come</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">Chrome DevTools Protocol for Playwright and Puppeteer, and the live DOM in full</span><span class="state">Done</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">Isolated engine instances with tabs</span><span class="state">Done</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">A hardened, partitioned allocator per Browser</span><span class="state">Done</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">Text tracks and WebVTT cues; file-backed Blobs</span><span class="state">Done</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">Zig 0.17, and no implementation reached outside its own interface</span><span class="state">Done</span></li>
-        <li class="st-done"><span class="st" aria-hidden="true"></span><span class="what">Ladybird in the performance matrix</span><span class="state">Done</span></li>
-      </ol>
+<section class="band" id="use" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="use-title">Four ways to use it</h2>
+      <p>The <code>crane-nightly</code> binary serves the first three; the fourth builds Crane into your own program. Each panel is enough to start, and ends on its section of <a href="get-started/">Get started</a>.</p>
     </div>
-    <div class="milestone m-02">
-      <h3><span class="ver">0.2</span> After 0.1</h3>
-      <div class="pixels-arrive">
-        <!--fig3:start-->
-<svg class="fig absent-fig" viewBox="0 0 500 300" role="img" aria-labelledby="fig3-t" data-draw><title id="fig3-t">The Pixels plate drawn dashed and empty, dimensioned clientX 0 and clientY 0.</title><path class="absent" d="M250 40 L450 140 L250 240 L50 140 Z M50 140 L250 240 L250 258 L50 158 M450 140 L450 158 L250 258"/><path class="dim" pathLength="1" d="M38.3 184 L238.3 284"/><path class="ext" d="M50 164 l-13 34 M250 264 l-13 34"/><text class="dim-t" x="130.3" y="258" text-anchor="middle">clientX 0</text><path class="dim" pathLength="1" d="M261.7 284 L461.7 184"/><path class="ext" d="M250 264 l13 34 M450 164 l13 34"/><text class="dim-t" x="369.7" y="258" text-anchor="middle">clientY 0</text></svg>
-<!--fig3:end-->
-        <p><strong>The pixels, approximately.</strong> An emulated layout renderer answers geometry: today <code>clientX</code> and <code>clientY</code> are 0, nothing scrolls into view, and screenshots and coordinate clicks need a renderer. <a href="https://zig-whatwg.github.io/crane/#exempt-needs-renderer">171 WPT files</a> wait on it.</p>
+
+    <div class="seg" data-tabs aria-label="Ways to use Crane">
+      <button type="button" id="tab-cli" data-panel="use-cli"><span class="t">CLI</span><span class="d">Command line</span><span class="p">crane-nightly [url]</span></button>
+      <button type="button" id="tab-mcp" data-panel="use-mcp"><span class="t">MCP</span><span class="d">AI agents</span><span class="p">--mcp · :9223/mcp</span></button>
+      <button type="button" id="tab-cdp" data-panel="use-cdp"><span class="t">CDP</span><span class="d">Playwright, Puppeteer</span><span class="p">127.0.0.1:9222</span></button>
+      <button type="button" id="tab-zig" data-panel="use-zig"><span class="t">Zig/C</span><span class="d">Embed it</span><span class="p">zig fetch · crane.h</span></button>
+    </div>
+
+    <div class="panels">
+      <section class="panel grid split" id="use-cli" aria-labelledby="use-cli-title">
+        <div class="panel-text">
+          <h3 id="use-cli-title"><span class="tag">CLI ·</span>A headless browser, as a daemon</h3>
+          <p><code>crane-nightly</code> opens a page, or <code>about:blank</code> with no URL, and logs what the page does until Ctrl-C (a release will be named <code>crane</code>).</p>
+          <dl class="facts">
+            <div><dt>What you need</dt><dd>The nightly, <a href="#install">installed above</a>.</dd></div>
+            <div><dt>On start</dt><dd>The CDP WebSocket URL, the MCP endpoint and its bearer token.</dd></div>
+            <div><dt>While it runs</dt><dd>Navigations, <code>console.*</code>, uncaught errors and rejections.</dd></div>
+            <div><dt>Ports</dt><dd>CDP on <code>127.0.0.1:9222</code>, MCP on <code>127.0.0.1:9223/mcp</code>. Taken? <code>--remote-debugging-port=0 --mcp-port=0</code> picks free ones and prints them.</dd></div>
+          </dl>
+          <a class="more" href="get-started/#cli">Run it: switches and output<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="panel-code">
+          <div class="code">
+            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div>
+            <pre><code><span class="ln">crane-nightly https://example.com</span><span class="ln c"># no URL: about:blank. --help lists every switch.</span></code></pre>
+          </div>
+          <figure class="ports">
+<!--fig22:start-->
+<svg class="fig" viewBox="0 0 560 300" role="img" aria-labelledby="fig22-t" data-draw><title id="fig22-t">The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.</title><defs><pattern id="hatch-fig22" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><g style="--hatch:url(#hatch-fig22)"><g class="blk"><path class="fl" d="M70 90 L180 145 L180 205 L70 150 Z"/><path class="fl-h" d="M70 90 L180 145 L180 205 L70 150 Z"/><path class="fr" d="M260 105 L180 145 L180 205 L260 165 Z"/><path class="tp" d="M150 50 L260 105 L180 145 L70 90 Z"/></g><path class="port" d="M244 133 L222 144 L222 164 L244 153 Z"/><circle class="dot" cx="233" cy="148.5" r="2.4"/><path class="lead" d="M233 148.5 L330 140"/><text class="name" x="338" y="145">CDP</text><text class="sub" x="338" y="166">127.0.0.1:9222</text><path class="port" d="M208 151 L186 162 L186 182 L208 171 Z"/><circle class="dot" cx="197" cy="166.5" r="2.4"/><path class="lead" d="M197 166.5 L330 198"/><text class="name" x="338" y="203">MCP</text><text class="sub" x="338" y="224">127.0.0.1:9223/mcp</text><text class="name" x="180" y="227" text-anchor="middle">crane</text><text class="sub" x="180" y="244" text-anchor="middle">one process</text></g></svg>
+<!--fig22:end-->
+            <figcaption class="label">One process, two ports</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel grid split" id="use-mcp" aria-labelledby="use-mcp-title">
+        <div class="panel-text">
+          <h3 id="use-mcp-title"><span class="tag">MCP ·</span>A browser for your AI agent</h3>
+          <p>Crane's MCP server matches chrome-devtools-mcp's tools, in the browser's own process: no Node, no separate Chrome. Add it to Claude Code, or to any client that reads an <code>mcpServers</code> config.</p>
+          <dl class="facts">
+            <div><dt>What you need</dt><dd>The nightly, <a href="#install">installed above</a>. Desktop clients do not read your shell's PATH: give them the full path, which <code>command -v crane-nightly</code> prints.</dd></div>
+            <div><dt>Element input</dt><dd><code>click</code>, <code>fill</code> and the other input tools act on the element itself, so they work without layout.</dd></div>
+            <div><dt>Parity</dt><dd>Case by case against chrome-devtools-mcp, with every expected difference explained: <a class="ext" href="https://zig-whatwg.github.io/crane/mcp/">the MCP parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></dd></div>
+          </dl>
+          <a class="more" href="get-started/#mcp">Codex, Cursor, VS Code, HTTP and tokens<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="panel-code">
+          <div class="code">
+            <div class="box-head"><span class="what">Claude Code</span><button class="copy" type="button" data-what="the Claude Code command" data-copy="claude mcp add crane -- crane-nightly --mcp"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Claude Code command</span></button></div>
+            <pre><code><span class="ln">claude mcp add crane -- crane-nightly --mcp</span></code></pre>
+          </div>
+          <p class="after">Then ask your agent to open a page.</p>
+          <div class="code">
+            <div class="box-head"><span class="what">mcpServers JSON · Cursor and most clients</span><button class="copy" type="button" data-what="the mcpServers JSON" data-copy='{ "mcpServers": { "crane": { "command": "/Users/&lt;you&gt;/.local/bin/crane-nightly", "args": ["--mcp"] } } }'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the mcpServers JSON</span></button></div>
+<pre><code>{
+  <span class="str">"mcpServers"</span>: {
+    <span class="str">"crane"</span>: {
+      <span class="str">"command"</span>: <span class="str">"/Users/&lt;you&gt;/.local/bin/crane-nightly"</span>,
+      <span class="str">"args"</span>: [<span class="str">"--mcp"</span>]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel grid split" id="use-cdp" aria-labelledby="use-cdp-title">
+        <div class="panel-text">
+          <h3 id="use-cdp-title"><span class="tag">CDP ·</span>Connect the tools you already use</h3>
+          <p>Start <code>crane-nightly</code> in one terminal, then connect to <code>127.0.0.1:9222</code> the way you would connect to Chrome. Or pass the binary's full path as <code>executablePath</code>.</p>
+          <dl class="facts">
+            <div><dt>What you need</dt><dd>The nightly, <a href="#install">installed above</a> and running; <code>playwright-core</code> or <code>puppeteer-core</code>.</dd></div>
+            <div><dt>Works today</dt><dd>Navigation, <code>evaluate</code>, typing, <code>dispatchEvent('click')</code>, <code>fill(…, { force: true })</code> and the live DOM in full.</dd></div>
+            <div><dt>Not before 0.2</dt><dd>Clicks: Playwright's <code>click</code> and <code>fill</code> wait for a box Crane cannot give yet and time out, and Puppeteer's <code>click</code> fails. They need <a href="#roadmap">approximate geometry</a>. Agents can use MCP's own <code>click</code> and <code>fill</code>.</dd></div>
+          </dl>
+          <a class="more" href="get-started/#cdp">Playwright and Puppeteer, and the limits<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="panel-code">
+          <div class="code">
+            <div class="box-head"><span class="what">Playwright · playwright-core</span><button class="copy" type="button" data-what="the Playwright lines" data-copy='import { chromium } from "playwright-core";&#10;const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Playwright lines</span></button></div>
+<pre><code><span class="kw">import</span> { chromium } <span class="kw">from</span> <span class="str">"playwright-core"</span>;
+<span class="kw">const</span> browser = <span class="kw">await</span> chromium.connectOverCDP(<span class="str">"http://127.0.0.1:9222"</span>);</code></pre>
+          </div>
+          <div class="code">
+            <div class="box-head"><span class="what">Puppeteer · puppeteer-core</span><button class="copy" type="button" data-what="the Puppeteer lines" data-copy='import puppeteer from "puppeteer-core";&#10;const browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:9222" });'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Puppeteer lines</span></button></div>
+<pre><code><span class="kw">import</span> puppeteer <span class="kw">from</span> <span class="str">"puppeteer-core"</span>;
+<span class="kw">const</span> browser = <span class="kw">await</span> puppeteer.connect({ browserURL: <span class="str">"http://127.0.0.1:9222"</span> });</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel grid split" id="use-zig" aria-labelledby="use-zig-title">
+        <div class="panel-text">
+          <h3 id="use-zig-title"><span class="tag">Zig/C ·</span>Crane inside your program</h3>
+          <p>Crane is a Zig package with a thread-safe C ABI. It builds with one Zig only, <code>0.17.1-dev+77c319a0f0</code>, and links V8 15.7.112.43, which is not in the package: unpack a prebuilt archive and point <code>-Dv8-dir</code> at it.</p>
+          <dl class="facts">
+            <div><dt>What you need</dt><dd>Zig <code>0.17.1-dev+77c319a0f0</code> exactly (<a class="ext" href="https://github.com/zig-whatwg/crane/releases/tag/toolchain-zig-0.17.1-dev.77c319a0f0">builds<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>), and an unpacked V8 15.7.112.43 archive (<a class="ext" href="https://github.com/zig-whatwg/crane/releases/tag/v8-prebuilt-15.7.112.43">prebuilt<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>).</dd></div>
+            <div><dt>What you get</dt><dd><code>ran 42</code>, printed by the complete program in <a class="ext" href="https://github.com/zig-whatwg/crane/tree/main/examples/zig-consumer"><code>examples/zig-consumer/</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</dd></div>
+            <div><dt>From C</dt><dd>The same build gives the C ABI: <code>crane.h</code> and the <code>crane-c</code> module; every call blocks until the Browser's thread answers. The nightly's <code>lib/libcrane.a</code> does not link on its own yet (<a href="https://github.com/zig-whatwg/crane/issues/116">#116</a>).</dd></div>
+          </dl>
+          <a class="more" href="get-started/#zig">build.zig and the C ABI<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="consult">
+            <h4>Building Crane into your product?</h4>
+            <p>DockYard handles all Crane consulting. Whether you're embedding Crane in your stack, wiring it into an AI agent, or planning around what lands in 0.1 and 0.2, they'll help you scope it and get it running.</p>
+            <a class="more" href="https://dockyard.com">Talk to DockYard about your project<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="panel-code">
+          <div class="code">
+            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/zig-whatwg/crane#main"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
+            <pre><code><span class="ln">zig fetch --save <span class="nw">git+https://github.com</span><wbr><span class="nw">/zig-whatwg/crane#main</span></span></code></pre>
+          </div>
+          <div class="code">
+            <div class="box-head"><span class="what">main.zig · excerpt</span><button class="copy" type="button" data-what="the Zig excerpt" data-copy='const crane = @import("crane");&#10;&#10;var rt = try crane.initRuntime(.{ .snapshot_path = "" });&#10;defer rt.deinit();&#10;var browser = try crane.Browser.create(allocator, .{});&#10;defer browser.deinit();&#10;try browser.navigate("data:text/html,&lt;title&gt;Hello&lt;/title&gt;");&#10;var result = try browser.eval("\"ran \" + (6 * 7)");&#10;defer result.deinit();'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Zig excerpt</span></button></div>
+<pre><code><span class="kw">const</span> crane = @import(<span class="str">"crane"</span>);
+
+<span class="kw">var</span> rt = <span class="kw">try</span> crane.initRuntime(.{ .snapshot_path = <span class="str">""</span> });
+<span class="kw">defer</span> rt.deinit();
+<span class="kw">var</span> browser = <span class="kw">try</span> crane.Browser.create(allocator, .{});
+<span class="kw">defer</span> browser.deinit();
+<span class="kw">try</span> browser.navigate(<span class="str">"data:text/html,&lt;title&gt;Hello&lt;/title&gt;"</span>);
+<span class="kw">var</span> result = <span class="kw">try</span> browser.eval(<span class="str">"\"ran \" + (6 * 7)"</span>);
+<span class="kw">defer</span> result.deinit();</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="band lead" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="results-title">Measured in public, every run</h2>
+      <p>Copied from Crane's published results on <!--fact:read--><time datetime="2026-12-04">4 December 2026</time><!--/fact:read-->. They change with every run: each figure names the run it comes from, and its link has the newest number, the commit and the method.</p>
+    </div>
+    <div class="proof">
+      <div class="cell" id="proof-wpt">
+        <h3>Web Platform Tests</h3><!--fact:wpt-->
+        <p class="num pass">1,908,500 <span class="of">/ 1,916,620</span></p>
+        <p class="note">subtests passing, over the 15,126 files of the 0.1 worklist (14,513 testharness files and 613 crashtests) in 72 suites.</p>
+        <p class="note"><b>0 files</b> block the 0.1 gate. The count first reached 0 in generation 236 (<time datetime="2026-11-22">22 Nov 2026</time>) and has held since generation 241 (<time datetime="2026-11-27">27 Nov 2026</time>). <a href="https://zig-whatwg.github.io/crane/#history">Every generation</a>.</p>
+        <p class="method">A file blocks when it crashes, errors, times out or passes no subtest; 401 that would are exempt, <a href="https://zig-whatwg.github.io/crane/#status">each with its evidence</a>. Reftests and tests that need layout are out of scope, and <code>encoding/</code> holds 60% of the subtests.</p>
+        <p class="run"><span>Generation 242 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <!--/fact:wpt-->
       </div>
-      <ol class="items">
-        <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what">Chrome DevTools Protocol, part 2</span><span class="state">DOMSnapshot, CSS, Storage, Emulation, Debugger, Profiler, Tracing</span></li>
-        <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what">MCP push notifications and subscriptions</span><span class="state">Resources, subscribe and logging over stdio and HTTP</span></li>
-        <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what">V8 built with Crane's own PGO profile</span><span class="state">Train, evaluate, then pick the default</span></li>
-        <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what">A smaller build from a list of web APIs</span><span class="state">Measure first, then the build option</span></li>
-        <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what">HTTP/3 through Alt-Svc</span><span class="state">ngtcp2 and nghttp3 on a QUIC-capable TLS backend</span></li>
+      <div class="cell" id="proof-frameworks">
+        <h3>Frameworks' own tests</h3><!--fact:frameworks-->
+        <p class="num pass">19,672 <span class="of">/ 19,692</span></p>
+        <p class="note">of the frameworks' own tests pass in Crane, run by each project's own runner.</p>
+        <dl class="vs">
+          <div><dt>Crane</dt><dd>19,672 / 19,692</dd></div>
+          <div><dt>Chrome</dt><dd>19,792 / 19,804</dd></div>
+        </dl>
+        <p class="method">Angular, htmx, jQuery, React, Svelte, Vue. Chrome runs 112 more tests: <a href="https://zig-whatwg.github.io/crane/frameworks/#not-run">those Crane does not run, with the reason for each</a>.</p>
+        <p class="run"><span>Runs of <time datetime="2026-11-14">14 Nov</time>–<time datetime="2026-11-23">23 Nov 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/frameworks/">Frameworks results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <!--/fact:frameworks-->
+      </div>
+      <div class="cell" id="proof-perf">
+        <h3>Memory and time</h3><!--fact:perf-->
+        <div class="duo">
+          <div><p class="num">5–28%</p><p class="lbl">of the memory each browser uses</p></div>
+          <div><p class="num">196–350%</p><p class="lbl">of the time each browser takes</p></div>
+        </div>
+        <p class="slower">Crane is slower: about 2 to 3.5 times each browser's time.</p>
+        <table class="br">
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chrome</th><td>8%</td><td>288%</td></tr>
+            <tr><th scope="row">Firefox</th><td>5%</td><td>257%</td></tr>
+            <tr><th scope="row">Safari</th><td>12%</td><td>216%</td></tr>
+            <tr><th scope="row">Lightpanda</th><td>28%</td><td>350%</td></tr>
+            <tr><th scope="row">Ladybird</th><td>15%</td><td>196%</td></tr>
+          </tbody>
+        </table>
+        <p class="method">Geometric means over 58 to 63 workloads, one Apple M4 Pro, pinned browser versions, Crane's ReleaseSafe build.</p>
+        <p class="run"><span>Round 13 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance, round 13<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <!--/fact:perf-->
+      </div>
+    </div>
+    <p class="proof-foot">The MCP server is measured too, case by case against chrome-devtools-mcp, in <a class="ext" href="https://zig-whatwg.github.io/crane/mcp/">the MCP parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
+  </div>
+</section>
+
+<section class="band tight" id="spec" aria-labelledby="spec-title">
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="spec-title">Written from the spec, step by step</h2>
+      <p>Crane's algorithms are the specifications' algorithms. Each function carries the spec's numbered steps as comments, in order, so either can be checked against the other line by line. Here is the DOM Standard's <em>pre-insert</em> beside Crane's source.</p>
+    </div>
+    <div class="spec">
+      <div class="spec-tag">
+        <a class="ext" href="https://dom.spec.whatwg.org/#concept-node-pre-insert">DOM Standard § 4.2.3 · pre-insert<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="ext" href="https://github.com/zig-whatwg/crane/blob/9c073b850a79599c145cca16e0410021ea6356bc/src/dom/mutation.zig#L785-L813"><code>src/dom/mutation.zig</code> at <code>9c073b850</code>, lines 785–813<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="spec-cols">
+        <div class="col-h"><span class="label">The DOM Standard, as it reads today</span></div>
+        <div class="col-h src-h"><span class="label">Crane, in Zig</span></div>
+
+        <div class="step first">
+          <div class="s-spec"><span class="n">1.</span><span>Ensure pre-insert validity given <var>node</var>, <var>parent</var>, <var>child</var>, and « ».</span></div>
+          <pre class="s-src"><code><span class="cm">// Step 1: Ensure pre-insertion validity</span>
+<span class="kw">try</span> ensurePreInsertValidity(node, parent, child);</code></pre>
+        </div>
+        <div class="step">
+          <div class="s-spec"><span class="n">2.</span><span>Let <var>referenceChild</var> be <var>child</var>.</span></div>
+          <pre class="s-src"><code><span class="cm">// Step 2: Let referenceChild be child</span></code></pre>
+        </div>
+        <div class="step">
+          <div class="s-spec"><span class="n">3.</span><span>If <var>referenceChild</var> is <var>node</var>, then set <var>referenceChild</var> to <var>node</var>'s next sibling.</span></div>
+          <pre class="s-src"><code><span class="cm">// Step 3: If referenceChild is node, set to node's next sibling</span>
+<span class="kw">const</span> referenceChild = <span class="kw">if</span> (child != <span class="kw">null</span> <span class="kw">and</span> child.? == node) node.next_sibling <span class="kw">else</span> child;</code></pre>
+        </div>
+        <div class="step">
+          <div class="s-spec"><span class="n">4.</span><span>Insert <var>node</var> into <var>parent</var> before <var>referenceChild</var>.</span></div>
+          <pre class="s-src"><code><span class="cm">// Step 4: Insert node into parent before referenceChild</span>
+<span class="kw">try</span> insert(node, parent, referenceChild, <span class="kw">false</span>);</code></pre>
+        </div>
+        <div class="step">
+          <div class="s-spec"><span class="n">5.</span><span>Return <var>node</var>.</span></div>
+          <pre class="s-src"><code><span class="cm">// Step 5: Return node</span>
+<span class="kw">return</span> node;</code></pre>
+        </div>
+      </div>
+      <div class="spec-foot">
+        <p>Step 1 is quoted as the standard reads today. Crane's comment keeps the step's earlier wording, "pre-insertion validity", and an older section number, § 4.2.5: <a href="https://github.com/zig-whatwg/crane/issues/117">issue #117</a> brings them up to date.</p>
+        <p>Every interface's bindings are generated from the IDL in <a href="https://github.com/w3c/webref">w3c/webref</a>, and each implementation is reachable only through its generated interface; a lint in <code>zig build test</code> holds that boundary.</p>
+      </div>
+    </div>
+
+    <div class="built grid split" id="built">
+      <h3>Built in public by people and AI agents</h3>
+      <div>
+        <p>Crane is written in the open by its maintainer and by AI agents working in named lanes. <a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a> is the rulebook for both: the spec's algorithms step by step, a failing test first, no leaks, every lint green. Nothing lands until it passes <a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md#before-every-commit">the merge gates</a>:</p>
+        <ul>
+          <li><b>A/B WPT gates:</b> a lane's Web Platform Tests results are compared with main's.</li>
+          <li><b>A bug-finding build:</b> a leak-checking allocator, poison-on-free and the C sanitizers must find no crash, leak or poisoned read.</li>
+          <li><b>The release console:</b> the branch's release build prints <code>ran 42</code> before every merge.</li>
+          <li><b>Cost checks</b> on what a change adds to build and run time.</li>
+        </ul>
+        <p>Each generation on the results site names the lanes it merged: <a class="ext" href="https://zig-whatwg.github.io/crane/#history">the revision history<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" id="inside" aria-labelledby="inside-title">
+  <span id="parts"></span>
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="inside-title">What is inside</h2>
+      <p>Nine parts, each following a specification and measured by its tests, in one binary with every library compiled in. Eight ship in 0.1; the ninth, layout and paint, is left out by design. Hover over or focus a part to find it in the drawing.</p>
+    </div>
+    <div class="parts grid split">
+      <figure class="drawing">
+<!--fig1:start-->
+<svg class="exploded" viewBox="10 0 533 930" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-title">
+  <title id="fig1-title">Crane's parts pulled apart as nine stacked plates, numbered as in the list beside it (1 Pixels, 2 CDP and MCP, 3 Accessibility tree, 4 Event loop, 5 Networking, 6 Workers and storage, 7 CSS, 8 DOM and HTML, 9 V8 15.7); Pixels, at the top, is drawn as an empty dashed outline because 0.1 has no layout.</title>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+  <path class="axis" d="M266 4 V926"/>
+  <g class="plate g-eng" data-part="9">
+    <g class="body"><path class="left" d="M61 798 L266 900 L266 918 L61 816 Z"/><path class="left-h" d="M61 798 L266 900 L266 918 L61 816 Z"/><path class="right" d="M266 900 L471 798 L471 816 L266 918 Z"/><path class="top" d="M266 696 L471 798 L266 900 L61 798 Z"/>
+    <path class="glyph" d="M266 851 L276.2 856.1 L266 861.2 L255.8 856.1 Z M251.6 858.2 L261.9 863.3 L251.6 868.4 L241.4 863.3 Z M237.3 865.3 L247.6 870.4 L237.3 875.5 L227 870.4 Z M280.4 858.2 L290.6 863.3 L280.4 868.4 L270.1 863.3 Z M266 865.3 L276.2 870.4 L266 875.5 L255.8 870.4 Z M251.7 872.5 L261.9 877.6 L251.7 882.7 L241.4 877.6 Z M294.7 865.3 L304.9 870.4 L294.7 875.5 L284.4 870.4 Z M280.3 872.5 L290.6 877.6 L280.3 882.7 L270.1 877.6 Z M266 879.6 L276.2 884.7 L266 889.8 L255.8 884.7 Z M175.8 842.9 L165.6 848 M356.2 842.9 L366.4 848 M187.1 848.5 L176.8 853.6 M344.9 848.5 L355.2 853.6 M198.4 854.1 L188.1 859.2 M333.6 854.1 L343.9 859.2 M209.6 859.7 L199.4 864.8 M322.4 859.7 L332.6 864.8 M220.9 865.3 L210.7 870.4 M311.1 865.3 L321.4 870.4 M232.2 870.9 L221.9 876 M299.8 870.9 L310.1 876 M243.5 876.5 L233.2 881.6 M288.5 876.5 L298.8 881.6 M254.7 882.1 L244.5 887.2 M277.3 882.1 L287.5 887.2 M266 887.8 L255.8 892.9 M266 887.8 L276.2 892.9"/>
+    <path class="lead" d="M471 798 H498"/><circle class="dot" cx="471" cy="798" r="2.6"/>
+    <circle class="bal" cx="517" cy="798" r="18"/><text class="bal-n" x="517" y="798.5">9</text></g>
+    <path class="hit" d="M266 696 L471 798 L471 816 L266 918 L61 816 L61 798 Z"/><circle class="hit" cx="517" cy="798" r="22"/>
+  </g>
+  <g class="plate g-doc" data-part="8">
+    <g class="body"><path class="left" d="M61 714 L266 816 L266 834 L61 732 Z"/><path class="left-h" d="M61 714 L266 816 L266 834 L61 732 Z"/><path class="right" d="M266 816 L471 714 L471 732 L266 834 Z"/><path class="top" d="M266 612 L471 714 L266 816 L61 714 Z"/>
+    <path class="glyph" d="M266 768.1 L283.4 781.8 M266 768.1 L247.6 782.3 M283.4 781.8 L291.6 794.1 M283.4 781.8 L263.9 800.7 M247.6 782.3 L239.3 794.6 M266 763.6 L275 768.1 L266 772.5 L257 768.1 Z M283.4 777.3 L292.4 781.8 L283.4 786.3 L274.4 781.8 Z M247.6 777.9 L256.6 782.3 L247.6 786.8 L238.5 782.3 Z M291.6 789.6 L300.6 794.1 L291.6 798.6 L282.6 794.1 Z M263.9 796.2 L273 800.7 L263.9 805.2 L254.9 800.7 Z M239.3 790.1 L248.4 794.6 L239.3 799.1 L230.3 794.6 Z"/>
+    <path class="lead" d="M471 714 H498"/><circle class="dot" cx="471" cy="714" r="2.6"/>
+    <circle class="bal" cx="517" cy="714" r="18"/><text class="bal-n" x="517" y="714.5">8</text></g>
+    <path class="hit" d="M266 612 L471 714 L471 732 L266 834 L61 732 L61 714 Z"/><circle class="hit" cx="517" cy="714" r="22"/>
+  </g>
+  <g class="plate g-doc" data-part="7">
+    <g class="body"><path class="left" d="M61 630 L266 732 L266 750 L61 648 Z"/><path class="left-h" d="M61 630 L266 732 L266 750 L61 648 Z"/><path class="right" d="M266 732 L471 630 L471 648 L266 750 Z"/><path class="top" d="M266 528 L471 630 L266 732 L61 630 Z"/>
+    <path class="glyph" d="M266 680 L292.6 693.2 L266 706.5 L239.3 693.2 Z M266 690.2 L292.6 703.4 L266 716.7 L239.3 703.4 Z M266 700.4 L292.6 713.6 L266 726.9 L239.3 713.6 Z"/>
+    <path class="lead" d="M471 630 H498"/><circle class="dot" cx="471" cy="630" r="2.6"/>
+    <circle class="bal" cx="517" cy="630" r="18"/><text class="bal-n" x="517" y="630.5">7</text></g>
+    <path class="hit" d="M266 528 L471 630 L471 648 L266 750 L61 648 L61 630 Z"/><circle class="hit" cx="517" cy="630" r="22"/>
+  </g>
+  <g class="plate g-net" data-part="6">
+    <g class="body"><path class="left" d="M61 546 L266 648 L266 666 L61 564 Z"/><path class="left-h" d="M61 546 L266 648 L266 666 L61 564 Z"/><path class="right" d="M266 648 L471 546 L471 564 L266 666 Z"/><path class="top" d="M266 444 L471 546 L266 648 L61 546 Z"/>
+    <path class="glyph" d="M265 596.5 L312.1 620 L299.8 626.1 L252.7 602.6 Z M280.3 604.1 L268 610.3 M248.6 604.6 L295.7 628.1 L283.4 634.2 L236.3 610.8 Z M263.9 612.3 L251.7 618.4 M232.2 612.8 L279.3 636.3 L267 642.4 L219.9 618.9 Z M247.5 620.5 L235.2 626.6"/>
+    <path class="lead" d="M471 546 H498"/><circle class="dot" cx="471" cy="546" r="2.6"/>
+    <circle class="bal" cx="517" cy="546" r="18"/><text class="bal-n" x="517" y="546.5">6</text></g>
+    <path class="hit" d="M266 444 L471 546 L471 564 L266 666 L61 564 L61 546 Z"/><circle class="hit" cx="517" cy="546" r="22"/>
+  </g>
+  <g class="plate g-net" data-part="5">
+    <g class="body"><path class="left" d="M61 462 L266 564 L266 582 L61 480 Z"/><path class="left-h" d="M61 462 L266 564 L266 582 L61 480 Z"/><path class="right" d="M266 564 L471 462 L471 480 L266 582 Z"/><path class="top" d="M266 360 L471 462 L266 564 L61 462 Z"/>
+    <path class="glyph" d="M170.7 499.2 L269.1 548.2 M265.4 541.9 L269.1 548.2 L256.4 546.4 M258.8 553.3 L160.4 504.3 M173.1 506.2 L160.4 504.3 L164.1 510.7 M361.3 499.2 L262.9 548.2 M266.6 541.9 L262.9 548.2 L275.6 546.4 M273.2 553.3 L371.6 504.3 M358.9 506.2 L371.6 504.3 L367.9 510.7"/>
+    <path class="lead" d="M471 462 H498"/><circle class="dot" cx="471" cy="462" r="2.6"/>
+    <circle class="bal" cx="517" cy="462" r="18"/><text class="bal-n" x="517" y="462.5">5</text></g>
+    <path class="hit" d="M266 360 L471 462 L471 480 L266 582 L61 480 L61 462 Z"/><circle class="hit" cx="517" cy="462" r="22"/>
+  </g>
+  <g class="plate g-run" data-part="4">
+    <g class="body"><path class="left" d="M61 378 L266 480 L266 498 L61 396 Z"/><path class="left-h" d="M61 378 L266 480 L266 498 L61 396 Z"/><path class="right" d="M266 480 L471 378 L471 396 L266 498 Z"/><path class="top" d="M266 276 L471 378 L266 480 L61 378 Z"/>
+    <path class="glyph" d="M277.6 463.9 L272.6 464.7 L267.3 465.1 L261.9 465 L256.8 464.3 L251.9 463.2 L247.6 461.6 L244 459.7 L241.2 457.4 L239.4 454.9 L238.5 452.3 L238.7 449.6 L239.9 447 L242.1 444.6 L245.2 442.4 L249.1 440.6 L253.6 439.2 L258.6 438.2 L263.9 437.8 L269.2 437.8 L274.4 438.4 L279.4 439.5 L283.8 441 L287.5 442.9 L290.4 445.1 L292.4 447.6 L293.4 450.2 L293.4 452.8 L292.3 455.4 L290.3 457.9 L287.3 460.1 M269.4 460.8 L277.6 463.9 L270.2 468.4 M248.8 462.3 L246.6 462.8 L244.1 462.6 L242.3 461.8 L242 460.5 L243.1 459.4 L245.3 458.8 L247.8 459 L249.6 459.9 L250 461.2 L248.8 462.3 Z M245.3 445.8 L243.1 446.3 L240.6 446.1 L238.8 445.3 L238.4 444 L239.6 442.9 L241.8 442.4 L244.3 442.6 L246 443.4 L246.4 444.7 L245.3 445.8 Z M278.9 440.1 L276.7 440.7 L274.2 440.5 L272.4 439.6 L272 438.4 L273.2 437.3 L275.4 436.7 L277.9 436.9 L279.7 437.8 L280 439 L278.9 440.1 Z"/>
+    <path class="lead" d="M471 378 H498"/><circle class="dot" cx="471" cy="378" r="2.6"/>
+    <circle class="bal" cx="517" cy="378" r="18"/><text class="bal-n" x="517" y="378.5">4</text></g>
+    <path class="hit" d="M266 276 L471 378 L471 396 L266 498 L61 396 L61 378 Z"/><circle class="hit" cx="517" cy="378" r="22"/>
+  </g>
+  <g class="plate g-run" data-part="3">
+    <g class="body"><path class="left" d="M61 294 L266 396 L266 414 L61 312 Z"/><path class="left-h" d="M61 294 L266 396 L266 414 L61 312 Z"/><path class="right" d="M266 396 L471 294 L471 312 L266 414 Z"/><path class="top" d="M266 192 L471 294 L266 396 L61 294 Z"/>
+    <path class="glyph" d="M266 348.1 L283.4 361.8 M266 348.1 L247.6 362.3 M283.4 361.8 L291.6 374.1 M247.6 362.3 L239.3 374.6 M270.1 350.1 L267.9 350.8 L265.4 350.9 L262.9 350.5 L261.1 349.6 L260.2 348.4 L260.5 347.1 L261.9 346 L264.1 345.3 L266.6 345.2 L269.1 345.6 L270.9 346.5 L271.8 347.7 L271.5 349 L270.1 350.1 Z M287.5 363.9 L285.3 364.6 L282.8 364.7 L280.3 364.3 L278.5 363.4 L277.7 362.2 L278 360.9 L279.3 359.8 L281.5 359.1 L284.1 359 L286.5 359.4 L288.3 360.3 L289.2 361.5 L288.9 362.8 L287.5 363.9 Z M251.7 364.4 L249.5 365.1 L246.9 365.2 L244.5 364.8 L242.6 363.9 L241.8 362.7 L242.1 361.4 L243.4 360.3 L245.6 359.6 L248.2 359.5 L250.6 359.9 L252.5 360.8 L253.3 362 L253 363.3 L251.7 364.4 Z M295.7 376.1 L293.5 376.8 L291 376.9 L288.5 376.5 L286.7 375.6 L285.9 374.4 L286.2 373.1 L287.5 372 L289.7 371.3 L292.3 371.2 L294.7 371.6 L296.5 372.5 L297.4 373.7 L297.1 375 L295.7 376.1 Z M243.4 376.6 L241.3 377.3 L238.7 377.4 L236.3 377 L234.4 376.1 L233.6 374.9 L233.9 373.6 L235.2 372.5 L237.4 371.9 L240 371.7 L242.4 372.1 L244.3 373 L245.1 374.3 L244.8 375.5 L243.4 376.6 Z"/>
+    <path class="lead" d="M471 294 H498"/><circle class="dot" cx="471" cy="294" r="2.6"/>
+    <circle class="bal" cx="517" cy="294" r="18"/><text class="bal-n" x="517" y="294.5">3</text></g>
+    <path class="hit" d="M266 192 L471 294 L471 312 L266 414 L61 312 L61 294 Z"/><circle class="hit" cx="517" cy="294" r="22"/>
+  </g>
+  <g class="plate g-proto" data-part="2">
+    <g class="body"><path class="left" d="M61 210 L266 312 L266 330 L61 228 Z"/><path class="left-h" d="M61 210 L266 312 L266 330 L61 228 Z"/><path class="right" d="M266 312 L471 210 L471 228 L266 330 Z"/><path class="top" d="M266 108 L471 210 L266 312 L61 210 Z"/>
+    <path class="glyph" d="M177.8 247.7 L195.3 256.4 L179.9 264.1 L162.5 255.4 Z M182.5 254.1 L175.3 257.7 M203.5 260.5 L220.9 269.2 L205.5 276.8 L188.1 268.1 Z M208.1 266.9 L200.9 270.4 M229.1 273.2 L246.5 281.9 L231.1 289.6 L213.7 280.9 Z M233.7 279.6 L226.5 283.2 M254.7 286 L272.1 294.7 L256.8 302.3 L239.3 293.6 Z M259.3 292.4 L252.2 295.9 M343.9 252.8 L359.3 260.5 L341.9 269.2 L326.5 261.5 Z M318.3 265.6 L333.6 273.2 L316.2 281.9 L300.9 274.3 Z M292.6 278.3 L308 286 L290.6 294.7 L275.2 287 Z"/>
+    <path class="lead" d="M471 210 H498"/><circle class="dot" cx="471" cy="210" r="2.6"/>
+    <circle class="bal" cx="517" cy="210" r="18"/><text class="bal-n" x="517" y="210.5">2</text></g>
+    <path class="hit" d="M266 108 L471 210 L471 228 L266 330 L61 228 L61 210 Z"/><circle class="hit" cx="517" cy="210" r="22"/>
+  </g>
+  <g class="plate absent" data-part="1">
+    <g class="body"><path class="left" d="M61 126 L266 228 L266 246 L61 144 Z"/><path class="left-h" d="M61 126 L266 228 L266 246 L61 144 Z"/><path class="right" d="M266 228 L471 126 L471 144 L266 246 Z"/><path class="top" d="M266 24 L471 126 L266 228 L61 126 Z"/>
+    <path class="glyph" d="M266 176 L278.3 182.1 L266 188.2 L253.7 182.1 Z M250 183.9 L262.3 190.1 L250 196.2 L237.7 190.1 Z M234 191.9 L246.3 198 L234 204.1 L221.7 198 Z M282 183.9 L294.3 190.1 L282 196.2 L269.7 190.1 Z M266 191.9 L278.3 198 L266 204.1 L253.7 198 Z M250 199.8 L262.3 206 L250 212.1 L237.7 206 Z M298 191.9 L310.3 198 L298 204.1 L285.7 198 Z M282 199.8 L294.3 206 L282 212.1 L269.7 206 Z M266 207.8 L278.3 213.9 L266 220 L253.7 213.9 Z"/>
+    <path class="lead" d="M471 126 H498"/><circle class="dot" cx="471" cy="126" r="2.6"/>
+    <circle class="bal" cx="517" cy="126" r="18"/><text class="bal-n" x="517" y="126.5">1</text></g>
+    <path class="hit" d="M266 24 L471 126 L471 144 L266 246 L61 144 L61 126 Z"/><circle class="hit" cx="517" cy="126" r="22"/>
+  </g>
+</svg>
+<!--fig1:end-->
+        <figcaption>Crane's parts, pulled apart: V8 at the base, the protocols on top, and Pixels drawn empty because 0.1 has no layout.
+          <ul class="key" aria-label="Colour key">
+            <li class="g-proto">Protocols</li><li class="g-run">Runtime</li><li class="g-net">Network and storage</li><li class="g-doc">Document</li><li class="g-eng">Engine</li><li class="g-none">Not in 0.1</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <ol class="pgrid">
+        <li class="pc absent" data-part="1">
+          <h3><span class="b" aria-hidden="true">1</span>Pixels<span class="not">Not in 0.1</span></h3>
+          <p>Layout and paint, left out by design: geometry, hit testing and screenshots wait for a renderer.</p>
+          <div class="refs"><a href="#roadmap">On the 0.2 roadmap</a><a class="ext" href="https://zig-whatwg.github.io/crane/#exempt-needs-renderer">WPT files waiting on it<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="pc g-proto" data-part="2">
+          <h3><span class="b" aria-hidden="true">2</span>CDP and MCP</h3>
+          <p>The DevTools Protocol on :9222; chrome-devtools-mcp's tools on :9223/mcp or stdio.</p>
+          <div class="refs"><a href="https://chromedevtools.github.io/devtools-protocol/">CDP</a><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity report</a></div>
+        </li>
+        <li class="pc g-run" data-part="3">
+          <h3><span class="b" aria-hidden="true">3</span>Accessibility tree</h3>
+          <p>Roles, names and states computed as ARIA, HTML-AAM and accname specify.</p>
+          <div class="refs"><a href="https://www.w3.org/TR/accname/">accname</a><a href="https://zig-whatwg.github.io/crane/accname/">WPT accname/</a></div>
+        </li>
+        <li class="pc g-run" data-part="4">
+          <h3><span class="b" aria-hidden="true">4</span>Event loop</h3>
+          <p>Task sources, microtasks and timers, run in the order HTML's event loop specifies.</p>
+          <div class="refs"><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">HTML: event loops</a><a href="https://zig-whatwg.github.io/crane/html/">WPT html/</a></div>
+        </li>
+        <li class="pc g-net" data-part="5">
+          <h3><span class="b" aria-hidden="true">5</span>Networking</h3>
+          <p>Fetch over HTTP/1.1 and HTTP/2, with CORS, CSP, cookies and WebSockets.</p>
+          <div class="refs"><a href="https://fetch.spec.whatwg.org/">Fetch</a><a href="https://zig-whatwg.github.io/crane/fetch/">WPT fetch/</a></div>
+        </li>
+        <li class="pc g-net" data-part="6">
+          <h3><span class="b" aria-hidden="true">6</span>Workers and storage</h3>
+          <p>Dedicated, shared and service workers; IndexedDB, WebCrypto, Streams.</p>
+          <div class="refs"><a href="https://w3c.github.io/ServiceWorker/">Service Workers</a><a href="https://zig-whatwg.github.io/crane/service-workers/">WPT service-workers/</a></div>
+        </li>
+        <li class="pc g-doc" data-part="7">
+          <h3><span class="b" aria-hidden="true">7</span>CSS</h3>
+          <p>The cascade and computed style: what <code>getComputedStyle</code> answers.</p>
+          <div class="refs"><a href="https://www.w3.org/TR/css-cascade-5/">CSS Cascade</a><a href="https://zig-whatwg.github.io/crane/css/">WPT css/</a></div>
+        </li>
+        <li class="pc g-doc" data-part="8">
+          <h3><span class="b" aria-hidden="true">8</span>DOM and HTML</h3>
+          <p>The DOM Standard and HTML's parser, every algorithm <a href="#spec">step by step</a>.</p>
+          <div class="refs"><a href="https://dom.spec.whatwg.org/">DOM</a><a href="https://zig-whatwg.github.io/crane/dom/">WPT dom/</a></div>
+        </li>
+        <li class="pc g-eng" data-part="9">
+          <h3><span class="b" aria-hidden="true">9</span>V8 15.7</h3>
+          <p>Chrome 157's JavaScript engine, with ICU and Temporal, bound through WebIDL from w3c/webref.</p>
+          <div class="refs"><a href="https://webidl.spec.whatwg.org/">Web IDL</a><a href="https://zig-whatwg.github.io/crane/webidl/">WPT webidl/</a></div>
+        </li>
       </ol>
-      <p class="later">Later: WebAssembly ESM integration, once V8 supports it.</p>
-    </div>
-  </div>
-  <ul class="legend" aria-label="Status key"><li class="st-done"><span class="st" aria-hidden="true"></span>Done</li><li class="st-doing"><span class="st" aria-hidden="true"></span>In progress</li><li class="st-todo"><span class="st" aria-hidden="true"></span>To do</li></ul>
-</section>
-
-<section class="section" id="weekly" data-zone="E" aria-labelledby="weekly-title">
-  <div class="section-head">
-    <h2 id="weekly-title">Crane Weekly</h2>
-    <p>A short video every week on what changed: the work that landed, the numbers it moved, and what is next. <a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">The whole playlist on YouTube</a></p>
-  </div>
-  <ol class="episodes" reversed>
-    <li class="ep ep-latest">
-      <a href="https://www.youtube.com/watch?v=6I92EVW68qY&amp;list=PLP0yDTwEK-aI" data-play="6I92EVW68qY">
-        <img src="assets/weekly/ep06.webp" width="960" height="540" alt="" loading="eager" decoding="async">
-        <span class="ep-n">Episode 6</span>
-        <span class="ep-title">Audit week</span>
-        <span class="ep-dates">Nov 26 – Dec 3, 2026</span>
-      </a><p>Nine audits went through the recent work before 0.1, and the gaps they found are closing.</p>
-    </li>
-    <li class="ep">
-      <a href="https://www.youtube.com/watch?v=gnBaNBQpPug&amp;list=PLP0yDTwEK-aI" data-play="gnBaNBQpPug">
-        <img src="assets/weekly/ep05.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        <span class="ep-n">Episode 5</span>
-        <span class="ep-title">Unblocked</span>
-        <span class="ep-dates">Nov 19 – Nov 26, 2026</span>
-      </a><p>On 22 November, for the first time, no file on the 0.1 worklist blocked.</p>
-    </li>
-    <li class="ep">
-      <a href="https://www.youtube.com/watch?v=n0LcDh2_oNU&amp;list=PLP0yDTwEK-aI" data-play="n0LcDh2_oNU">
-        <img src="assets/weekly/ep04.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        <span class="ep-n">Episode 4</span>
-        <span class="ep-title">Past 1.9 million</span>
-        <span class="ep-dates">Nov 12 – Nov 19, 2026</span>
-      </a><p>Crane passes 1.9 million Web Platform Tests subtests.</p>
-    </li>
-    <li class="ep">
-      <a href="https://www.youtube.com/watch?v=jSwhRgzCNig&amp;list=PLP0yDTwEK-aI" data-play="jSwhRgzCNig">
-        <img src="assets/weekly/ep03.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        <span class="ep-n">Episode 3</span>
-        <span class="ep-title">The memory diet</span>
-        <span class="ep-dates">Nov 5 – Nov 12, 2026</span>
-      </a>
-    </li>
-    <li class="ep">
-      <a href="https://www.youtube.com/watch?v=f8Pcc0NqjPE&amp;list=PLP0yDTwEK-aI" data-play="f8Pcc0NqjPE">
-        <img src="assets/weekly/ep02.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        <span class="ep-n">Episode 2</span>
-        <span class="ep-title">Deterministic tests</span>
-        <span class="ep-dates">Oct 29 – Nov 5, 2026</span>
-      </a>
-    </li>
-    <li class="ep">
-      <a href="https://www.youtube.com/watch?v=dpp-nEZfR5M&amp;list=PLP0yDTwEK-aI" data-play="dpp-nEZfR5M">
-        <img src="assets/weekly/ep01.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        <span class="ep-n">Episode 1</span>
-        <span class="ep-title">What six weeks built</span>
-        <span class="ep-dates">Sep 19 – Oct 29, 2026</span>
-      </a>
-    </li>
-  </ol>
-</section>
-
-<section class="section dense" id="materials" data-zone="F" aria-labelledby="bom-title">
-  <div class="section-head">
-    <h2 id="bom-title">One binary. Every library compiled in.</h2>
-    <p>A release build of <code>crane</code> loads only the system's C library (and, on macOS, the system frameworks); <code>zig build check-release-linkage</code> holds every release to that. It is built ReleaseSafe with its debug information, so a crash prints a stack trace with source lines and a block ready to paste into an issue.</p>
-  </div>
-  <div class="bom">
-    <div>
-      <h3>In the archive</h3>
-      <table>
-        <thead><tr><th scope="col" class="label">Qty</th><th scope="col" class="label">Item</th><th scope="col" class="label">For</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><code>bin/crane</code></td><td>The daemon: CDP, MCP and the engine</td></tr>
-          <tr><td>1</td><td><code>bin/<wbr>whatwg_<wbr>snapshot.bin</code></td><td>V8's startup snapshot</td></tr>
-          <tr><td>1</td><td><code>bin/<wbr>crane.dSYM</code></td><td>Crash source lines, macOS only</td></tr>
-          <tr><td>1</td><td><code>lib/<wbr>libcrane.a</code></td><td>Crane as a static library</td></tr>
-          <tr><td>1</td><td><code>include/<wbr>crane.h</code></td><td>The C ABI</td></tr>
-          <tr><td>1</td><td><code>BUILD_<wbr>INFO.txt</code></td><td>Where and how this asset was built</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <h3>Compiled into crane</h3>
-      <table>
-        <thead><tr><th scope="col" class="label">No.</th><th scope="col" class="label">Library</th><th scope="col" class="label">For</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>V8 15.7 with ICU data</td><td>JavaScript, Intl and Temporal</td></tr>
-          <tr><td>2</td><td>Chromium's libc++</td><td>V8's C++ runtime</td></tr>
-          <tr><td>3</td><td>libcurl, nghttp2</td><td>HTTP/1.1 and HTTP/2</td></tr>
-          <tr><td>4</td><td>mbedTLS</td><td>TLS</td></tr>
-          <tr><td>5</td><td>zlib, Brotli</td><td>Content encodings</td></tr>
-          <tr><td>6</td><td>libjpeg-turbo, NanoSVG</td><td>Image decoding</td></tr>
-          <tr><td>7</td><td>Expat</td><td>XML</td></tr>
-          <tr><td>8</td><td>SQLite</td><td>Storage</td></tr>
-        </tbody>
-      </table>
-      <p>Built for Linux x86_64 and arm64 (glibc 2.31 or newer) and macOS 13 or newer on Apple silicon and Intel, each binary run on its target before it ships.</p>
     </div>
   </div>
 </section>
 
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+<section class="band" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="roadmap-title">Roadmap: 0.1, then 0.2</h2>
+      <div>
+        <p>Open work comes from Crane's GitHub milestones, read on the date beside each count. 0.1 is not tagged yet; until it is, there are nightly builds of <code>main</code>.</p>
+        <ul class="legend" aria-label="Status key"><li class="st-doing"><span class="st" aria-hidden="true"></span>In progress</li><li class="st-todo"><span class="st" aria-hidden="true"></span>Open</li><li class="st-done"><span class="st" aria-hidden="true"></span>Done</li></ul>
+      </div>
+    </div>
+    <div class="road">
+      <div class="ms">
+        <div class="ms-h"><span class="ver">0.1</span><h3>The release in progress</h3></div>
+        <p class="gate">0.1's test gate: no file on its WPT worklist may block. The count, generation by generation, is under <a href="#proof-wpt">Measured in public</a>.</p>
+        <!--fact:m01-->
+        <p class="ms-count"><b>66</b> of 78 issues closed <span>in milestone 0.1, <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+        <div class="bar" role="img" aria-label="66 of 78 issues closed"><span style="width: 84.6%"></span></div>
+        <div class="open">
+          <h4 class="label">Bugs · 1</h4>
+          <ul class="items">
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/112">A MutationObserver that script no longer names is lost after a minor GC, though the observed node stays connected</a> <span class="no">#112</span></span></li>
+          </ul>
+          <h4 class="label">Conformance · 3</h4>
+          <ul class="items">
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/80">WebIDL codegen: member-level [Exposed] on a stringifier, and LegacyWindowAlias with a list of names</a> <span class="no">#80</span></span></li>
+            <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what"><span class="vh">In progress: </span><a href="https://github.com/zig-whatwg/crane/issues/30">Exposed interfaces no browser ships: CSSColorValue, CSSRGB, CSSColor and others</a> <span class="no">#30</span></span></li>
+            <li class="st-doing"><span class="st" aria-hidden="true"></span><span class="what"><span class="vh">In progress: </span><a href="https://github.com/zig-whatwg/crane/issues/21">About 130 queueTask sites name no document; add global/element task helpers</a> <span class="no">#21</span></span></li>
+          </ul>
+          <h4 class="label">Tooling and build · 5</h4>
+          <ul class="items">
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/34">test_driver get_computed_role/label selectors: decide against wptrunner</a> <span class="no">#34</span></span></li>
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/17">content-security-policy/media-src/media-src-7_1_2.sub.html times out on one host</a> <span class="no">#17</span></span></li>
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/16">Decide where the snapshot blob is read from for the WPT runner and test tiers</a> <span class="no">#16</span></span></li>
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/13">CI full suite on every push to main takes ~50 minutes of a shared build host</a> <span class="no">#13</span></span></li>
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/12">Generation sweeps should verify tests/wpt/crane for run-varying results</a> <span class="no">#12</span></span></li>
+          </ul>
+          <h4 class="label">Docs · 1</h4>
+          <ul class="items">
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/15">Docs and records: audit queue marked current, roadmap entries, lessons</a> <span class="no">#15</span></span></li>
+          </ul>
+          <h4 class="label">Other · 2</h4>
+          <ul class="items">
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/117">Pre-insert comments cite DOM §4.2.5 and the old step 1 wording (now §4.2.3)</a> <span class="no">#117</span></span></li>
+            <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/116">Nightly libcrane.a is not self-contained: V8 and the C libraries are undefined</a> <span class="no">#116</span></span></li>
+          </ul>
+        </div>
+        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/1">Milestone 0.1: 12 open<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <!--/fact:m01-->
+        <details class="done">
+          <summary class="label">Done, from the roadmap before the milestones</summary>
+          <p class="src">From <a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">docs/roadmap.toml</a>, <time datetime="2026-12-01">1 Dec 2026</time>.</p>
+          <ul>
+            <li>Chrome DevTools Protocol for Playwright and Puppeteer, and the live DOM in full</li>
+            <li>Isolated engine instances with tabs</li>
+            <li>A hardened, partitioned allocator per Browser</li>
+            <li>Text tracks and WebVTT cues; file-backed Blobs</li>
+            <li>Zig 0.17, and no implementation reached outside its own interface</li>
+            <li>Ladybird in the performance matrix</li>
+          </ul>
+        </details>
+      </div>
+      <div class="ms">
+        <div class="ms-h"><span class="ver">0.2</span><h3>After 0.1</h3></div>
+        <div class="approx">
+          <svg viewBox="30 30 450 280" aria-hidden="true"><path class="absent" d="M250 40 L450 140 L250 240 L50 140 Z M50 140 L250 240 L250 258 L50 158 M450 140 L450 158 L250 258"/><path class="dim" d="M38.3 184 L238.3 284"/><path class="ext-l" d="M50 164 l-13 34 M250 264 l-13 34"/><path class="dim" d="M261.7 284 L461.7 184"/><path class="ext-l" d="M250 264 l13 34 M450 164 l13 34"/></svg>
+          <p><strong>Approximate geometry</strong> (<a href="https://github.com/zig-whatwg/crane/issues/53">#53</a>). An emulated layout will answer where elements are and how large; until then <code>clientX</code> and <code>clientY</code> are 0. It is what unblocks Playwright's and Puppeteer's clicks, once input hit testing is decided. <!--fact:renderer--><a href="https://zig-whatwg.github.io/crane/#exempt-needs-renderer">171 WPT files</a> wait on it (generation 242, <time datetime="2026-12-03">3 Dec 2026</time>)<!--/fact:renderer-->.</p>
+        </div>
+        <!--fact:m02-->
+        <p class="ms-count">Selected from <b>38</b> open issues <span>in milestone 0.2, <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+        <ul class="items">
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/47">CDP part 2: DOMSnapshot, CSS domain, Storage, Emulation, Debugger, Profiler, Tracing</a> <span class="no">#47</span></span></li>
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/55">WebMCP (imperative and declarative APIs, CDP WebMCP domain)</a> <span class="no">#55</span></span></li>
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/54">UA shadow trees (user-agent shadow roots for form controls and media elements)</a> <span class="no">#54</span></span></li>
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/46">Canvas 2D pixel output</a> <span class="no">#46</span></span></li>
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/38">HTTP/3 and QUIC, then WebTransport</a> <span class="no">#38</span></span></li>
+          <li class="st-todo"><span class="st" aria-hidden="true"></span><span class="what"><a href="https://github.com/zig-whatwg/crane/issues/45">Build a smaller Crane from a list of web APIs</a> <span class="no">#45</span></span></li>
+        </ul>
+        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/2">Milestone 0.2: all 38 open<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <!--/fact:m02-->
+        <p class="later">Later: WebAssembly ESM integration, once V8 supports it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="weekly" aria-labelledby="weekly-title">
+  <div class="wrap">
+    <div class="head grid split">
+      <h2 id="weekly-title">Crane Weekly</h2>
+      <p>A short video every week on what changed: the work that landed, the numbers it moved, and what is next. They play here.</p>
+    </div>
+    <div class="weekly grid split">
+      <article class="ep ep-latest" aria-labelledby="ep6-title">
+        <a class="media" href="https://www.youtube.com/watch?v=6I92EVW68qY&amp;list=PLP0yDTwEK-aI" data-play="6I92EVW68qY" aria-label="Play Episode 6: Audit week"><img src="assets/weekly/ep06.webp" srcset="assets/weekly/ep06-480.webp 480w, assets/weekly/ep06.webp 960w" sizes="(min-width: 1240px) 680px, (min-width: 960px) 56vw, 100vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="play"><span class="pi"><svg aria-hidden="true"><use href="#i-play"/></svg></span>Play · latest</span></a>
+        <p class="ep-meta"><span class="n">Episode 6</span><span><time datetime="2026-11-26">26 Nov</time> – <time datetime="2026-12-03">3 Dec 2026</time></span></p>
+        <h3 id="ep6-title">Audit week</h3>
+        <p class="sum">Nine audits went through the recent work before 0.1, and the gaps they found are closing.</p>
+      </article>
+      <div class="older">
+        <ul class="eps">
+          <li class="ep">
+            <a class="media" href="https://www.youtube.com/watch?v=gnBaNBQpPug&amp;list=PLP0yDTwEK-aI" data-play="gnBaNBQpPug" aria-label="Play Episode 5: Unblocked"><img src="assets/weekly/ep05-480.webp" srcset="assets/weekly/ep05-480.webp 480w, assets/weekly/ep05.webp 960w" sizes="(min-width: 960px) 190px, (min-width: 480px) 40vw, 100vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="play"><span class="pi"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></a>
+            <div>
+              <p class="ep-meta"><span class="n">Episode 5</span><span><time datetime="2026-11-19">19</time> – <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+              <h3>Unblocked</h3>
+              <p class="sum">On 22 November, for the first time, no file on the 0.1 worklist blocked.</p>
+            </div>
+          </li>
+          <li class="ep">
+            <a class="media" href="https://www.youtube.com/watch?v=n0LcDh2_oNU&amp;list=PLP0yDTwEK-aI" data-play="n0LcDh2_oNU" aria-label="Play Episode 4: Past 1.9 million"><img src="assets/weekly/ep04-480.webp" srcset="assets/weekly/ep04-480.webp 480w, assets/weekly/ep04.webp 960w" sizes="(min-width: 960px) 190px, (min-width: 480px) 40vw, 100vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="play"><span class="pi"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></a>
+            <div>
+              <p class="ep-meta"><span class="n">Episode 4</span><span><time datetime="2026-11-12">12</time> – <time datetime="2026-11-19">19 Nov 2026</time></span></p>
+              <h3>Past 1.9 million</h3>
+              <p class="sum">Crane passes 1.9 million Web Platform Tests subtests.</p>
+            </div>
+          </li>
+          <li class="ep">
+            <a class="media" href="https://www.youtube.com/watch?v=jSwhRgzCNig&amp;list=PLP0yDTwEK-aI" data-play="jSwhRgzCNig" aria-label="Play Episode 3: The memory diet"><img src="assets/weekly/ep03-480.webp" srcset="assets/weekly/ep03-480.webp 480w, assets/weekly/ep03.webp 960w" sizes="(min-width: 960px) 190px, (min-width: 480px) 40vw, 100vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="play"><span class="pi"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></a>
+            <div>
+              <p class="ep-meta"><span class="n">Episode 3</span><span><time datetime="2026-11-05">5</time> – <time datetime="2026-11-12">12 Nov 2026</time></span></p>
+              <h3>The memory diet</h3>
+              <p class="sum">A kept <code>&lt;div&gt;</code> went from 2,259 bytes to 368 in four days, and files blocking 0.1 fell from 617 to 325.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="all"><a class="ext" href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">All episodes, on YouTube<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap">
+    <h2 id="closing-title">Install it in one line.</h2>
+    <p>The installer picks the newest nightly for your machine, checks it against the nightly's SHA-256 sums, unpacks it into <code>~/.crane/nightly/</code> and links <code>~/.local/bin/crane-nightly</code>. If that directory is not on your PATH, it prints the line to add.</p>
+    <div class="install">
+      <div class="box-head">
+        <span class="what">Install the nightly</span>
+        <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
+        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+      </div>
+      <pre><code><span class="ln"><span class="nw">curl -fsSL</span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw">| bash</span></span><span class="ln">crane-nightly --version</span></code></pre>
+    </div>
+    <p class="paths-row">
+      <a href="get-started/#cli">Command line</a>
+      <a href="get-started/#mcp">AI agents</a>
+      <a href="get-started/#cdp">Playwright and Puppeteer</a>
+      <a href="get-started/#zig">Zig and C</a>
+      <a class="ext" href="https://github.com/zig-whatwg/crane/blob/main/install">Read the installer<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="get-started/">Get started<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://github.com/zig-whatwg/crane" aria-label="Star Crane on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Star Crane on GitHub<span class="count" data-stars hidden></span></a>
+      <a class="btn" href="https://github.com/zig-whatwg/crane/fork"><svg class="icon" aria-hidden="true"><use href="#i-fork"/></svg>Fork</a>
+      <a class="btn" href="https://zig-whatwg.github.io/crane/">Read the results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="consult">
+      <h3>Building Crane into your product?</h3>
+      <p>DockYard handles all Crane consulting. Whether you're embedding Crane in your stack, wiring it into an AI agent, or planning around what lands in 0.1 and 0.2, they'll help you scope it and get it running.</p>
+      <a class="more" href="https://dockyard.com">Talk to DockYard about your project<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="titleblock">
-  <div>
-    <span class="big"><svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</span>
-    <p>A headless web platform engine written in Zig. MIT licence, © 2025 Brian Cardarella.</p>
-  </div>
-  <div><span class="label">Status</span>Pre-0.1: nightly builds of <code>main</code></div>
-  <div><span class="label">Source</span><a href="https://github.com/zig-whatwg/crane">zig-whatwg/crane</a><br><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></div>
-  <div><span class="label">Evidence</span><a href="https://zig-whatwg.github.io/crane/">Results, every run</a></div>
-  <div><span class="label">Sheet</span>1 of 2 · figures as of 3 Dec 2026</div>
-  <div class="revisions">
-    <span class="label" id="rev-title">Revisions</span>
-    <table aria-labelledby="rev-title">
-      <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Build</th></tr></thead>
-      <tbody data-revisions>
-        <tr><td>C</td><td>3 Dec 2026</td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/nightly-2026-12-03">nightly-2026-12-03</a></td></tr>
-        <tr><td>B</td><td>2 Dec 2026</td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/nightly-2026-12-02">nightly-2026-12-02</a></td></tr>
-        <tr><td>A</td><td>1 Dec 2026</td><td><a href="https://github.com/zig-whatwg/crane/releases/tag/nightly-2026-12-01">nightly-2026-12-01</a></td></tr>
-      </tbody>
-    </table>
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="./" aria-label="Crane, home"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path class="gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</a>
+      <p>A headless web platform engine written in Zig. Pre-0.1: nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
+      <p>Crane consulting: <a href="https://dockyard.com">DockYard<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/zig-whatwg/crane" aria-label="Star Crane on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Star Crane on GitHub<span class="count" data-stars hidden></span></a>
+        <a class="btn" href="https://github.com/zig-whatwg/crane/fork"><svg class="icon" aria-hidden="true"><use href="#i-fork"/></svg>Fork</a>
+      </div>
+      <p>No cookies and no analytics. Videos load from YouTube only when you press play.</p>
+    </div>
+    <div><span class="col-label">Use</span><ul><li><a href="get-started/">Get started</a></li><li><a href="get-started/#install">Installer options</a></li><li><a href="get-started/#cli">Run it</a></li><li><a href="get-started/#mcp">AI agents</a></li><li><a href="get-started/#cdp">Playwright and Puppeteer</a></li><li><a href="get-started/#zig">Zig and C</a></li><li><a href="get-started/#source">Build from source</a></li></ul></div>
+    <div><span class="col-label">Evidence</span><ul><li><a href="https://zig-whatwg.github.io/crane/">WPT results</a></li><li><a href="https://zig-whatwg.github.io/crane/frameworks/">Frameworks</a></li><li><a href="https://zig-whatwg.github.io/crane/performance/">Performance</a></li><li><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity</a></li></ul></div>
+    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/zig-whatwg/crane">GitHub</a></li><li><a href="https://github.com/zig-whatwg/crane/releases">Nightly releases</a></li><li><a href="https://github.com/zig-whatwg/crane/milestones">Milestones</a></li><li><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
   </div>
 </footer>
 </body>

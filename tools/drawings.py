@@ -42,8 +42,6 @@ PARTS = [
     ("V8 15.7", "JavaScript · ICU · Temporal", False, "g-eng", "chip"),
 ]
 N = len(PARTS)
-STACK_GAP = T + 3
-DETAIL = []
 
 
 def on_plate(y):
@@ -129,39 +127,29 @@ def plate(i, name, sub, absent, group, kind):
     top = poly([P(0, 0), P(1, 0), P(1, 1), P(0, 1)])
     left = f"M{CX-W} {y+H} L{CX} {y+2*H} L{CX} {y+2*H+T} L{CX-W} {y+H+T} Z"
     right = f"M{CX} {y+2*H} L{CX+W} {y+H} L{CX+W} {y+H+T} L{CX} {y+2*H+T} Z"
-    depth = (N - 1 - i) * (GAP - STACK_GAP)
+    # The hit area stays put while the body lifts, so a hovered plate never slides out from under the pointer.
+    hit = f"M{CX} {y} L{CX+W} {y+H} L{CX+W} {y+H+T} L{CX} {y+2*H+T} L{CX-W} {y+H+T} L{CX-W} {y+H} Z"
     n = i + 1
     bx, by = CX + W + 46, y + H
     cls = "plate absent" if absent else f"plate {group}"
-    extra = ""
-    if kind == "dom":
-        # Detail A: the detail circle on DOM and HTML, keyed to the section below.
-        cx, cy = P(0.86, 0.86)
-        tx, ty = 34, y + 2 * H + 40
-        extra = (f'  <a class="detail-ref" href="#detail-a" aria-label="Detail A: the DOM Standard\'s pre-insert beside Crane\'s source">'
-                 f'<circle class="detail-ring" cx="{f(cx)}" cy="{f(cy)}" r="44"/>'
-                 f'<path class="detail-lead" pathLength="1" d="M{f(cx-38)} {f(cy+22)} L{tx+20} {ty-10}"/>'
-                 f'<circle class="detail-tag" cx="{tx}" cy="{ty}" r="19"/><text class="detail-letter" x="{tx}" y="{ty+0.5}">A</text></a>')
-    DETAIL.append(extra)
-    return f'''  <g class="{cls}" data-part="{n}" style="--depth:{depth};--order:{N-1-i}" tabindex="0" role="button" aria-label="Part {n}: {name}, {sub}">
-    <path class="left" d="{left}"/><path class="left-h" d="{left}"/><path class="right" d="{right}"/><path class="top" d="{top}"/>
-    <path class="glyph" pathLength="1" d="{glyph(kind, P)}"/>
-    <g class="callout"><path class="lead" pathLength="1" d="M{CX+W} {y+H} H{bx-19}"/><circle class="dot" cx="{CX+W}" cy="{y+H}" r="2.6"/>
-    <circle class="bal" cx="{bx}" cy="{by}" r="18"/><text class="bal-n" x="{bx}" y="{by+0.5}">{n}</text>
-    <text class="name" x="{bx+30}" y="{by-3}">{name}</text><text class="sub" x="{bx+30}" y="{by+19}">{sub}</text></g>
+    return f'''  <g class="{cls}" data-part="{n}">
+    <g class="body"><path class="left" d="{left}"/><path class="left-h" d="{left}"/><path class="right" d="{right}"/><path class="top" d="{top}"/>
+    <path class="glyph" d="{glyph(kind, P)}"/>
+    <path class="lead" d="M{CX+W} {y+H} H{bx-19}"/><circle class="dot" cx="{CX+W}" cy="{y+H}" r="2.6"/>
+    <circle class="bal" cx="{bx}" cy="{by}" r="18"/><text class="bal-n" x="{bx}" y="{by+0.5}">{n}</text></g>
+    <path class="hit" d="{hit}"/><circle class="hit" cx="{bx}" cy="{by}" r="22"/>
   </g>'''
 
 
 def fig1():
     height = Y0 + (N - 1) * GAP + 2 * H + T + 12
-    out = [f'<svg class="exploded" viewBox="0 0 {VIEW_W} {height}" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="fig1-title">',
-           '  <title id="fig1-title">Crane drawn as an exploded view: nine stacked plates, from V8 at the base up to the CDP and MCP servers, each marked with its own part geometry, with the top plate, Pixels, drawn as an empty dashed outline because layout and paint are not in 0.1. A detail circle on DOM and HTML points to Detail A.</title>',
+    names = ", ".join(f"{i + 1} {name}" for i, (name, *_rest) in enumerate(PARTS))
+    out = [f'<svg class="exploded" viewBox="10 0 {CX + W + 46 + 26 - 10} {height}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-title">',
+           f'  <title id="fig1-title">Crane\'s parts pulled apart as nine stacked plates, numbered as in the list beside it ({names}); Pixels, at the top, is drawn as an empty dashed outline because 0.1 has no layout.</title>',
            '  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>',
            f'  <path class="axis" d="M{CX} 4 V{height-4}"/>']
-    DETAIL.clear()
     for i in reversed(range(N)):
         out.append(plate(i, *PARTS[i]))
-    out.append("".join(DETAIL))
     out.append('</svg>')
     return "\n".join(out)
 
@@ -188,7 +176,7 @@ def balloon(x, y, n, cls=""):
 
 def leader(x1, y1, x2, y2):
     return (f'<circle class="dot" cx="{f(x1)}" cy="{f(y1)}" r="2.4"/>'
-            f'<path class="lead" pathLength="1" d="M{f(x1)} {f(y1)} L{f(x2)} {f(y2)}"/>')
+            f'<path class="lead" d="M{f(x1)} {f(y1)} L{f(x2)} {f(y2)}"/>')
 
 
 def label(x, y, text, sub=None, anchor="start"):
@@ -214,7 +202,7 @@ def caption_under(I, u, v, z, text, sub=None):
 def fig_download():
     I = iso(170, 300)
     parts = [block(I, 0, 0, 130, 90, 34, "blk")]
-    items = ["bin/crane", "whatwg_snapshot.bin", "lib/libcrane.a", "include/crane.h"]
+    items = ["bin/crane-nightly", "whatwg_snapshot.bin", "lib/libcrane.a", "include/crane.h"]
     for k, name in enumerate(items):
         z = 70 + k * 52
         parts.append(block(I, 25, 20, 80, 50, 12, "blk part", z))
@@ -223,8 +211,8 @@ def fig_download():
         x, y = I(105, 45, z + 6)
         parts.append(leader(x, y, 318, y) + balloon(331, y, k + 1) + f'<text class="path" x="350" y="{f(y + 5)}">{name}</text>')
     x, y = I(130, 45, 17)
-    parts.append(leader(x, y, 318, y) + f'<text class="path" x="326" y="{f(y + 5)}">crane-&lt;tag&gt;.tar.gz</text>')
-    return figure("fig21", 600, 400, "The release archive drawn apart: bin/crane, the V8 snapshot, libcrane.a and crane.h lifted out of the .tar.gz.", "".join(parts))
+    parts.append(leader(x, y, 318, y) + f'<text class="path" x="326" y="{f(y + 5)}">crane-&lt;tag&gt;-&lt;target&gt;.tar.gz</text>')
+    return figure("fig21", 600, 400, "A nightly archive drawn apart: bin/crane-nightly, the V8 startup snapshot, lib/libcrane.a and include/crane.h lifted out of the .tar.gz.", "".join(parts))
 
 
 def fig_run():
@@ -241,61 +229,11 @@ def fig_run():
     return figure("fig22", 560, 300, "The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.", "".join(parts))
 
 
-def fig_connect():
-    parts = []
-    rows = [("A", "g-proto", "Playwright", "CDP :9222", False),
-            ("B", "g-proto", "an AI agent", "MCP over stdio", False),
-            ("C", "g-eng", "your program", "", True)]
-    for k, (letter, g, left, via, inside) in enumerate(rows):
-        oy = 40 + k * 150
-        I = iso(100, oy)
-        parts.append(f'<g class="{g}">')
-        parts.append(balloon(18, oy + 40, letter, "keyed"))
-        if inside:
-            parts.append(block(I, 0, 0, 170, 70, 34, "blk"))
-            parts.append(block(I, 80, 16, 70, 38, 14, "blk part", 34))
-            parts.append(caption_under(I, 170, 70, 0, left))
-            x, y = I(150, 35, 41)
-            parts.append(leader(x, y, 370, y) + f'<text class="path" x="378" y="{f(y + 5)}">libcrane.a</text>' + f'<text class="sub" x="378" y="{f(y + 24)}">Zig or C ABI</text>')
-        else:
-            parts.append(block(I, 0, 0, 70, 50, 28, "blk"))
-            parts.append(block(I, 190, -40, 70, 50, 28, "blk"))
-            a, b = I(70, 25, 14), I(190, -15, 14)
-            parts.append(f'<path class="wire" pathLength="1" d="M{f(a[0])} {f(a[1])} L{f(b[0])} {f(b[1])}"/>')
-            parts.append(caption_under(I, 70, 50, 0, left))
-            parts.append(caption_under(I, 260, 10, 0, "crane"))
-            mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            parts.append(f'<text class="sub via" x="{f(mx)}" y="{f(my-30)}" text-anchor="middle">{via}</text>')
-        parts.append('</g>')
-    return figure("fig23", 560, 510, "Three ways in: A, Playwright over CDP to crane; B, an AI agent to crane over MCP; C, your program with libcrane linked inside it.", "".join(parts))
-
-
-def fig_absent():
-    I = iso(250, 40)
-    top = poly([I(0, 0), I(200, 0), I(200, 200), I(0, 200)])
-    side_l = poly([I(0, 200), I(200, 200), I(200, 200, -18), I(0, 200, -18)], False)
-    side_r = poly([I(200, 0), I(200, 0, -18), I(200, 200, -18)], False)
-    body = [f'<path class="absent" d="{top} {side_l} {side_r}"/>']
-    # Dimension lines: the only measurements Crane can give without layout.
-    a, b = I(0, 200, -18), I(200, 200, -18)
-    o = 26
-    body.append(f'<path class="dim" pathLength="1" d="M{f(a[0]-o*0.45)} {f(a[1]+o)} L{f(b[0]-o*0.45)} {f(b[1]+o)}"/>')
-    body.append(f'<path class="ext" d="M{f(a[0])} {f(a[1]+6)} l{f(-o*0.5)} {o+8} M{f(b[0])} {f(b[1]+6)} l{f(-o*0.5)} {o+8}"/>')
-    mx, my = (a[0] + b[0]) / 2 - o * 0.45, (a[1] + b[1]) / 2 + o
-    body.append(f'<text class="dim-t" x="{f(mx-8)}" y="{f(my+24)}" text-anchor="middle">clientX 0</text>')
-    c, d = I(200, 200, -18), I(200, 0, -18)
-    body.append(f'<path class="dim" pathLength="1" d="M{f(c[0]+o*0.45)} {f(c[1]+o)} L{f(d[0]+o*0.45)} {f(d[1]+o)}"/>')
-    body.append(f'<path class="ext" d="M{f(c[0])} {f(c[1]+6)} l{f(o*0.5)} {o+8} M{f(d[0])} {f(d[1]+6)} l{f(o*0.5)} {o+8}"/>')
-    mx, my = (c[0] + d[0]) / 2 + o * 0.45, (c[1] + d[1]) / 2 + o
-    body.append(f'<text class="dim-t" x="{f(mx+8)}" y="{f(my+24)}" text-anchor="middle">clientY 0</text>')
-    return (f'<svg class="fig absent-fig" viewBox="0 0 500 300" role="img" aria-labelledby="fig3-t" data-draw>'
-            f'<title id="fig3-t">The Pixels plate drawn dashed and empty, dimensioned clientX 0 and clientY 0.</title>{"".join(body)}</svg>')
-
-
 FIGURES = {
-    "index.html": {"fig1": fig1, "fig3": fig_absent},
-    "get-started/index.html": {"fig21": fig_download, "fig22": fig_run, "fig23": fig_connect},
+    "index.html": {"fig1": fig1, "fig22": fig_run},
+    "get-started/index.html": {"fig21": fig_download, "fig22": fig_run},
 }
+STAMPED = list(FIGURES) + ["404.html"]
 
 if __name__ == "__main__":
     for page, figs in FIGURES.items():
@@ -311,7 +249,7 @@ if __name__ == "__main__":
     # Stamp the stylesheet and script with a content version so browsers never serve a stale copy.
     import hashlib
     version = hashlib.sha1((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
-    for page in FIGURES:
+    for page in STAMPED:
         path = ROOT / page
         html = re.sub(r"(site\.(?:css|js))\?v=[0-9a-f]+", rf"\1?v={version}", path.read_text())
         path.write_text(html)
