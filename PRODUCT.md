@@ -115,6 +115,11 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   the bill of materials and revision table move to Get started. Research: .impeccable/research/oss-sites.md.
 - Dark ground (the user, 2026-12-04: "I don't like the lighter themes"): the redesign is set on a dark
   ground, with restrained colour and none of the neon/glow dev-tool look ruled out on 2026-12-03.
+- Direction after the second mock round (the user, 2026-12-04): no themed metaphors ("forced metaphor", "wrong
+  mood" for the station-board, film-titles and deep-dive mockups). Keep the original technical-drawing world in its
+  dark rendition (what the user saw and liked), finished to the polish of the "dark OSS standard" mockup. A calm,
+  centred hero that will hold the overview video. The exploded drawing stays but is not the centrepiece: it lives in
+  the parts section beside the 3x3 grid. Drop the zone rails, numbered strip, "Sheet 1 of 2" and drafting jargon.
 
 ## Evidence on Hand
 
