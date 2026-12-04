@@ -86,6 +86,12 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   `zig build`.
 - Status: pre-0.1. No tagged release yet.
 
+## Consulting
+
+All Crane consulting goes through DockYard (https://dockyard.com) (the user, 2026-12-04). The site carries a note along
+the lines of "Want to integrate Crane into your product? Reach out to DockYard for all Crane consulting services" -
+wording may be refined, the routing may not. No other service providers, partners or customers are named.
+
 ## Media
 
 - Crane Weekly (the user's weekly video series): playlist https://www.youtube.com/playlist?list=PLP0yDTwEK-aI ; six episodes as of 2026-12-04 (Ep 1 dpp-nEZfR5M "What six weeks built", Ep 2 f8Pcc0NqjPE "Deterministic tests", Ep 3 jSwhRgzCNig "The memory diet", Ep 4 n0LcDh2_oNU "Past 1.9 million", Ep 5 gnBaNBQpPug "Unblocked", Ep 6 6I92EVW68qY "Audit week"); covers in ~/projects/crane_explainer/videos/crane-weekly-0N-*/thumbnail.png. Videos play inline on the site, never redirecting (the user, 2026-12-04).
