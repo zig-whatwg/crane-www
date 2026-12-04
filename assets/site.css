@@ -677,3 +677,5 @@ footer .about .btn { color: var(--ink); }
 .tx-key > li::before { content: counter(tx); }
 .tx-key b { color: var(--ink); font-weight: 650; }
 .transcript figcaption { padding: 0 var(--s-4) var(--s-4); font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-2); }
+.transcript.compact .tx li { grid-template-columns: minmax(0, 1fr) auto; }
+.tx-tag { justify-self: end; font-family: var(--sans); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em; color: var(--ink-2); border: 1px solid var(--rule-strong); padding: 0 var(--s-2); line-height: 1.6; margin-top: 0.15em; }

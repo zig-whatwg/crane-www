@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=46aa2af3">
+<link rel="stylesheet" href="assets/site.css?v=719e3000">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=46aa2af3" defer></script>
+<script src="assets/site.js?v=719e3000" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -162,17 +162,9 @@
             <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div>
             <pre><code><span class="ln">crane-nightly https://example.com</span><span class="ln c"># no URL: about:blank. --help lists every switch.</span></code></pre>
           </div>
-          <figure class="transcript">
-            <div class="box-head"><span class="what">What it prints</span><span class="plat">a real run</span></div>
-            <ol class="tx"><li class="cmd"><code>$ crane-nightly http://127.0.0.1:8799/p.html</code></li><li><code>crane-nightly <var>YYYY-MM-DD</var> (<var>commit</var>)</code><span class="tx-n" aria-hidden="true">1</span></li><li><code>DevTools listening on ws://127.0.0.1:9222/devtools/browser/5F96…</code><span class="tx-n" aria-hidden="true">2</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-n" aria-hidden="true">3</span></li><li><code>MCP bearer token: faef12d8…85b5cf</code><span class="tx-n" aria-hidden="true">3</span></li><li class="dim"><code>Press Ctrl-C to stop.</code></li><li><code>Navigating to http://127.0.0.1:8799/p.html</code><span class="tx-n" aria-hidden="true">4</span></li><li><code>Navigated to http://127.0.0.1:8799/p.html (200)</code></li><li><code>[console.log] hello from the page</code></li><li><code>Navigated to http://127.0.0.1:8799/p.html#next (same-document)</code></li><li><code>[console.warn] navigated in-page</code></li><li><code>[rejection] Uncaught (in promise) Error: demo rejection</code></li><li class="dim"><code>    at http://127.0.0.1:8799/p.html:1:207</code></li><li class="cmd"><code>^C</code></li><li><code>Received SIGINT, shutting down...</code><span class="tx-n" aria-hidden="true">5</span></li><li><code>MCP server stopped</code></li><li><code>CDP server stopped</code></li></ol>
-            <ol class="tx-key">
-              <li><span><b>Version.</b> The nightly's date and commit: quote it in a bug report.</span></li>
-              <li><span><b>CDP.</b> Point Playwright or Puppeteer here (<code>http://127.0.0.1:9222</code>).</span></li>
-              <li><span><b>MCP.</b> An agent connects here with the bearer token; <code>--mcp</code> uses stdio instead, with no port or token.</span></li>
-              <li><span><b>The page.</b> Navigations, <code>console.*</code>, uncaught errors and rejections, with where they came from.</span></li>
-              <li><span><b>Ctrl-C.</b> Both servers stop cleanly.</span></li>
-            </ol>
-            <figcaption>Captured on 4 Dec 2026 against a small demo page. The browser id and the token change on every run; ports are shown at their defaults.</figcaption>
+          <figure class="transcript compact">
+            <div class="box-head"><span class="what">What it prints</span><span class="plat">a real run, shortened</span></div>
+            <ol class="tx"><li><code>crane-nightly <var>YYYY-MM-DD</var> (<var>commit</var>)</code></li><li><code>DevTools listening on ws://127.0.0.1:9222/…</code><span class="tx-tag">CDP</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-tag">MCP</span></li><li class="dim"><code>…</code></li><li><code>[console.log] hello from the page</code><span class="tx-tag">Page</span></li></ol>
           </figure>
         </div>
       </section>
