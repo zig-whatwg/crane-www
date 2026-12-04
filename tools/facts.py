@@ -30,7 +30,7 @@ API = "https://api.github.com/repos/zig-whatwg/crane"
 TODAY = datetime.date.today()
 
 # Milestone 0.2 items the home page names, in this order (approximate geometry, #53, has its own box).
-SELECTED_02 = [47, 55, 54, 46, 38, 45]
+SELECTED_02 = [47, 55, 46, 38]
 # Open issues are grouped by their first matching label.
 THEMES = [
     ("Bugs", {"bug"}),
@@ -234,17 +234,14 @@ EXT = '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>'
 
 def render_wpt(d):
     files = "file" if d["blocking"] == 1 else "files"
-    gate = f'<b>{fmt(d["blocking"])} {files}</b> block the 0.1 gate.'
-    if d["blocking"] == 0 and d["first_zero"]:
-        g, when = d["first_zero"]
-        since = d["zero_since"]
-        gate += f' The count first reached 0 in generation {g} ({time(when)})'
-        gate += f' and has held since generation {since[0]} ({time(since[1])}).' if since and since[0] != g else "."
+    gate = f'<b>{fmt(d["blocking"])} {files}</b> block the 0.1 gate'
+    since = d["zero_since"]
+    if d["blocking"] == 0 and since:
+        gate += f' since generation {since[0]} ({time(since[1])})'
     return f'''
         <p class="num pass">{fmt(d["pass"])} <span class="of">/ {fmt(d["total"])}</span></p>
-        <p class="note">subtests passing, over the {fmt(d["files"])} files of the 0.1 worklist ({fmt(d["testharness"])} testharness files and {fmt(d["crashtests"])} crashtests) in {d["suites"]} suites.</p>
-        <p class="note">{gate} <a href="{RESULTS}#history">Every generation</a>.</p>
-        <p class="method">A file blocks when it crashes, errors, times out or passes no subtest; {fmt(d["exempt"])} that would are exempt, <a href="{RESULTS}#status">each with its evidence</a>. Reftests and tests that need layout are out of scope, and <code>encoding/</code> holds {d["encoding_share"]}% of the subtests.</p>
+        <p class="note">subtests passing across {fmt(d["files"])} files of the 0.1 worklist.</p>
+        <p class="note">{gate}. <a href="{RESULTS}#history">Every generation</a>.</p>
         <p class="run"><span>Generation {d["generation"]} · {time(d["date"])}</span><a class="ext" href="{RESULTS}">WPT results{EXT}</a></p>
         '''
 
@@ -256,12 +253,12 @@ def render_frameworks(d):
     when = f'{span}–{time(d["last"])}' if d["first"] != d["last"] else time(d["last"])
     return f'''
         <p class="num pass">{fmt(d["pass"])} <span class="of">/ {fmt(d["total"])}</span></p>
-        <p class="note">of the frameworks' own tests pass in Crane, run by each project's own runner.</p>
+        <p class="note">framework tests pass in Crane.</p>
         <dl class="vs">
           <div><dt>Crane</dt><dd>{fmt(d["pass"])} / {fmt(d["total"])}</dd></div>
           <div><dt>Chrome</dt><dd>{fmt(d["chrome_pass"])} / {fmt(d["chrome_total"])}</dd></div>
         </dl>
-        <p class="method">{names}. Chrome runs {fmt(more)} more tests: <a href="{RESULTS}frameworks/#not-run">those Crane does not run, with the reason for each</a>.</p>
+        <p class="method">{names}. <a href="{RESULTS}frameworks/#not-run">Why Chrome runs {fmt(more)} more</a>.</p>
         <p class="run"><span>Runs of {when}</span><a class="ext" href="{RESULTS}frameworks/">Frameworks results{EXT}</a></p>
         '''
 
@@ -282,7 +279,7 @@ def render_perf(d):
 {rows}
           </tbody>
         </table>
-        <p class="method">Geometric means over {w0} to {w1} workloads, one {esc(d["machine"])}, pinned browser versions, Crane's ReleaseSafe build.</p>
+        <p class="method">{esc(d["machine"])}, geometric means over {w0} to {w1} workloads.</p>
         <p class="run"><span>Round {d["round"]} · {time(d["date"])}</span><a class="ext" href="{RESULTS}performance/">Performance, round {d["round"]}{EXT}</a></p>
         '''
 
@@ -304,21 +301,18 @@ def issue_item(i, doing_label="in-progress"):
 def render_m01(ms, issues, today):
     total = ms["open"] + ms["closed"]
     share = 100 * ms["closed"] / total if total else 0
-    groups = []
-    for name, items in group_issues(issues):
-        lis = "\n".join(f"            {issue_item(i)}" for i in items)
-        groups.append(f'''          <h4 class="label">{name} · {len(items)}</h4>
-          <ul class="items">
-{lis}
-          </ul>''')
-    body = "\n".join(groups)
+    shown = [i for i in issues if "bug" in i["labels"] or "in-progress" in i["labels"]]
+    lis = "\n".join(f"            {issue_item(i)}" for i in shown)
     return f'''
         <p class="ms-count"><b>{ms["closed"]}</b> of {total} issues closed <span>in milestone {ms["title"]}, {time(today)}</span></p>
         <div class="bar" role="img" aria-label="{ms["closed"]} of {total} issues closed"><span style="width: {share:.1f}%"></span></div>
         <div class="open">
-{body}
+          <h4 class="label">Bugs and work in progress</h4>
+          <ul class="items">
+{lis}
+          </ul>
         </div>
-        <p class="ms-link"><a class="ext" href="{ms["url"]}">Milestone {ms["title"]}: {ms["open"]} open{EXT}</a></p>
+        <p class="ms-link"><a class="ext" href="{ms["url"]}">Milestone {ms["title"]}: all {ms["open"]} open{EXT}</a></p>
         '''
 
 
