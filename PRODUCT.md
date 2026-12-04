@@ -88,6 +88,15 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   `zig build`.
 - Status: pre-0.1. No tagged release yet.
 
+## Site decisions (the user, 2026-12-04, design pass)
+
+- No analytics. Encourage visitors to star and fork Crane on GitHub (header star button, closing band, footer).
+- Roadmap open items from the GitHub milestones 0.1 and 0.2 (scripted, dated).
+- No MCP parity number on the home page; link the parity report.
+- State prominently that Crane is built in public by people and AI agents (AGENTS.md, merge gates).
+- The overview video keeps a large 16:9 placeholder until its YouTube id exists.
+- CDP clicks do not work before 0.2 approximate layout (tested 2026-12-04); the site says so and points agents to MCP.
+
 ## Consulting
 
 All Crane consulting goes through DockYard (https://dockyard.com) (the user, 2026-12-04). The site carries a note along

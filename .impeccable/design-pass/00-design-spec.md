@@ -87,10 +87,15 @@ allow-list (index.html, get-started/, 404.html, assets/, favicon*, robots.txt, s
 4 foundations + Pages workflow → 5 first-viewport and full captures at 320/390/768/1024/1440 + detector →
 6 independent finish review → 7 document (DESIGN.md replaced for this world) → 8 commit; push on the user's go-ahead.
 
-## 8. Open questions for the user
-V Overview video slot until the video exists: compact caption band, keep the large frame, or play the latest Weekly.
-A Analytics: none, or a cookie-free counter (GoatCounter / Plausible)?
-R Roadmap source: GitHub milestones (live, scriptable) instead of roadmap.toml?
-M Should the newer MCP run (README 106/120) be published to /mcp/ so the site and README agree?
-D State "built in public by people and AI agents (AGENTS.md)" prominently?
-I Open Crane issues for the libcrane.a link line and the stale "4.2.5" comment?
+## 8. The user's answers (2026-12-04)
+V Overview video: keep the large 16:9 frame as the placeholder until the user supplies the YouTube id.
+  (0.2 approximate layout is what unblocks Puppeteer/Playwright clicks, once Input hit-testing is decided - issue #53.)
+A Analytics: none. Instead, clear GitHub CTAs to star and fork: a header GitHub button with the live star count
+  (rendered only when the API answers), a "Star Crane on GitHub" + Fork pair in the closing band, and both in the footer.
+R Roadmap: open items come from the GitHub milestones 0.1 and 0.2, refreshed by tools/facts.py, dated.
+M MCP: no MCP number on the home page; link to the parity report instead (the proof strip keeps WPT, frameworks and
+  memory vs time; the MCP door links to /mcp/).
+D Say prominently "Built in public by people and AI agents", linking AGENTS.md and the merge gates.
+I Crane issues opened on milestone 0.1: #116 (libcrane.a not self-contained), #117 (pre-insert § and step 1 wording).
+DockYard: routing fixed by the user; proposed wording "Integrating Crane into your product? All Crane consulting goes
+  through DockYard. Talk to DockYard →" (not yet explicitly confirmed).
