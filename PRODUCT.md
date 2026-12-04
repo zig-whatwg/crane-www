@@ -78,8 +78,9 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - Snapshot figures as of 2026-12-03 (must be shown dated and linked, never as timeless):
   WPT 1,908,500 / 1,916,620 subtests passing over 15,126 files of the 0.1 worklist, 0 blocking files,
   `encoding/` holding 60% of subtests; frameworks' own tests 19,672 / 19,692 (jQuery, htmx, React, Vue,
-  Svelte, Angular) beside Chrome's 19,792 / 19,804; MCP 106 / 120 cases equal, 14 expected differences,
-  0 unexpected; perf as above.
+  Svelte, Angular) beside Chrome's 19,792 / 19,804; MCP 98 / 112 cases equal on the published /mcp/ page
+  (the README cites a newer, not yet published run at 106 / 120), 14 expected differences, 0 unexpected;
+  perf as above.
 - Building from source needs a pinned Zig (0.17.1-dev+77c319a0f0) and V8 15.7.112.43; never a bare
   `zig build`.
 - Status: pre-0.1. No tagged release yet.

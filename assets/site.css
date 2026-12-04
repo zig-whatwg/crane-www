@@ -342,9 +342,11 @@ strong { font-weight: 650; }
 .exploded .plate:focus-visible .bal { stroke: var(--blue); stroke-width: 3; }
 
 /* The one authored motion: the assembly comes apart once, on arrival. */
+@keyframes callout-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes explode { from { transform: translateY(calc((var(--depth) * 1px))); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
   .exploded .plate { animation: explode 1300ms var(--ease-out) both; animation-delay: calc(150ms + var(--order) * 55ms); }
+  .exploded .plate .callout { animation: callout-in 420ms var(--ease-out) both; animation-delay: calc(1250ms + var(--order) * 55ms); }
 }
 
 /* ------------------------------------------------------------ sections */
@@ -397,6 +399,10 @@ strong { font-weight: 650; }
 .run a { font-weight: 600; display: inline-block; margin-top: 0.3rem; }
 .slower { color: var(--ink); }
 
+.paths-schedule tbody th { width: 14%; }
+.paths-schedule td { font-size: 0.95rem; }
+.paths-schedule td code { font-size: 0.86rem; overflow-wrap: anywhere; }
+
 /* Bill of materials. */
 .bom { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
 .bom table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; }
@@ -415,14 +421,6 @@ strong { font-weight: 650; }
 .absent-band h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 0.9rem; }
 .absent-band p { max-width: var(--measure); }
 
-/* Pick a path (closing). */
-.paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink); }
-.path { padding: 1.25rem 1.25rem 1.4rem; border-right: 1px solid var(--ink); color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; transition: background-color 180ms var(--ease-out); }
-.path:last-child { border-right: 0; }
-.path:hover { background: var(--blue-wash); }
-.path h3 { font-size: 1.3rem; display: flex; align-items: center; gap: 0.6rem; }
-.path p { font-size: 0.98rem; color: var(--ink-2); margin: 0; }
-.path .go { margin-top: auto; font-family: var(--sans); font-weight: 650; font-size: 0.92rem; color: var(--blue); }
 
 /* The footer: a drawing's title block. */
 .titleblock { display: grid; grid-template-columns: 2fr repeat(4, 1fr); border-top: 1.5px solid var(--ink); font-family: var(--sans); font-size: 0.92rem; }
@@ -494,9 +492,6 @@ strong { font-weight: 650; }
   .picker { margin-top: 2rem; padding-top: 0; }
   .section-head, .detail-foot, .bom { grid-template-columns: minmax(0, 1fr); }
   .detail-foot p + p { border-left: 0; border-top: 1px solid var(--rule); }
-  .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .path:nth-child(2) { border-right: 0; }
-  .path:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
   .titleblock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .titleblock > div { border-bottom: 1px solid var(--rule); }
   .titleblock > div:first-child { grid-column: 1 / -1; padding-right: var(--gutter); border-right: 0; }
@@ -537,11 +532,10 @@ strong { font-weight: 650; }
   .schedule tbody th, .schedule td { border: 0; padding: 0.2rem 0; width: auto; }
   .schedule td { margin-top: 0.5rem; }
   .run { white-space: normal; }
+  .schedule caption { display: block; width: auto; }
+  .bom td code { overflow-wrap: normal; white-space: nowrap; }
   .figure { white-space: normal; }
   .absent-band { grid-template-columns: minmax(0, 1fr); }
-  .paths { grid-template-columns: minmax(0, 1fr); }
-  .path { border-right: 0; border-bottom: 1px solid var(--ink); }
-  .path:last-child { border-bottom: 0; }
   .titleblock { grid-template-columns: minmax(0, 1fr); }
   .titleblock > div, .titleblock > div:nth-child(even) { border-right: 0; padding-left: var(--gutter); padding-right: var(--gutter); }
   .callout-step { grid-template-columns: minmax(0, 1fr); }
@@ -578,4 +572,4 @@ strong { font-weight: 650; }
 }
 
 /* Captures: ?still settles the entrance motion. */
-.still .exploded .plate { animation: none !important; }
+.still .exploded .plate, .still .exploded .callout { animation: none !important; }
