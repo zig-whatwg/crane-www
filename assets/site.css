@@ -157,7 +157,7 @@
 /* -------------------------------------------------------------------- base */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
 body {
   margin: 0;
   background: var(--paper);
@@ -246,8 +246,8 @@ strong { font-weight: 650; }
 .drawing {
   margin: 0;
   position: sticky; top: var(--header-h);
-  height: calc(100vh - var(--header-h));
-  height: calc(100svh - var(--header-h));
+  height: calc(100vh - var(--header-h) - var(--zones-h, 0px));
+  height: calc(100svh - var(--header-h) - var(--zones-h, 0px));
   display: flex; flex-direction: column;
   padding: 1rem clamp(1rem, 2vw, 2rem) 0;
 }
@@ -258,7 +258,7 @@ strong { font-weight: 650; }
 }
 .drawing-caption a { color: inherit; }
 
-.hero { min-height: calc(100vh - var(--header-h) - clamp(1.5rem, 3vh, 3rem)); min-height: calc(100svh - var(--header-h) - clamp(1.5rem, 3vh, 3rem)); display: flex; flex-direction: column; padding-bottom: 1.25rem; }
+.hero { min-height: calc(100vh - var(--header-h) - var(--zones-h, 0px) - clamp(1.5rem, 3vh, 3rem)); min-height: calc(100svh - var(--header-h) - var(--zones-h, 0px) - clamp(1.5rem, 3vh, 3rem)); display: flex; flex-direction: column; padding-bottom: 1.25rem; }
 .hero h1 {
   font-size: clamp(2.7rem, 1.2rem + 3.4vw, 4.5rem);
   font-stretch: 112%;
@@ -322,7 +322,7 @@ strong { font-weight: 650; }
 
 /* The parts list, read beside the drawing. */
 .parts { padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--ink); }
-.parts h2, .section-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.05; }
+.parts h2, .section-head h2 { font-size: clamp(2.2rem, 1.1rem + 2.9vw, 4.1rem); font-stretch: 112%; font-weight: 760; letter-spacing: -0.03em; line-height: 0.98; }
 .parts > p { max-width: 46ch; margin-top: 0.8rem; color: var(--ink-2); }
 .parts ol { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .part {
@@ -456,10 +456,8 @@ strong { font-weight: 650; }
 .bom p { max-width: 52ch; margin-top: 1rem; }
 
 /* What is not in 0.1. */
-.absent-band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.absent-band svg { width: clamp(7rem, 14vw, 11rem); height: auto; }
-.absent-band svg path { fill: none; stroke: var(--absent); stroke-width: 2; stroke-dasharray: 8 6; stroke-linejoin: round; }
-.absent-band h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 0.9rem; }
+.absent-band { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.absent-band h2 { font-size: clamp(2.2rem, 1.1rem + 2.9vw, 4.1rem); font-stretch: 112%; font-weight: 760; letter-spacing: -0.03em; line-height: 0.98; margin-bottom: 1.25rem; }
 .absent-band p { max-width: var(--measure); }
 
 
@@ -613,3 +611,135 @@ strong { font-weight: 650; }
 
 /* Captures: ?still settles the entrance motion. */
 .still .exploded .plate, .still .exploded .callout { animation: none !important; }
+
+/* ================================================================ bolder */
+
+/* The sheet frame: rails with zone letters, a numbered column strip. */
+:root { --rail: 1.75rem; }
+.sheet-frame { margin-inline: var(--rail); border-inline: 1.5px solid var(--ink); }
+.zones { display: grid; grid-template-columns: repeat(8, 1fr); border-bottom: 1px solid var(--ink); font-family: var(--sans); font-size: 0.72rem; font-weight: 650; font-stretch: 80%; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.zones span { text-align: center; padding: 0.2rem 0; border-left: 1px solid var(--rule); }
+.zones span:first-child { border-left: 0; }
+main > .zones:last-child { border-bottom: 0; border-top: 1px solid var(--ink); }
+.sheet > .zones { grid-column: 1 / -1; }
+:root { --zones-h: 1.6rem; }
+[data-zone] { position: relative; }
+[data-zone]::before, [data-zone]::after {
+  content: attr(data-zone); position: absolute; top: -1px; width: var(--rail);
+  padding: 0.45rem 0; border-top: 1.5px solid var(--ink); text-align: center;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 700; color: var(--ink);
+}
+[data-zone]::before { left: calc(-1 * var(--rail) - 1.5px); }
+[data-zone]::after { right: calc(-1 * var(--rail) - 1.5px); }
+.callout-step[data-zone]::before { display: none; }
+.callout-step[data-zone]::after { right: calc(-1 * var(--gutter) - var(--rail) - 1.5px); top: calc(3rem - 1px); }
+.sheet-body { position: relative; }
+
+/* Fig. 1: the parts' own geometry, and Detail A's ring. */
+.exploded .glyph { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; opacity: 0.72; transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out); }
+.exploded .plate.absent .glyph { stroke: var(--absent); stroke-dasharray: 0.006 0.005; opacity: 1; }
+.exploded .plate.is-active .glyph { stroke: var(--c, var(--blue)); opacity: 1; stroke-width: 1.7; }
+.exploded .detail-ring { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 7 5; }
+.exploded .detail-lead { fill: none; stroke: var(--ink); stroke-width: 1; }
+.exploded .detail-tag { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; transition: fill 180ms var(--ease-out); }
+.exploded .detail-letter { font-family: var(--sans); font-weight: 750; font-size: 19px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.exploded .detail-ref:hover .detail-tag, .exploded .detail-ref:focus-visible .detail-tag { fill: var(--doc); stroke: var(--doc); }
+.exploded .detail-ref:hover .detail-letter, .exploded .detail-ref:focus-visible .detail-letter { fill: var(--doc-on); }
+.exploded .detail-ref:focus { outline: none; }
+.detail-name { display: inline-flex; align-items: center; gap: 0.6rem; }
+.detail-mark { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.4px dashed var(--ink); display: inline-grid; place-items: center; font-family: var(--sans); font-weight: 750; font-size: 0.85rem; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .exploded .plate:not(.absent) .glyph { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) both; animation-delay: calc(1350ms + var(--order) * 70ms); }
+  .exploded .callout .lead { stroke-dasharray: 1; animation: draw 520ms var(--ease-out) both; animation-delay: calc(1250ms + var(--order) * 55ms); }
+  .exploded .detail-ref { animation: callout-in 500ms var(--ease-out) both; animation-delay: 2000ms; }
+  .exploded .detail-lead { stroke-dasharray: 1; animation: draw 700ms var(--ease-out) both; animation-delay: 2100ms; }
+}
+.still .exploded .glyph, .still .exploded .lead, .still .exploded .detail-ref, .still .exploded .detail-lead { animation: none !important; stroke-dashoffset: 0; }
+
+/* Drawn on arrival: leaders, wires and dimension lines draw themselves as their figure scrolls in. */
+.js-draw [data-draw] .lead, .js-draw [data-draw] .wire, .js-draw [data-draw] .dim { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1000ms var(--ease-out); }
+.js-draw [data-draw].is-drawn .lead, .js-draw [data-draw].is-drawn .wire, .js-draw [data-draw].is-drawn .dim { stroke-dashoffset: 0; }
+.js-draw [data-draw] .wire { transition-delay: 150ms; }
+.js-draw .dimbar .bar-pass { transform: scaleX(0); transform-origin: left; transition: transform 1400ms var(--ease-out); }
+.js-draw .dimbar.is-drawn .bar-pass { transform: none; }
+
+/* Small figures (Get started, Not in 0.1). */
+.fig { display: block; width: 100%; height: auto; overflow: visible; }
+.fig .blk .tp { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.fig .blk .fl { fill: var(--face-left); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.fig .blk .fl-h { fill: var(--hatch); stroke: none; }
+.fig .blk .fr { fill: var(--face-right); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.fig .blk.part .tp { fill: var(--paper-2); }
+.fig .hatch-line { stroke: var(--ink); stroke-width: 0.7; opacity: 0.4; }
+.fig .port { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+.fig .wire { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.fig .lead { fill: none; stroke: var(--ink); stroke-width: 1; }
+.fig .dot { fill: var(--ink); }
+.fig .bal { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+.fig .bal.keyed { fill: var(--c); stroke: var(--c); }
+.fig .bal-n { font-family: var(--sans); font-weight: 700; font-size: 13px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fig .bal.keyed + .bal-n { fill: var(--c-on); }
+.fig .name { font-family: var(--sans); font-stretch: 82%; font-weight: 650; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink); }
+.fig .sub { font-family: var(--sans); font-stretch: 92%; font-size: 13px; fill: var(--ink-2); }
+.fig .absent { fill: none; stroke: var(--absent); stroke-width: 2; stroke-dasharray: 8 6; stroke-linejoin: round; }
+.fig .dim { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.fig .ext { fill: none; stroke: var(--ink-2); stroke-width: 0.8; }
+.fig .dim-t { font-family: var(--mono); font-size: 15px; fill: var(--ink); }
+
+.step-fig { float: right; width: min(26rem, 42%); margin: 0.5rem 0 1.5rem 2.5rem; }
+.step-fig figcaption { border-top: 1px solid var(--rule); padding-top: 0.45rem; margin-top: 0.5rem; }
+.callout-step h3 { clear: none; }
+.callout-step > div::after { content: ""; display: block; clear: both; }
+
+/* Pacing: a dense passage, a peak, a quiet one. */
+.section.dense { padding-top: clamp(2.5rem, 6vh, 4rem); padding-bottom: clamp(2.5rem, 6vh, 4rem); }
+.section.quiet { padding-top: clamp(4.5rem, 12vh, 8rem); padding-bottom: clamp(4.5rem, 12vh, 8rem); }
+.absent-fig { max-width: 34rem; }
+
+/* The peak: WPT at full scale, dimensioned. */
+.wpt-peak { margin: 0 0 3.5rem; }
+.peak-figure { font-family: var(--sans); font-size: clamp(3.2rem, 1rem + 7.4vw, 8.6rem); font-weight: 770; font-stretch: 104%; letter-spacing: -0.04em; line-height: 0.9; margin: 0; font-variant-numeric: tabular-nums lining-nums; }
+.peak-figure .pass { color: var(--pass); }
+.peak-figure .of { color: var(--ink-2); font-weight: 360; }
+.peak-caption { max-width: 62ch; margin: 1.1rem 0 2rem; }
+.peak-caption .zero { font-weight: 650; }
+.dimbar { margin: 0; font-family: var(--sans); font-size: 0.82rem; font-stretch: 86%; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); }
+.dim { position: relative; height: 1.7rem; display: flex; align-items: center; justify-content: center; border-inline: 1px solid var(--ink); }
+.dim::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink); }
+.dim span { position: relative; background: var(--paper); padding: 0 0.6rem; }
+.bar { display: flex; height: 2.75rem; border: 1.5px solid var(--ink); margin: 0.35rem 0; }
+.bar-pass { width: var(--share); background: var(--pass); }
+.bar-rest { flex: 1; }
+.dim-row { position: relative; }
+.dim-pass { width: var(--share); }
+.dim-rest-note { display: flex; justify-content: flex-end; margin-top: 0.35rem; }
+.dim-rest-note span { position: relative; padding-right: 0.9rem; }
+.dim-rest-note span::after { content: ""; position: absolute; right: 0.15rem; bottom: 0.45em; height: 3.6rem; border-right: 1px solid var(--ink); }
+
+/* The title block's revision table. */
+.revisions { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 0.6rem !important; }
+.revisions table { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 0.86rem; }
+.revisions caption { text-align: left; padding-bottom: 0.3rem; }
+.revisions th, .revisions td { text-align: left; padding: 0.25rem 1.25rem 0.25rem 0; border-bottom: 1px solid var(--rule); font-weight: 450; }
+.revisions th { color: var(--ink-2); font-weight: 600; }
+.revisions td:first-child { font-weight: 700; width: 3rem; }
+
+@media (max-width: 80rem) {
+  .step-fig { width: min(22rem, 46%); }
+}
+@media (max-width: 68rem) {
+  .absent-band { grid-template-columns: minmax(0, 1fr); }
+  .absent-fig { max-width: 26rem; }
+}
+@media (max-width: 56rem) {
+  .step-fig { float: none; width: 100%; max-width: 26rem; margin: 1rem 0 1.25rem; }
+}
+@media (max-width: 44rem) {
+  :root { --rail: 0px; --zones-h: 0px; }
+  .sheet-frame { border-inline: 0; }
+  .zones, [data-zone]::before, [data-zone]::after { display: none; }
+  .peak-figure .of { display: block; font-size: 0.55em; margin-top: 0.3rem; }
+  .exploded .detail-ref { display: none; }
+}

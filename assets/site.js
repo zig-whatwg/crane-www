@@ -87,6 +87,17 @@
     for (const row of rows.values()) io.observe(row);
   }
 
+  // Figures draw their leaders and dimension lines as they scroll in.
+  const drawn = document.querySelectorAll("[data-draw], .dimbar");
+  if (document.documentElement.classList.contains("js-draw") && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -15% 0px" });
+    for (const el of drawn) io.observe(el);
+  } else {
+    for (const el of drawn) el.classList.add("is-drawn");
+  }
+
   // Spec steps and their lines of source light as one row.
   for (const step of document.querySelectorAll(".step")) {
     step.addEventListener("pointerenter", () => step.classList.add("is-active"));
@@ -112,12 +123,29 @@
   // The newest nightly's tag, from GitHub's API; the markup keeps the tag the
   // page was written with when the API cannot be reached.
   const tagSlots = document.querySelectorAll("[data-nightly]");
-  if (tagSlots.length && window.fetch) {
+  const revisions = document.querySelector("[data-revisions]");
+  const renderRevisions = (tags) => {
+    if (!revisions || !tags.length) return;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const rows = tags.slice(0, 3).map((tag, i, all) => {
+      const [, y, m, d] = /(\d{4})-(\d{2})-(\d{2})/.exec(tag);
+      const tr = document.createElement("tr");
+      const rev = String.fromCharCode(64 + all.length - i);
+      const a = Object.assign(document.createElement("a"), { href: `https://github.com/zig-whatwg/crane/releases/tag/${tag}`, textContent: tag });
+      const cells = [rev, `${Number(d)} ${months[Number(m) - 1]} ${y}`];
+      for (const text of cells) tr.append(Object.assign(document.createElement("td"), { textContent: text }));
+      const last = document.createElement("td"); last.append(a); tr.append(last);
+      return tr;
+    });
+    revisions.replaceChildren(...rows);
+  };
+  if ((tagSlots.length || revisions) && window.fetch) {
     fetch("https://api.github.com/repos/zig-whatwg/crane/releases?per_page=20", { headers: { Accept: "application/vnd.github+json" } })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
-        const tag = list.map((r) => r.tag_name).find((t) => /^nightly-\d{4}-\d{2}-\d{2}$/.test(t));
-        if (tag) for (const s of tagSlots) s.textContent = tag;
+        const tags = list.map((r) => r.tag_name).filter((t) => /^nightly-\d{4}-\d{2}-\d{2}$/.test(t));
+        if (tags[0]) for (const s of tagSlots) s.textContent = tags[0];
+        renderRevisions(tags);
       })
       .catch(() => {});
   }
