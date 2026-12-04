@@ -215,23 +215,10 @@ def fig_download():
     return figure("fig21", 600, 400, "A nightly archive drawn apart: bin/crane-nightly, the V8 startup snapshot, lib/libcrane.a and include/crane.h lifted out of the .tar.gz.", "".join(parts))
 
 
-def fig_run():
-    I = iso(150, 110)
-    parts = [block(I, 0, 0, 110, 80, 60, "blk")]
-    for k, (txt, sub) in enumerate((("CDP", "127.0.0.1:9222"), ("MCP", "127.0.0.1:9223/mcp"))):
-        u, v0 = 110, 16 + k * 36
-        port = poly([I(u, v0, 40), I(u, v0 + 22, 40), I(u, v0 + 22, 20), I(u, v0, 20)])
-        parts.append(f'<path class="port" d="{port}"/>')
-        x, y = I(u, v0 + 11, 30)
-        ty = 140 + k * 58
-        parts.append(leader(x, y, 330, ty) + f'<text class="name" x="338" y="{f(ty + 5)}">{txt}</text><text class="sub" x="338" y="{f(ty + 26)}">{sub}</text>')
-    parts.append(caption_under(I, 110, 80, 0, "crane", "one process"))
-    return figure("fig22", 560, 300, "The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.", "".join(parts))
-
 
 FIGURES = {
-    "index.html": {"fig1": fig1, "fig22": fig_run},
-    "get-started/index.html": {"fig21": fig_download, "fig22": fig_run},
+    "index.html": {"fig1": fig1},
+    "get-started/index.html": {"fig21": fig_download},
 }
 STAMPED = list(FIGURES) + ["404.html"]
 

@@ -27,9 +27,9 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=db2381ae">
+<link rel="stylesheet" href="../assets/site.css?v=46aa2af3">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="../assets/site.js?v=db2381ae" defer></script>
+<script src="../assets/site.js?v=46aa2af3" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -197,12 +197,18 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <p><code>crane-nightly</code> is a headless browser daemon. Give it a URL, or nothing for <code>about:blank</code>:</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre><code><span class="ln">crane-nightly <span class="nw">https://example.com</span></span><span class="ln c"># or, for about:blank</span><span class="ln">crane-nightly</span></code></pre></div>
         <p>On start it prints the CDP WebSocket URL, the MCP endpoint and its bearer token (and the TLS certificate's SHA-256 fingerprint when TLS is on), then what the page does: navigations, <code>console.*</code>, uncaught errors and rejections. Ctrl-C (SIGINT) or SIGTERM stops it cleanly.</p>
-        <figure>
-<!--fig22:start-->
-<svg class="fig" viewBox="0 0 560 300" role="img" aria-labelledby="fig22-t" data-draw><title id="fig22-t">The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.</title><defs><pattern id="hatch-fig22" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><g style="--hatch:url(#hatch-fig22)"><g class="blk"><path class="fl" d="M70 90 L180 145 L180 205 L70 150 Z"/><path class="fl-h" d="M70 90 L180 145 L180 205 L70 150 Z"/><path class="fr" d="M260 105 L180 145 L180 205 L260 165 Z"/><path class="tp" d="M150 50 L260 105 L180 145 L70 90 Z"/></g><path class="port" d="M244 133 L222 144 L222 164 L244 153 Z"/><circle class="dot" cx="233" cy="148.5" r="2.4"/><path class="lead" d="M233 148.5 L330 140"/><text class="name" x="338" y="145">CDP</text><text class="sub" x="338" y="166">127.0.0.1:9222</text><path class="port" d="M208 151 L186 162 L186 182 L208 171 Z"/><circle class="dot" cx="197" cy="166.5" r="2.4"/><path class="lead" d="M197 166.5 L330 198"/><text class="name" x="338" y="203">MCP</text><text class="sub" x="338" y="224">127.0.0.1:9223/mcp</text><text class="name" x="180" y="227" text-anchor="middle">crane</text><text class="sub" x="180" y="244" text-anchor="middle">one process</text></g></svg>
-<!--fig22:end-->
-          <figcaption>One process, two ports: CDP on <code>127.0.0.1:9222</code>, MCP over Streamable HTTP on <code>127.0.0.1:9223/mcp</code></figcaption>
-        </figure>
+        <figure class="transcript">
+            <div class="box-head"><span class="what">What it prints</span><span class="plat">a real run</span></div>
+            <ol class="tx"><li class="cmd"><code>$ crane-nightly http://127.0.0.1:8799/p.html</code></li><li><code>crane-nightly <var>YYYY-MM-DD</var> (<var>commit</var>)</code><span class="tx-n" aria-hidden="true">1</span></li><li><code>DevTools listening on ws://127.0.0.1:9222/devtools/browser/5F96…</code><span class="tx-n" aria-hidden="true">2</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-n" aria-hidden="true">3</span></li><li><code>MCP bearer token: faef12d8…85b5cf</code><span class="tx-n" aria-hidden="true">3</span></li><li class="dim"><code>Press Ctrl-C to stop.</code></li><li><code>Navigating to http://127.0.0.1:8799/p.html</code><span class="tx-n" aria-hidden="true">4</span></li><li><code>Navigated to http://127.0.0.1:8799/p.html (200)</code></li><li><code>[console.log] hello from the page</code></li><li><code>Navigated to http://127.0.0.1:8799/p.html#next (same-document)</code></li><li><code>[console.warn] navigated in-page</code></li><li><code>[rejection] Uncaught (in promise) Error: demo rejection</code></li><li class="dim"><code>    at http://127.0.0.1:8799/p.html:1:207</code></li><li class="cmd"><code>^C</code></li><li><code>Received SIGINT, shutting down...</code><span class="tx-n" aria-hidden="true">5</span></li><li><code>MCP server stopped</code></li><li><code>CDP server stopped</code></li></ol>
+            <ol class="tx-key">
+              <li><span><b>Version.</b> The nightly's date and commit: quote it in a bug report.</span></li>
+              <li><span><b>CDP.</b> Point Playwright or Puppeteer here (<code>http://127.0.0.1:9222</code>).</span></li>
+              <li><span><b>MCP.</b> An agent connects here with the bearer token; <code>--mcp</code> uses stdio instead, with no port or token.</span></li>
+              <li><span><b>The page.</b> Navigations, <code>console.*</code>, uncaught errors and rejections, with where they came from.</span></li>
+              <li><span><b>Ctrl-C.</b> Both servers stop cleanly.</span></li>
+            </ol>
+            <figcaption>Captured on 4 Dec 2026 against a small demo page. The browser id and the token change on every run; ports are shown at their defaults.</figcaption>
+          </figure>
         <p><code>crane-nightly --help</code> lists every switch: Chrome's (<code>--remote-debugging-port</code>, <code>--remote-debugging-pipe</code>, <code>--user-data-dir</code>, <code>--proxy-server</code>, <code>--headless</code>, …), chrome-devtools-mcp's (<code>--slim</code>, <code>--isolated</code>, <code>--viewport</code>, …) and Crane's own (<code>--mcp</code>, <code>--mcp-port</code>, <code>--mcp-host</code>, <code>--mcp-tls</code>, <code>--mcp-token-file</code>, <code>--user-agent</code>, <code>--ca-bundle</code>, <code>--check-leaks</code>).</p>
         <p>A release and a nightly listen on the same default ports, as does a Chrome you started for debugging. To run another beside one, give it other ports; <code>0</code> takes any free port and prints it:</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly --remote-debugging-port=0 --mcp-port=0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre><code><span class="ln">crane-nightly --remote-debugging-port=0 --mcp-port=0</span></code></pre></div>
