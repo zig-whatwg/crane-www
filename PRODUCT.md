@@ -106,6 +106,14 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - The user, 2026-12-03, named as wrong: a generic dev-tool look (dark + neon, gradients, terminal
   costume, "blazing fast"), overclaiming, clashing with the results site, and a dry spec-like page.
 
+- Redesign decisions (the user, 2026-12-04, after the research round): a fresh visual direction (the
+  "Exploded View" technical-drawing world is retired as the identity); colour restrained throughout -
+  small accents only (links, the selected control, status marks), no coloured bands; the parts list
+  becomes a compact 3x3 grid; home order: headline + one-line install, four ways to use it (CLI, MCP,
+  CDP, Zig/C) full width, a proof strip (WPT, frameworks, MCP parity, memory vs time), spec beside code,
+  parts grid, roadmap 0.1 -> 0.2, Crane Weekly (inline) with the overview video, a closing install band;
+  the bill of materials and revision table move to Get started. Research: .impeccable/research/oss-sites.md.
+
 ## Evidence on Hand
 
 Real: the published results pages above, the README, CHANGELOG.md, docs/roadmap.toml, the GitHub repo
