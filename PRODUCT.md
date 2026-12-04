@@ -12,7 +12,9 @@ Delegated (the user, 2026-12-03: "your recommendation"): hand-written static HTM
 amount of progressive-enhancement JavaScript, no build step and no Node toolchain, deployable to GitHub
 Pages or any static host. Chosen because the sibling results site (crane/tools/wpt_site) already holds
 the rule "content is HTML, script only enhances", and Crane's project has no Node dependency to inherit.
-Deploy target and domain: undecided.
+Deploy target (the user, 2026-12-04): GitHub Pages for now, as a project site (the repo has no remote yet; the
+results site already owns zig-whatwg.github.io/crane/). So every link is relative and works under any subpath, and the
+deploy publishes only the site's own files (never .impeccable/, PRODUCT.md, DESIGN.md or mockups). Custom domain: later.
 
 ## Users
 
