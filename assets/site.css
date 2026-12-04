@@ -625,8 +625,8 @@ strong { font-weight: 650; }
 
 /* Phones: the drawing leads, half assembled, called out by number only. */
 @media (max-width: 44rem) {
-  .drawing { order: 0; border-top: 0; border-bottom: 1px solid var(--rule); padding: 0 var(--gutter); height: 20rem; overflow: hidden; justify-content: flex-end; }
-  .drawing svg.exploded { flex: none; height: auto; max-height: none; }
+  .drawing { order: 0; border-top: 0; border-bottom: 1px solid var(--rule); padding: 0 var(--gutter); height: 20.5rem; overflow: hidden; justify-content: flex-end; }
+  .drawing svg.exploded { flex: none; height: auto; max-height: none; width: 92%; align-self: center; }
   .exploded .plate { animation: none; transform: translateY(calc(var(--depth) * 0.5px)); }
   .exploded .plate .name, .exploded .plate .sub { display: none; }
   .exploded .plate .bal { r: 22px; }
