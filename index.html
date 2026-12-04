@@ -80,6 +80,9 @@
     <section class="parts" id="parts" aria-labelledby="parts-title">
       <h2 id="parts-title">Parts list</h2>
       <p>Each part names the specification it follows and the tests that measure it. Its number is its balloon in Fig. 1.</p>
+      <ul class="key" aria-label="Colour key">
+        <li class="g-proto">Protocols</li><li class="g-run">Runtime</li><li class="g-net">Network and storage</li><li class="g-doc">Document</li><li class="g-eng">Engine</li><li class="g-none">Not in 0.1</li>
+      </ul>
       <ol>
         <li class="part absent" data-part="1">
           <span class="balloon" aria-hidden="true">1</span>
@@ -87,49 +90,49 @@
           <p>Not in 0.1, by design. Whatever needs a box (geometry, hit testing, screenshots) waits for a renderer behind the platform's layout backend.</p>
           <div class="refs"><a href="#not-in-01">What that means for you</a><a href="https://github.com/zig-whatwg/crane/blob/main/docs/roadmap.toml">Roadmap: approximate layout, 0.2</a></div>
         </li>
-        <li class="part" data-part="2">
+        <li class="part g-proto" data-part="2">
           <span class="balloon" aria-hidden="true">2</span>
           <h3>CDP and MCP</h3>
           <p>The Chrome DevTools Protocol on 127.0.0.1:9222 for Playwright and Puppeteer, and a Model Context Protocol server with chrome-devtools-mcp's tools on :9223/mcp or stdio.</p>
           <div class="refs"><a href="https://chromedevtools.github.io/devtools-protocol/">CDP</a><a href="https://modelcontextprotocol.io/">MCP</a><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity report</a></div>
         </li>
-        <li class="part" data-part="3">
+        <li class="part g-run" data-part="3">
           <span class="balloon" aria-hidden="true">3</span>
           <h3>Accessibility tree</h3>
           <p>Roles, names and states computed the way browsers compute them: the tree an agent's page snapshot reads.</p>
           <div class="refs"><a href="https://www.w3.org/TR/wai-aria/">WAI-ARIA</a><a href="https://www.w3.org/TR/accname/">accname</a><a href="https://zig-whatwg.github.io/crane/html-aam/">WPT html-aam/</a><a href="https://zig-whatwg.github.io/crane/accname/">WPT accname/</a></div>
         </li>
-        <li class="part" data-part="4">
+        <li class="part g-run" data-part="4">
           <span class="balloon" aria-hidden="true">4</span>
           <h3>Event loop</h3>
           <p>HTML's event loop with its task sources, microtasks and timers, so a page's script runs in the order a browser runs it.</p>
           <div class="refs"><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">HTML: event loops</a><a href="https://zig-whatwg.github.io/crane/html/">WPT html/</a></div>
         </li>
-        <li class="part" data-part="5">
+        <li class="part g-net" data-part="5">
           <span class="balloon" aria-hidden="true">5</span>
           <h3>Networking</h3>
           <p>Fetch over HTTP/1.1 and HTTP/2 (libcurl, nghttp2, mbedTLS), with CORS, CSP, cookies, WebSockets and EventSource.</p>
           <div class="refs"><a href="https://fetch.spec.whatwg.org/">Fetch</a><a href="https://zig-whatwg.github.io/crane/fetch/">WPT fetch/</a><a href="https://zig-whatwg.github.io/crane/websockets/">WPT websockets/</a></div>
         </li>
-        <li class="part" data-part="6">
+        <li class="part g-net" data-part="6">
           <span class="balloon" aria-hidden="true">6</span>
           <h3>Workers and storage</h3>
           <p>Dedicated, shared and service workers; IndexedDB, Web Storage, WebCrypto and Streams.</p>
           <div class="refs"><a href="https://w3c.github.io/ServiceWorker/">Service Workers</a><a href="https://zig-whatwg.github.io/crane/service-workers/">WPT service-workers/</a><a href="https://zig-whatwg.github.io/crane/IndexedDB/">WPT IndexedDB/</a></div>
         </li>
-        <li class="part" data-part="7">
+        <li class="part g-doc" data-part="7">
           <span class="balloon" aria-hidden="true">7</span>
           <h3>CSS</h3>
           <p>The cascade and computed style: what <code>getComputedStyle</code> answers, without any boxes.</p>
           <div class="refs"><a href="https://www.w3.org/TR/css-cascade-5/">CSS Cascade</a><a href="https://zig-whatwg.github.io/crane/css/">WPT css/</a></div>
         </li>
-        <li class="part" data-part="8">
+        <li class="part g-doc" data-part="8">
           <span class="balloon" aria-hidden="true">8</span>
           <h3>DOM and HTML</h3>
           <p>The DOM Standard and HTML's parser, elements and events, every algorithm written with its numbered steps (<a href="#detail-a">Detail A</a>).</p>
           <div class="refs"><a href="https://dom.spec.whatwg.org/">DOM</a><a href="https://html.spec.whatwg.org/">HTML</a><a href="https://zig-whatwg.github.io/crane/dom/">WPT dom/</a></div>
         </li>
-        <li class="part" data-part="9">
+        <li class="part g-eng" data-part="9">
           <span class="balloon" aria-hidden="true">9</span>
           <h3>V8 15.7</h3>
           <p>Chrome 157's JavaScript engine with ICU and Temporal, reached through WebIDL bindings generated from the IDL in w3c/webref.</p>
@@ -142,58 +145,58 @@
   <figure class="drawing" aria-label="Figure 1">
 <svg class="exploded" viewBox="0 0 760 930" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="fig1-title">
   <title id="fig1-title">Crane drawn as an exploded view: nine stacked plates, from V8 at the base up to the CDP and MCP servers, with the top plate, Pixels, drawn as an empty dashed outline because layout and paint are not in 0.1.</title>
-  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--face-left)"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
   <path class="axis" d="M228 4 V926"/>
-  <g class="plate" data-part="9" style="--depth:0;--order:0" tabindex="0" role="button" aria-label="Part 9: V8 15.7, JavaScript · ICU · Temporal">
-    <path class="left" d="M23 798 L228 900 L228 918 L23 816 Z"/><path class="right" d="M228 900 L433 798 L433 816 L228 918 Z"/><path class="top" d="M228 696 L433 798 L228 900 L23 798 Z"/>
+  <g class="plate g-eng" data-part="9" style="--depth:0;--order:0" tabindex="0" role="button" aria-label="Part 9: V8 15.7, JavaScript · ICU · Temporal">
+    <path class="left" d="M23 798 L228 900 L228 918 L23 816 Z"/><path class="left-h" d="M23 798 L228 900 L228 918 L23 816 Z"/><path class="right" d="M228 900 L433 798 L433 816 L228 918 Z"/><path class="top" d="M228 696 L433 798 L228 900 L23 798 Z"/>
     <g class="callout"><path class="lead" d="M433 798 H473"/><circle class="dot" cx="433" cy="798" r="2.6"/>
     <circle class="bal" cx="489" cy="798" r="15"/><text class="bal-n" x="489" y="798.5">9</text>
     <text class="name" x="515" y="795">V8 15.7</text><text class="sub" x="515" y="812">JavaScript · ICU · Temporal</text></g>
   </g>
-  <g class="plate" data-part="8" style="--depth:63;--order:1" tabindex="0" role="button" aria-label="Part 8: DOM and HTML, nodes · events · parser">
-    <path class="left" d="M23 714 L228 816 L228 834 L23 732 Z"/><path class="right" d="M228 816 L433 714 L433 732 L228 834 Z"/><path class="top" d="M228 612 L433 714 L228 816 L23 714 Z"/>
+  <g class="plate g-doc" data-part="8" style="--depth:63;--order:1" tabindex="0" role="button" aria-label="Part 8: DOM and HTML, nodes · events · parser">
+    <path class="left" d="M23 714 L228 816 L228 834 L23 732 Z"/><path class="left-h" d="M23 714 L228 816 L228 834 L23 732 Z"/><path class="right" d="M228 816 L433 714 L433 732 L228 834 Z"/><path class="top" d="M228 612 L433 714 L228 816 L23 714 Z"/>
     <g class="callout"><path class="lead" d="M433 714 H473"/><circle class="dot" cx="433" cy="714" r="2.6"/>
     <circle class="bal" cx="489" cy="714" r="15"/><text class="bal-n" x="489" y="714.5">8</text>
     <text class="name" x="515" y="711">DOM and HTML</text><text class="sub" x="515" y="728">nodes · events · parser</text></g>
   </g>
-  <g class="plate" data-part="7" style="--depth:126;--order:2" tabindex="0" role="button" aria-label="Part 7: CSS, cascade · computed style">
-    <path class="left" d="M23 630 L228 732 L228 750 L23 648 Z"/><path class="right" d="M228 732 L433 630 L433 648 L228 750 Z"/><path class="top" d="M228 528 L433 630 L228 732 L23 630 Z"/>
+  <g class="plate g-doc" data-part="7" style="--depth:126;--order:2" tabindex="0" role="button" aria-label="Part 7: CSS, cascade · computed style">
+    <path class="left" d="M23 630 L228 732 L228 750 L23 648 Z"/><path class="left-h" d="M23 630 L228 732 L228 750 L23 648 Z"/><path class="right" d="M228 732 L433 630 L433 648 L228 750 Z"/><path class="top" d="M228 528 L433 630 L228 732 L23 630 Z"/>
     <g class="callout"><path class="lead" d="M433 630 H473"/><circle class="dot" cx="433" cy="630" r="2.6"/>
     <circle class="bal" cx="489" cy="630" r="15"/><text class="bal-n" x="489" y="630.5">7</text>
     <text class="name" x="515" y="627">CSS</text><text class="sub" x="515" y="644">cascade · computed style</text></g>
   </g>
-  <g class="plate" data-part="6" style="--depth:189;--order:3" tabindex="0" role="button" aria-label="Part 6: Workers and storage, service workers · IndexedDB">
-    <path class="left" d="M23 546 L228 648 L228 666 L23 564 Z"/><path class="right" d="M228 648 L433 546 L433 564 L228 666 Z"/><path class="top" d="M228 444 L433 546 L228 648 L23 546 Z"/>
+  <g class="plate g-net" data-part="6" style="--depth:189;--order:3" tabindex="0" role="button" aria-label="Part 6: Workers and storage, service workers · IndexedDB">
+    <path class="left" d="M23 546 L228 648 L228 666 L23 564 Z"/><path class="left-h" d="M23 546 L228 648 L228 666 L23 564 Z"/><path class="right" d="M228 648 L433 546 L433 564 L228 666 Z"/><path class="top" d="M228 444 L433 546 L228 648 L23 546 Z"/>
     <g class="callout"><path class="lead" d="M433 546 H473"/><circle class="dot" cx="433" cy="546" r="2.6"/>
     <circle class="bal" cx="489" cy="546" r="15"/><text class="bal-n" x="489" y="546.5">6</text>
     <text class="name" x="515" y="543">Workers and storage</text><text class="sub" x="515" y="560">service workers · IndexedDB</text></g>
   </g>
-  <g class="plate" data-part="5" style="--depth:252;--order:4" tabindex="0" role="button" aria-label="Part 5: Networking, Fetch · HTTP/2 · WebSockets">
-    <path class="left" d="M23 462 L228 564 L228 582 L23 480 Z"/><path class="right" d="M228 564 L433 462 L433 480 L228 582 Z"/><path class="top" d="M228 360 L433 462 L228 564 L23 462 Z"/>
+  <g class="plate g-net" data-part="5" style="--depth:252;--order:4" tabindex="0" role="button" aria-label="Part 5: Networking, Fetch · HTTP/2 · WebSockets">
+    <path class="left" d="M23 462 L228 564 L228 582 L23 480 Z"/><path class="left-h" d="M23 462 L228 564 L228 582 L23 480 Z"/><path class="right" d="M228 564 L433 462 L433 480 L228 582 Z"/><path class="top" d="M228 360 L433 462 L228 564 L23 462 Z"/>
     <g class="callout"><path class="lead" d="M433 462 H473"/><circle class="dot" cx="433" cy="462" r="2.6"/>
     <circle class="bal" cx="489" cy="462" r="15"/><text class="bal-n" x="489" y="462.5">5</text>
     <text class="name" x="515" y="459">Networking</text><text class="sub" x="515" y="476">Fetch · HTTP/2 · WebSockets</text></g>
   </g>
-  <g class="plate" data-part="4" style="--depth:315;--order:5" tabindex="0" role="button" aria-label="Part 4: Event loop, tasks · microtasks · timers">
-    <path class="left" d="M23 378 L228 480 L228 498 L23 396 Z"/><path class="right" d="M228 480 L433 378 L433 396 L228 498 Z"/><path class="top" d="M228 276 L433 378 L228 480 L23 378 Z"/>
+  <g class="plate g-run" data-part="4" style="--depth:315;--order:5" tabindex="0" role="button" aria-label="Part 4: Event loop, tasks · microtasks · timers">
+    <path class="left" d="M23 378 L228 480 L228 498 L23 396 Z"/><path class="left-h" d="M23 378 L228 480 L228 498 L23 396 Z"/><path class="right" d="M228 480 L433 378 L433 396 L228 498 Z"/><path class="top" d="M228 276 L433 378 L228 480 L23 378 Z"/>
     <g class="callout"><path class="lead" d="M433 378 H473"/><circle class="dot" cx="433" cy="378" r="2.6"/>
     <circle class="bal" cx="489" cy="378" r="15"/><text class="bal-n" x="489" y="378.5">4</text>
     <text class="name" x="515" y="375">Event loop</text><text class="sub" x="515" y="392">tasks · microtasks · timers</text></g>
   </g>
-  <g class="plate" data-part="3" style="--depth:378;--order:6" tabindex="0" role="button" aria-label="Part 3: Accessibility tree, ARIA · HTML-AAM · accname">
-    <path class="left" d="M23 294 L228 396 L228 414 L23 312 Z"/><path class="right" d="M228 396 L433 294 L433 312 L228 414 Z"/><path class="top" d="M228 192 L433 294 L228 396 L23 294 Z"/>
+  <g class="plate g-run" data-part="3" style="--depth:378;--order:6" tabindex="0" role="button" aria-label="Part 3: Accessibility tree, ARIA · HTML-AAM · accname">
+    <path class="left" d="M23 294 L228 396 L228 414 L23 312 Z"/><path class="left-h" d="M23 294 L228 396 L228 414 L23 312 Z"/><path class="right" d="M228 396 L433 294 L433 312 L228 414 Z"/><path class="top" d="M228 192 L433 294 L228 396 L23 294 Z"/>
     <g class="callout"><path class="lead" d="M433 294 H473"/><circle class="dot" cx="433" cy="294" r="2.6"/>
     <circle class="bal" cx="489" cy="294" r="15"/><text class="bal-n" x="489" y="294.5">3</text>
     <text class="name" x="515" y="291">Accessibility tree</text><text class="sub" x="515" y="308">ARIA · HTML-AAM · accname</text></g>
   </g>
-  <g class="plate" data-part="2" style="--depth:441;--order:7" tabindex="0" role="button" aria-label="Part 2: CDP and MCP, :9222 · :9223/mcp">
-    <path class="left" d="M23 210 L228 312 L228 330 L23 228 Z"/><path class="right" d="M228 312 L433 210 L433 228 L228 330 Z"/><path class="top" d="M228 108 L433 210 L228 312 L23 210 Z"/>
+  <g class="plate g-proto" data-part="2" style="--depth:441;--order:7" tabindex="0" role="button" aria-label="Part 2: CDP and MCP, :9222 · :9223/mcp">
+    <path class="left" d="M23 210 L228 312 L228 330 L23 228 Z"/><path class="left-h" d="M23 210 L228 312 L228 330 L23 228 Z"/><path class="right" d="M228 312 L433 210 L433 228 L228 330 Z"/><path class="top" d="M228 108 L433 210 L228 312 L23 210 Z"/>
     <g class="callout"><path class="lead" d="M433 210 H473"/><circle class="dot" cx="433" cy="210" r="2.6"/>
     <circle class="bal" cx="489" cy="210" r="15"/><text class="bal-n" x="489" y="210.5">2</text>
     <text class="name" x="515" y="207">CDP and MCP</text><text class="sub" x="515" y="224">:9222 · :9223/mcp</text></g>
   </g>
   <g class="plate absent" data-part="1" style="--depth:504;--order:8" tabindex="0" role="button" aria-label="Part 1: Pixels, layout and paint · not in 0.1">
-    <path class="left" d="M23 126 L228 228 L228 246 L23 144 Z"/><path class="right" d="M228 228 L433 126 L433 144 L228 246 Z"/><path class="top" d="M228 24 L433 126 L228 228 L23 126 Z"/>
+    <path class="left" d="M23 126 L228 228 L228 246 L23 144 Z"/><path class="left-h" d="M23 126 L228 228 L228 246 L23 144 Z"/><path class="right" d="M228 228 L433 126 L433 144 L228 246 Z"/><path class="top" d="M228 24 L433 126 L228 228 L23 126 Z"/>
     <g class="callout"><path class="lead" d="M433 126 H473"/><circle class="dot" cx="433" cy="126" r="2.6"/>
     <circle class="bal" cx="489" cy="126" r="15"/><text class="bal-n" x="489" y="126.5">1</text>
     <text class="name" x="515" y="123">Pixels</text><text class="sub" x="515" y="140">layout and paint · not in 0.1</text></g>
@@ -253,7 +256,7 @@
   </div>
 </section>
 
-<section class="section" id="measured" aria-labelledby="measured-title">
+<section class="section field" id="measured" aria-labelledby="measured-title">
   <div class="section-head">
     <h2 id="measured-title">Measured in public, every run</h2>
     <p>These figures were copied from Crane's published results on 3 December 2026, and they change with every run. Follow a row to its run for today's number, the commit and the method.</p>
@@ -339,7 +342,7 @@
   </div>
 </section>
 
-<section class="section" id="not-in-01" aria-labelledby="absent-title">
+<section class="section absent-section" id="not-in-01" aria-labelledby="absent-title">
   <div class="absent-band">
     <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M100 6 L194 53 L100 100 L6 53 Z"/><path d="M6 53 L6 67 L100 114 L194 67 L194 53"/><path d="M100 100 L100 114"/></svg>
     <div>

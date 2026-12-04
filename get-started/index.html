@@ -102,7 +102,7 @@ crane https://example.com      <span class="c"># and open a page</span></code></
         <h2 id="connect-title">Connect what drives it</h2>
         <p>Three ways in. Each uses the daemon from step 2, or launches <code>crane</code> itself.</p>
 
-        <h3 id="automate"><span class="balloon-sm" aria-hidden="true">A</span>Playwright and Puppeteer</h3>
+        <h3 id="automate" class="g-proto"><span class="balloon-sm" aria-hidden="true">A</span>Playwright and Puppeteer</h3>
         <p>Connect to a running daemon over the Chrome DevTools Protocol:</p>
         <div class="cmd"><pre><code><span class="k">import</span> { chromium } <span class="k">from</span> <span class="k">"playwright-core"</span>;
 <span class="k">const</span> browser = <span class="k">await</span> chromium.connectOverCDP(<span class="k">"http://127.0.0.1:9222"</span>);</code></pre></div>
@@ -110,14 +110,14 @@ crane https://example.com      <span class="c"># and open a page</span></code></
 <span class="k">const</span> browser = <span class="k">await</span> puppeteer.connect({ browserURL: <span class="k">"http://127.0.0.1:9222"</span> });</code></pre></div>
         <p>Or launch <code>crane</code> as the browser executable (<code>executablePath: "/path/to/crane"</code>): a Chrome launcher's command line, <code>--remote-debugging-port</code> or <code>--remote-debugging-pipe</code> with Chrome's other switches, is served the way Chrome serves it.</p>
 
-        <h3 id="agents"><span class="balloon-sm" aria-hidden="true">B</span>AI agents over MCP</h3>
+        <h3 id="agents" class="g-proto"><span class="balloon-sm" aria-hidden="true">B</span>AI agents over MCP</h3>
         <p>Crane's MCP server matches <code>chrome-devtools-mcp</code>'s tools, in the browser's own process. For Claude Code, over stdio:</p>
         <div class="cmd"><pre><code>claude mcp add crane -- crane --mcp</code></pre></div>
         <p>For any client that reads an <code>mcpServers</code> config:</p>
         <div class="cmd"><pre><code>{ <span class="k">"mcpServers"</span>: { <span class="k">"crane"</span>: { <span class="k">"command"</span>: <span class="k">"crane"</span>, <span class="k">"args"</span>: [<span class="k">"--mcp"</span>] } } }</code></pre></div>
         <p>Over HTTP, the daemon serves <code>http://127.0.0.1:9223/mcp</code> and takes the bearer token it prints (<code>Authorization: Bearer &lt;token&gt;</code>). <code>--mcp-port=&lt;n&gt;</code> (0 for any free port), <code>--mcp-tls</code>, <code>--mcp-host=&lt;addr&gt;</code> (a non-loopback address always uses TLS) and <code>--mcp-cert</code> / <code>--mcp-key</code> configure it. Case-by-case parity with chrome-devtools-mcp is in the <a href="https://zig-whatwg.github.io/crane/mcp/">MCP differential report</a>.</p>
 
-        <h3 id="embed"><span class="balloon-sm" aria-hidden="true">C</span>Embed in Zig or C</h3>
+        <h3 id="embed" class="g-eng"><span class="balloon-sm" aria-hidden="true">C</span>Embed in Zig or C</h3>
         <p>Crane is a Zig package. V8 is not in it: point <code>-Dv8-dir</code> at an unpacked V8 15.7.112.43 archive from the <a href="https://github.com/zig-whatwg/crane/releases/tag/v8-prebuilt-15.7.112.43">prebuilt V8 release</a>.</p>
         <div class="cmd"><pre><code>zig fetch --save git+https://github.com/zig-whatwg/crane#main</code></pre></div>
         <div class="cmd"><pre><code><span class="c">// build.zig</span>
