@@ -40,21 +40,21 @@ per page, and `tools/facts.py` rewrites them from their sources with the date of
 | `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
 | `perf` | The performance page: memory and time beside each browser, its round and date |
 | `read` | The date the figures were copied (written only when all three above were fetched) |
-| `nightly`, `nightlies` | GitHub releases: the newest nightly tag, and the ones still kept |
 | `m01`, `m02` | GitHub milestones 0.1 and 0.2: counts, and the open issues grouped by label (0.2: a selection) |
 
 ```bash
 python3 tools/facts.py            # fetch and rewrite
 python3 tools/facts.py --dry-run  # fetch and print the diff; write nothing
-python3 -m unittest tools/test_facts.py
+python3 -m unittest discover -s tools -p 'test_facts.py'
 ```
 
 It never invents a value: when a source cannot be fetched or does not say what the script expects, that region
 keeps what it had, the script names it, and it exits 1. Python 3 standard library only. Set `GITHUB_TOKEN` (or
 `GH_TOKEN`) to lift the GitHub API's limit of 60 requests an hour. Run it before every deploy and commit the result.
 
-In the browser, `assets/site.js` replaces the nightly tag with a newer one and shows the GitHub star count when the
-GitHub API answers; when it does not, the page keeps what `tools/facts.py` wrote and the count stays hidden.
+The site never names a nightly tag or date (nightlies change every night; the user, 2026-12-04): it links the Releases
+page instead. In the browser, `assets/site.js` shows the GitHub star count when the GitHub API answers; when it does
+not, the count stays hidden.
 
 ## The drawings: `tools/drawings.py`
 

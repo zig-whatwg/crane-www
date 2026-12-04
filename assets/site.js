@@ -174,14 +174,6 @@
       })
       .catch(function () { /* keep what the page says */ });
   }
-  var tagEls = doc.querySelectorAll("[data-nightly]");
-  if (tagEls.length) {
-    cached("crane-nightly", REPO + "/releases?per_page=10", 30 * 60 * 1000, function (list) {
-      var n = (Array.isArray(list) ? list : []).filter(function (r) { return /^nightly-\d{4}-\d{2}-\d{2}$/.test(r.tag_name || ""); })
-        .map(function (r) { return r.tag_name; }).sort().pop();
-      if (n) tagEls.forEach(function (el) { if (n > el.textContent.trim()) el.textContent = n; });
-    });
-  }
   var starEls = doc.querySelectorAll("[data-stars]");
   if (starEls.length) {
     cached("crane-repo", REPO, 30 * 60 * 1000, function (repo) {

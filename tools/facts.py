@@ -199,13 +199,6 @@ def parse_performance(html):
     return d
 
 
-def parse_nightlies(text):
-    tags = [(r["tag_name"], iso(r["published_at"])) for r in json.loads(text)
-            if r.get("tag_name", "").startswith("nightly-") and r.get("published_at")]
-    if not tags:
-        raise FactError("no nightly releases found")
-    return sorted(tags, key=lambda t: t[1], reverse=True)
-
 
 def parse_milestone(text, title):
     for m in json.loads(text):
@@ -299,18 +292,6 @@ def render_renderer(d):
             f'(generation {d["generation"]}, {time(d["date"])})')
 
 
-def render_nightly(tags):
-    tag, _when = tags[0]
-    return f'<a href="{REPO}/releases" data-nightly>{esc(tag)}</a>'
-
-
-def render_nightlies(tags):
-    items = "\n".join(f'          <li><code>{esc(t)}</code><span>published {time(w)}</span></li>' for t, w in tags)
-    return f'''
-        <ul class="nightlies">
-{items}
-        </ul>
-        '''
 
 
 def issue_item(i, doing_label="in-progress"):
@@ -370,8 +351,6 @@ def perf():
     return parse_performance(page("performance/"))
 
 
-def nightlies():
-    return parse_nightlies(api("/releases?per_page=30"))
 
 
 def milestone(title):
@@ -394,8 +373,6 @@ FACTS = {
     "perf": lambda: render_perf(perf()),
     "renderer": lambda: render_renderer(wpt()),
     "read": read_date,
-    "nightly": lambda: render_nightly(nightlies()),
-    "nightlies": lambda: render_nightlies(nightlies()),
     "m01": lambda: render_m01(*milestone("0.1"), TODAY),
     "m02": lambda: render_m02(*milestone("0.2"), TODAY),
 }

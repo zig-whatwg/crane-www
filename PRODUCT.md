@@ -95,6 +95,7 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - No MCP parity number on the home page; link the parity report.
 - State prominently that Crane is built in public by people and AI agents (AGENTS.md, merge gates).
 - The overview video keeps a large 16:9 placeholder until its YouTube id exists.
+- Never name a nightly tag or date anywhere on the site (it would need updating every night); link the Releases page.
 - CDP clicks do not work before 0.2 approximate layout (tested 2026-12-04); the site says so and points agents to MCP.
 
 ## Consulting

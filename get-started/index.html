@@ -27,9 +27,9 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=b5dd3966">
+<link rel="stylesheet" href="../assets/site.css?v=2dc3bc24">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="../assets/site.js?v=b5dd3966" defer></script>
+<script src="../assets/site.js?v=2dc3bc24" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -89,7 +89,7 @@
     <div class="wrap">
       <h1>Get started</h1>
       <p class="lede">From the one-line install to a first success on each of Crane's four paths, with the limits that come with each and what to do when something fails. Written from Crane's README.</p>
-      <p class="status"><span><!--fact:nightly--><a href="https://github.com/zig-whatwg/crane/releases" data-nightly>nightly-2026-12-04</a><!--/fact:nightly--> · pre-0.1, no release yet</span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64 · no Windows build yet</span></p>
+      <p class="status"><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases">Nightly builds of <code>main</code></a> · pre-0.1, no release yet</span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64 · no Windows build yet</span></p>
     </div>
   </div>
 
@@ -173,14 +173,7 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="xattr -dr com.apple.quarantine crane-nightly-YYYY-MM-DD-macos-arm64"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre><code><span class="ln">xattr -dr com.apple.quarantine crane-nightly-YYYY-MM-DD-macos-arm64</span></code></pre></div>
 
         <h3 id="nightlies">Recent nightlies</h3>
-        <p>Nightly pre-releases of <code>main</code> are tagged <code>nightly-YYYY-MM-DD</code>, and the last three are kept on <a class="ext" href="https://github.com/zig-whatwg/crane/releases">the Releases page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. Read from GitHub when this page was built:</p>
-        <!--fact:nightlies-->
-        <ul class="nightlies">
-          <li><code>nightly-2026-12-04</code><span>published <time datetime="2026-12-04">4 Dec 2026</time></span></li>
-          <li><code>nightly-2026-12-03</code><span>published <time datetime="2026-12-03">3 Dec 2026</time></span></li>
-          <li><code>nightly-2026-12-02</code><span>published <time datetime="2026-12-02">2 Dec 2026</time></span></li>
-        </ul>
-        <!--/fact:nightlies-->
+        <p>Nightly pre-releases of <code>main</code> are tagged <code>nightly-YYYY-MM-DD</code>, and the last three are kept on <a class="ext" href="https://github.com/zig-whatwg/crane/releases">the Releases page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. The installer always takes the newest; <code>--version nightly-YYYY-MM-DD</code> picks another, and <code>--list</code> shows what is installed.</p>
 
         <h3 id="archive">What is in the archive</h3>
         <figure>

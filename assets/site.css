@@ -219,6 +219,7 @@ pre { margin: 0; }
 .hero .install { margin: var(--s-7) auto 0; max-width: 860px; text-align: left; }
 .status { margin: var(--s-4) auto 0; max-width: 860px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-5); font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-2); line-height: var(--lh-ui); }
 .status a { font-weight: 600; display: inline-flex; align-items: center; gap: 3px; min-height: 32px; }
+.status > span { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.35em; min-height: 32px; }
 .status a .icon { width: 13px; height: 13px; }
 .status code { font-size: 0.95em; }
 .status + .status { margin-top: var(--s-2); }

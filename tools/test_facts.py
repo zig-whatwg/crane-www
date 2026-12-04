@@ -51,11 +51,6 @@ PERF = """
 <title>Round 13, 2026-12-03, Crane 1020309005: 35.4% of round 0&#39;s time</title>
 """
 
-RELEASES = json.dumps([
-    {"tag_name": "nightly-2026-12-04", "published_at": "2026-12-04T09:02:51Z", "html_url": "u4"},
-    {"tag_name": "v8-prebuilt-15.7.112.43", "published_at": "2026-11-27T12:04:05Z", "html_url": "v"},
-    {"tag_name": "nightly-2026-12-03", "published_at": "2026-12-03T16:29:35Z", "html_url": "u3"},
-])
 
 MILESTONES = json.dumps([
     {"number": 1, "title": "0.1", "open_issues": 3, "closed_issues": 66, "html_url": "https://github.com/x/milestone/1"},
@@ -106,9 +101,6 @@ class Parsers(unittest.TestCase):
         self.assertEqual([r[0] for r in d["rows"]], ["Chrome", "Lightpanda", "Ladybird"])
         self.assertEqual((d["time"], d["memory"], d["workloads"]), ((196, 350), (5, 28), (58, 63)))
 
-    def test_releases(self):
-        tags = facts.parse_nightlies(RELEASES)
-        self.assertEqual([t for t, _ in tags], ["nightly-2026-12-04", "nightly-2026-12-03"])
 
     def test_milestone(self):
         ms = facts.parse_milestone(MILESTONES, "0.1")
