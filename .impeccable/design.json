@@ -1,1053 +1,704 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T13:13:33+00:00",
+  "generatedAt": "2026-12-04T16:22:58Z",
   "title": "Design System: Crane",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Drafting White",
-        "canonical": "#f7f8f9",
+        "displayName": "Night Paper",
+        "canonical": "#16171a",
         "tonalRamp": [
-          "oklch(0.150 0.002 247.8)",
-          "oklch(0.264 0.002 247.8)",
-          "oklch(0.379 0.002 247.8)",
-          "oklch(0.493 0.002 247.8)",
-          "oklch(0.607 0.002 247.8)",
-          "oklch(0.721 0.002 247.8)",
-          "oklch(0.836 0.002 247.8)",
-          "oklch(0.950 0.002 247.8)"
-        ],
-        "darkScheme": "#16171a"
-      },
-      "paper-2": {
-        "role": "neutral",
-        "displayName": "Drafting White, Hover",
-        "canonical": "#eceef1",
-        "tonalRamp": [
-          "oklch(0.150 0.005 258.3)",
-          "oklch(0.264 0.005 258.3)",
-          "oklch(0.379 0.005 258.3)",
-          "oklch(0.493 0.005 258.3)",
-          "oklch(0.607 0.005 258.3)",
-          "oklch(0.721 0.005 258.3)",
-          "oklch(0.836 0.005 258.3)",
-          "oklch(0.950 0.005 258.3)"
-        ],
-        "darkScheme": "#1d1f23"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Drawing Ink",
-        "canonical": "#1a1b1e",
-        "tonalRamp": [
-          "oklch(0.150 0.003 271.1)",
+          "oklch(0.150 0.002 271.1)",
           "oklch(0.264 0.004 271.1)",
           "oklch(0.379 0.005 271.1)",
           "oklch(0.493 0.006 271.1)",
           "oklch(0.607 0.006 271.1)",
           "oklch(0.721 0.005 271.1)",
           "oklch(0.836 0.004 271.1)",
-          "oklch(0.950 0.003 271.1)"
-        ],
-        "darkScheme": "#e8e6e0"
+          "oklch(0.950 0.002 271.1)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised Plate",
+        "canonical": "#1d1f23",
+        "tonalRamp": [
+          "oklch(0.150 0.003 264.4)",
+          "oklch(0.264 0.005 264.4)",
+          "oklch(0.379 0.007 264.4)",
+          "oklch(0.493 0.008 264.4)",
+          "oklch(0.607 0.008 264.4)",
+          "oklch(0.721 0.007 264.4)",
+          "oklch(0.836 0.005 264.4)",
+          "oklch(0.950 0.003 264.4)"
+        ]
+      },
+      "raised-2": {
+        "role": "neutral",
+        "displayName": "Raised Quiet",
+        "canonical": "#1a1b1f",
+        "tonalRamp": [
+          "oklch(0.150 0.003 274.6)",
+          "oklch(0.264 0.005 274.6)",
+          "oklch(0.379 0.007 274.6)",
+          "oklch(0.493 0.008 274.6)",
+          "oklch(0.607 0.008 274.6)",
+          "oklch(0.721 0.007 274.6)",
+          "oklch(0.836 0.005 274.6)",
+          "oklch(0.950 0.003 274.6)"
+        ]
+      },
+      "media": {
+        "role": "neutral",
+        "displayName": "Media Black",
+        "canonical": "#0e0f11",
+        "tonalRamp": [
+          "oklch(0.150 0.002 264.4)",
+          "oklch(0.264 0.003 264.4)",
+          "oklch(0.379 0.004 264.4)",
+          "oklch(0.493 0.004 264.4)",
+          "oklch(0.607 0.004 264.4)",
+          "oklch(0.721 0.004 264.4)",
+          "oklch(0.836 0.003 264.4)",
+          "oklch(0.950 0.002 264.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#e8e6e0",
+        "tonalRamp": [
+          "oklch(0.150 0.003 91.5)",
+          "oklch(0.264 0.005 91.5)",
+          "oklch(0.379 0.007 91.5)",
+          "oklch(0.493 0.008 91.5)",
+          "oklch(0.607 0.008 91.5)",
+          "oklch(0.721 0.007 91.5)",
+          "oklch(0.836 0.005 91.5)",
+          "oklch(0.950 0.003 91.5)"
+        ]
       },
       "ink-2": {
         "role": "neutral",
-        "displayName": "Secondary Ink",
-        "canonical": "#55585e",
+        "displayName": "Ink Two",
+        "canonical": "#a8aab0",
         "tonalRamp": [
-          "oklch(0.150 0.004 264.5)",
-          "oklch(0.264 0.006 264.5)",
-          "oklch(0.379 0.008 264.5)",
-          "oklch(0.493 0.010 264.5)",
-          "oklch(0.607 0.010 264.5)",
-          "oklch(0.721 0.008 264.5)",
-          "oklch(0.836 0.006 264.5)",
-          "oklch(0.950 0.004 264.5)"
-        ],
-        "darkScheme": "#a8aab0"
+          "oklch(0.150 0.003 271.3)",
+          "oklch(0.264 0.006 271.3)",
+          "oklch(0.379 0.008 271.3)",
+          "oklch(0.493 0.009 271.3)",
+          "oklch(0.607 0.009 271.3)",
+          "oklch(0.721 0.008 271.3)",
+          "oklch(0.836 0.006 271.3)",
+          "oklch(0.950 0.003 271.3)"
+        ]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#d3d7dc",
+        "canonical": "#34373c",
         "tonalRamp": [
-          "oklch(0.150 0.003 253.9)",
-          "oklch(0.264 0.005 253.9)",
-          "oklch(0.379 0.006 253.9)",
-          "oklch(0.493 0.007 253.9)",
-          "oklch(0.607 0.007 253.9)",
-          "oklch(0.721 0.006 253.9)",
-          "oklch(0.836 0.005 253.9)",
-          "oklch(0.950 0.003 253.9)"
-        ],
-        "darkScheme": "#34373c"
+          "oklch(0.150 0.003 260.7)",
+          "oklch(0.264 0.006 260.7)",
+          "oklch(0.379 0.009 260.7)",
+          "oklch(0.493 0.010 260.7)",
+          "oklch(0.607 0.010 260.7)",
+          "oklch(0.721 0.009 260.7)",
+          "oklch(0.836 0.006 260.7)",
+          "oklch(0.950 0.003 260.7)"
+        ]
       },
       "rule-strong": {
         "role": "neutral",
-        "displayName": "Strong Hairline",
-        "canonical": "#a6acb4",
+        "displayName": "Frame Line",
+        "canonical": "#4f535a",
         "tonalRamp": [
-          "oklch(0.150 0.006 255.5)",
-          "oklch(0.264 0.008 255.5)",
-          "oklch(0.379 0.010 255.5)",
-          "oklch(0.493 0.012 255.5)",
-          "oklch(0.607 0.012 255.5)",
-          "oklch(0.721 0.010 255.5)",
-          "oklch(0.836 0.008 255.5)",
-          "oklch(0.950 0.006 255.5)"
-        ],
-        "darkScheme": "#4f535a"
+          "oklch(0.150 0.004 261.8)",
+          "oklch(0.264 0.008 261.8)",
+          "oklch(0.379 0.011 261.8)",
+          "oklch(0.493 0.013 261.8)",
+          "oklch(0.607 0.013 261.8)",
+          "oklch(0.721 0.011 261.8)",
+          "oklch(0.836 0.008 261.8)",
+          "oklch(0.950 0.004 261.8)"
+        ]
       },
       "blue": {
         "role": "primary",
-        "displayName": "Spec Link Blue",
-        "canonical": "#0b57a8",
+        "displayName": "Link Blue",
+        "canonical": "#8fb8f0",
         "tonalRamp": [
-          "oklch(0.150 0.061 255.3)",
-          "oklch(0.264 0.086 255.3)",
-          "oklch(0.379 0.110 255.3)",
-          "oklch(0.493 0.135 255.3)",
-          "oklch(0.607 0.135 255.3)",
-          "oklch(0.721 0.110 255.3)",
-          "oklch(0.836 0.086 255.3)",
-          "oklch(0.950 0.061 255.3)"
-        ],
-        "darkScheme": "#8fb8f0"
+          "oklch(0.150 0.033 256.3)",
+          "oklch(0.264 0.058 256.3)",
+          "oklch(0.379 0.082 256.3)",
+          "oklch(0.493 0.092 256.3)",
+          "oklch(0.607 0.092 256.3)",
+          "oklch(0.721 0.082 256.3)",
+          "oklch(0.836 0.058 256.3)",
+          "oklch(0.950 0.033 256.3)"
+        ]
       },
       "blue-ink": {
         "role": "primary",
-        "displayName": "Spec Link Blue, Code",
-        "canonical": "#0a4a8f",
+        "displayName": "Keyword Blue",
+        "canonical": "#a9c8f3",
         "tonalRamp": [
-          "oklch(0.150 0.054 255.1)",
-          "oklch(0.264 0.075 255.1)",
-          "oklch(0.379 0.097 255.1)",
-          "oklch(0.493 0.118 255.1)",
-          "oklch(0.607 0.118 255.1)",
-          "oklch(0.721 0.097 255.1)",
-          "oklch(0.836 0.075 255.1)",
-          "oklch(0.950 0.054 255.1)"
-        ],
-        "darkScheme": "#a9c8f3"
+          "oklch(0.150 0.025 256.6)",
+          "oklch(0.264 0.043 256.6)",
+          "oklch(0.379 0.062 256.6)",
+          "oklch(0.493 0.069 256.6)",
+          "oklch(0.607 0.069 256.6)",
+          "oklch(0.721 0.062 256.6)",
+          "oklch(0.836 0.043 256.6)",
+          "oklch(0.950 0.025 256.6)"
+        ]
       },
       "blue-wash": {
         "role": "primary",
-        "displayName": "Spec Blue Wash",
-        "canonical": "#e1e9f3",
+        "displayName": "Selected Wash",
+        "canonical": "#1f2a38",
         "tonalRamp": [
-          "oklch(0.150 0.007 253.9)",
-          "oklch(0.264 0.009 253.9)",
-          "oklch(0.379 0.012 253.9)",
-          "oklch(0.493 0.015 253.9)",
-          "oklch(0.607 0.015 253.9)",
-          "oklch(0.721 0.012 253.9)",
-          "oklch(0.836 0.009 253.9)",
-          "oklch(0.950 0.007 253.9)"
-        ],
-        "darkScheme": "#1f2a38"
-      },
-      "select": {
-        "role": "primary",
-        "displayName": "Selection Blue",
-        "canonical": "#cfe0f5",
-        "tonalRamp": [
-          "oklch(0.150 0.014 253.7)",
-          "oklch(0.264 0.020 253.7)",
-          "oklch(0.379 0.026 253.7)",
-          "oklch(0.493 0.031 253.7)",
-          "oklch(0.607 0.031 253.7)",
-          "oklch(0.721 0.026 253.7)",
-          "oklch(0.836 0.020 253.7)",
-          "oklch(0.950 0.014 253.7)"
-        ],
-        "darkScheme": "#2b4263"
+          "oklch(0.150 0.011 254.7)",
+          "oklch(0.264 0.019 254.7)",
+          "oklch(0.379 0.027 254.7)",
+          "oklch(0.493 0.030 254.7)",
+          "oklch(0.607 0.030 254.7)",
+          "oklch(0.721 0.027 254.7)",
+          "oklch(0.836 0.019 254.7)",
+          "oklch(0.950 0.011 254.7)"
+        ]
       },
       "absent": {
         "role": "neutral",
-        "displayName": "Absence Grey",
-        "canonical": "#878c93",
+        "displayName": "Absent Grey",
+        "canonical": "#747a82",
         "tonalRamp": [
-          "oklch(0.150 0.005 256.7)",
-          "oklch(0.264 0.007 256.7)",
-          "oklch(0.379 0.009 256.7)",
-          "oklch(0.493 0.011 256.7)",
-          "oklch(0.607 0.011 256.7)",
-          "oklch(0.721 0.009 256.7)",
-          "oklch(0.836 0.007 256.7)",
-          "oklch(0.950 0.005 256.7)"
-        ],
-        "darkScheme": "#747a82"
+          "oklch(0.150 0.005 255.6)",
+          "oklch(0.264 0.009 255.6)",
+          "oklch(0.379 0.013 255.6)",
+          "oklch(0.493 0.014 255.6)",
+          "oklch(0.607 0.014 255.6)",
+          "oklch(0.721 0.013 255.6)",
+          "oklch(0.836 0.009 255.6)",
+          "oklch(0.950 0.005 255.6)"
+        ]
       },
       "pass": {
         "role": "semantic",
-        "displayName": "Passing Green",
-        "canonical": "#2e7d32",
+        "displayName": "Pass Green",
+        "canonical": "#79c07d",
         "tonalRamp": [
-          "oklch(0.150 0.056 144.2)",
-          "oklch(0.264 0.079 144.2)",
-          "oklch(0.379 0.101 144.2)",
-          "oklch(0.493 0.123 144.2)",
-          "oklch(0.607 0.123 144.2)",
-          "oklch(0.721 0.101 144.2)",
-          "oklch(0.836 0.079 144.2)",
-          "oklch(0.950 0.056 144.2)"
-        ],
-        "darkScheme": "#79c07d"
+          "oklch(0.150 0.042 145.5)",
+          "oklch(0.264 0.074 145.5)",
+          "oklch(0.379 0.107 145.5)",
+          "oklch(0.493 0.119 145.5)",
+          "oklch(0.607 0.119 145.5)",
+          "oklch(0.721 0.107 145.5)",
+          "oklch(0.836 0.074 145.5)",
+          "oklch(0.950 0.042 145.5)"
+        ]
       },
-      "fail": {
-        "role": "semantic",
-        "displayName": "Failure Red (reserved)",
-        "canonical": "#b3261e",
+      "select": {
+        "role": "primary",
+        "displayName": "Selection Ground",
+        "canonical": "#2b4263",
         "tonalRamp": [
-          "oklch(0.150 0.075 28.7)",
-          "oklch(0.264 0.104 28.7)",
-          "oklch(0.379 0.134 28.7)",
-          "oklch(0.493 0.163 28.7)",
-          "oklch(0.607 0.163 28.7)",
-          "oklch(0.721 0.134 28.7)",
-          "oklch(0.836 0.104 28.7)",
-          "oklch(0.950 0.075 28.7)"
-        ],
-        "darkScheme": "#f08a80",
-        "note": "Declared, reserved by brand commitment; not rendered yet."
-      },
-      "block": {
-        "role": "semantic",
-        "displayName": "Blocking Grey (reserved)",
-        "canonical": "#5b6168",
-        "tonalRamp": [
-          "oklch(0.150 0.006 252.2)",
-          "oklch(0.264 0.008 252.2)",
-          "oklch(0.379 0.010 252.2)",
-          "oklch(0.493 0.012 252.2)",
-          "oklch(0.607 0.012 252.2)",
-          "oklch(0.721 0.010 252.2)",
-          "oklch(0.836 0.008 252.2)",
-          "oklch(0.950 0.006 252.2)"
-        ],
-        "darkScheme": "#b8bdc3",
-        "note": "Declared, reserved by brand commitment; not rendered yet."
+          "oklch(0.150 0.023 257.4)",
+          "oklch(0.264 0.040 257.4)",
+          "oklch(0.379 0.057 257.4)",
+          "oklch(0.493 0.064 257.4)",
+          "oklch(0.607 0.064 257.4)",
+          "oklch(0.721 0.057 257.4)",
+          "oklch(0.836 0.040 257.4)",
+          "oklch(0.950 0.023 257.4)"
+        ]
       },
       "face-left": {
         "role": "neutral",
-        "displayName": "Plate Face, Left",
-        "canonical": "#e0e4e9",
+        "displayName": "Shaded Face Left",
+        "canonical": "#23262b",
         "tonalRamp": [
-          "oklch(0.150 0.003 253.9)",
-          "oklch(0.264 0.005 253.9)",
-          "oklch(0.379 0.006 253.9)",
-          "oklch(0.493 0.007 253.9)",
-          "oklch(0.607 0.007 253.9)",
-          "oklch(0.721 0.006 253.9)",
-          "oklch(0.836 0.005 253.9)",
-          "oklch(0.950 0.003 253.9)"
-        ],
-        "darkScheme": "#23262b"
+          "oklch(0.150 0.004 260.7)",
+          "oklch(0.264 0.006 260.7)",
+          "oklch(0.379 0.009 260.7)",
+          "oklch(0.493 0.010 260.7)",
+          "oklch(0.607 0.010 260.7)",
+          "oklch(0.721 0.009 260.7)",
+          "oklch(0.836 0.006 260.7)",
+          "oklch(0.950 0.004 260.7)"
+        ]
       },
       "face-right": {
         "role": "neutral",
-        "displayName": "Plate Face, Right",
-        "canonical": "#eef0f3",
+        "displayName": "Shaded Face Right",
+        "canonical": "#1b1d21",
         "tonalRamp": [
-          "oklch(0.150 0.005 258.3)",
-          "oklch(0.264 0.005 258.3)",
-          "oklch(0.379 0.005 258.3)",
-          "oklch(0.493 0.005 258.3)",
-          "oklch(0.607 0.005 258.3)",
-          "oklch(0.721 0.005 258.3)",
-          "oklch(0.836 0.005 258.3)",
-          "oklch(0.950 0.005 258.3)"
-        ],
-        "darkScheme": "#1b1d21"
+          "oklch(0.150 0.003 264.4)",
+          "oklch(0.264 0.005 264.4)",
+          "oklch(0.379 0.007 264.4)",
+          "oklch(0.493 0.008 264.4)",
+          "oklch(0.607 0.008 264.4)",
+          "oklch(0.721 0.007 264.4)",
+          "oklch(0.836 0.005 264.4)",
+          "oklch(0.950 0.003 264.4)"
+        ]
       },
-      "code-bg": {
+      "str": {
         "role": "neutral",
-        "displayName": "Command Ground",
-        "canonical": "#eef0f3",
+        "displayName": "String Cream",
+        "canonical": "#d8d2c2",
         "tonalRamp": [
-          "oklch(0.150 0.005 258.3)",
-          "oklch(0.264 0.005 258.3)",
-          "oklch(0.379 0.005 258.3)",
-          "oklch(0.493 0.005 258.3)",
-          "oklch(0.607 0.005 258.3)",
-          "oklch(0.721 0.005 258.3)",
-          "oklch(0.836 0.005 258.3)",
-          "oklch(0.950 0.005 258.3)"
-        ],
-        "darkScheme": "#1d1f23"
+          "oklch(0.150 0.008 89.8)",
+          "oklch(0.264 0.014 89.8)",
+          "oklch(0.379 0.020 89.8)",
+          "oklch(0.493 0.023 89.8)",
+          "oklch(0.607 0.023 89.8)",
+          "oklch(0.721 0.020 89.8)",
+          "oklch(0.836 0.014 89.8)",
+          "oklch(0.950 0.008 89.8)"
+        ]
       },
       "proto": {
         "role": "secondary",
-        "displayName": "Protocol Violet",
-        "canonical": "oklch(0.55 0.18 320)",
+        "displayName": "Protocol hue",
+        "canonical": "oklch(0.74 0.14 335)",
         "tonalRamp": [
-          "oklch(0.150 0.075 320.0)",
-          "oklch(0.264 0.105 320.0)",
-          "oklch(0.379 0.135 320.0)",
-          "oklch(0.493 0.165 320.0)",
-          "oklch(0.607 0.165 320.0)",
-          "oklch(0.721 0.135 320.0)",
-          "oklch(0.836 0.105 320.0)",
-          "oklch(0.950 0.075 320.0)"
-        ],
-        "darkScheme": "oklch(0.72 0.15 320)",
-        "familyScale": {
-          "base": "oklch(0.55 0.18 320)",
-          "tint": "oklch(0.93 0.045 320)",
-          "mid": "oklch(0.85 0.085 320)",
-          "shade": "oklch(0.76 0.12 320)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.050 335.0)",
+          "oklch(0.264 0.087 335.0)",
+          "oklch(0.379 0.125 335.0)",
+          "oklch(0.493 0.140 335.0)",
+          "oklch(0.607 0.140 335.0)",
+          "oklch(0.721 0.125 335.0)",
+          "oklch(0.836 0.087 335.0)",
+          "oklch(0.950 0.050 335.0)"
+        ]
       },
       "proto-tint": {
         "role": "secondary",
-        "displayName": "Protocol Violet, tint",
-        "canonical": "oklch(0.93 0.045 320)",
+        "displayName": "Protocol top face",
+        "canonical": "oklch(0.34 0.07 335)",
         "tonalRamp": [
-          "oklch(0.150 0.075 320.0)",
-          "oklch(0.264 0.105 320.0)",
-          "oklch(0.379 0.135 320.0)",
-          "oklch(0.493 0.165 320.0)",
-          "oklch(0.607 0.165 320.0)",
-          "oklch(0.721 0.135 320.0)",
-          "oklch(0.836 0.105 320.0)",
-          "oklch(0.950 0.075 320.0)"
-        ],
-        "darkScheme": "oklch(0.34 0.075 320)",
-        "familyScale": {
-          "base": "oklch(0.55 0.18 320)",
-          "tint": "oklch(0.93 0.045 320)",
-          "mid": "oklch(0.85 0.085 320)",
-          "shade": "oklch(0.76 0.12 320)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.025 335.0)",
+          "oklch(0.264 0.044 335.0)",
+          "oklch(0.379 0.063 335.0)",
+          "oklch(0.493 0.070 335.0)",
+          "oklch(0.607 0.070 335.0)",
+          "oklch(0.721 0.063 335.0)",
+          "oklch(0.836 0.044 335.0)",
+          "oklch(0.950 0.025 335.0)"
+        ]
       },
       "proto-mid": {
         "role": "secondary",
-        "displayName": "Protocol Violet, mid",
-        "canonical": "oklch(0.85 0.085 320)",
+        "displayName": "Protocol right face",
+        "canonical": "oklch(0.42 0.09 335)",
         "tonalRamp": [
-          "oklch(0.150 0.075 320.0)",
-          "oklch(0.264 0.105 320.0)",
-          "oklch(0.379 0.135 320.0)",
-          "oklch(0.493 0.165 320.0)",
-          "oklch(0.607 0.165 320.0)",
-          "oklch(0.721 0.135 320.0)",
-          "oklch(0.836 0.105 320.0)",
-          "oklch(0.950 0.075 320.0)"
-        ],
-        "darkScheme": "oklch(0.42 0.10 320)",
-        "familyScale": {
-          "base": "oklch(0.55 0.18 320)",
-          "tint": "oklch(0.93 0.045 320)",
-          "mid": "oklch(0.85 0.085 320)",
-          "shade": "oklch(0.76 0.12 320)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.032 335.0)",
+          "oklch(0.264 0.056 335.0)",
+          "oklch(0.379 0.081 335.0)",
+          "oklch(0.493 0.090 335.0)",
+          "oklch(0.607 0.090 335.0)",
+          "oklch(0.721 0.081 335.0)",
+          "oklch(0.836 0.056 335.0)",
+          "oklch(0.950 0.032 335.0)"
+        ]
       },
       "proto-shade": {
         "role": "secondary",
-        "displayName": "Protocol Violet, shade",
-        "canonical": "oklch(0.76 0.12 320)",
+        "displayName": "Protocol left face",
+        "canonical": "oklch(0.48 0.11 335)",
         "tonalRamp": [
-          "oklch(0.150 0.075 320.0)",
-          "oklch(0.264 0.105 320.0)",
-          "oklch(0.379 0.135 320.0)",
-          "oklch(0.493 0.165 320.0)",
-          "oklch(0.607 0.165 320.0)",
-          "oklch(0.721 0.135 320.0)",
-          "oklch(0.836 0.105 320.0)",
-          "oklch(0.950 0.075 320.0)"
-        ],
-        "darkScheme": "oklch(0.48 0.12 320)",
-        "familyScale": {
-          "base": "oklch(0.55 0.18 320)",
-          "tint": "oklch(0.93 0.045 320)",
-          "mid": "oklch(0.85 0.085 320)",
-          "shade": "oklch(0.76 0.12 320)",
-          "on": "#ffffff"
-        }
-      },
-      "proto-on": {
-        "role": "secondary",
-        "displayName": "Protocol Violet, on",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(0.150 0.000 89.9)",
-          "oklch(0.264 0.000 89.9)",
-          "oklch(0.379 0.000 89.9)",
-          "oklch(0.493 0.000 89.9)",
-          "oklch(0.607 0.000 89.9)",
-          "oklch(0.721 0.000 89.9)",
-          "oklch(0.836 0.000 89.9)",
-          "oklch(0.950 0.000 89.9)"
-        ],
-        "darkScheme": "#16171a",
-        "familyScale": {
-          "base": "oklch(0.55 0.18 320)",
-          "tint": "oklch(0.93 0.045 320)",
-          "mid": "oklch(0.85 0.085 320)",
-          "shade": "oklch(0.76 0.12 320)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.039 335.0)",
+          "oklch(0.264 0.069 335.0)",
+          "oklch(0.379 0.098 335.0)",
+          "oklch(0.493 0.110 335.0)",
+          "oklch(0.607 0.110 335.0)",
+          "oklch(0.721 0.098 335.0)",
+          "oklch(0.836 0.069 335.0)",
+          "oklch(0.950 0.039 335.0)"
+        ]
       },
       "run": {
         "role": "secondary",
-        "displayName": "Runtime Amber",
-        "canonical": "oklch(0.80 0.15 80)",
+        "displayName": "Runtime hue",
+        "canonical": "oklch(0.82 0.13 80)",
         "tonalRamp": [
-          "oklch(0.150 0.063 80.0)",
-          "oklch(0.264 0.088 80.0)",
-          "oklch(0.379 0.113 80.0)",
-          "oklch(0.493 0.138 80.0)",
-          "oklch(0.607 0.138 80.0)",
-          "oklch(0.721 0.113 80.0)",
-          "oklch(0.836 0.088 80.0)",
-          "oklch(0.950 0.063 80.0)"
-        ],
-        "darkScheme": "oklch(0.82 0.14 80)",
-        "familyScale": {
-          "base": "oklch(0.80 0.15 80)",
-          "tint": "oklch(0.96 0.05 88)",
-          "mid": "oklch(0.90 0.10 84)",
-          "shade": "oklch(0.83 0.13 80)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.046 80.0)",
+          "oklch(0.264 0.081 80.0)",
+          "oklch(0.379 0.116 80.0)",
+          "oklch(0.493 0.130 80.0)",
+          "oklch(0.607 0.130 80.0)",
+          "oklch(0.721 0.116 80.0)",
+          "oklch(0.836 0.081 80.0)",
+          "oklch(0.950 0.046 80.0)"
+        ]
       },
       "run-tint": {
         "role": "secondary",
-        "displayName": "Runtime Amber, tint",
-        "canonical": "oklch(0.96 0.05 88)",
+        "displayName": "Runtime top face",
+        "canonical": "oklch(0.36 0.06 80)",
         "tonalRamp": [
-          "oklch(0.150 0.063 80.0)",
-          "oklch(0.264 0.088 80.0)",
-          "oklch(0.379 0.113 80.0)",
-          "oklch(0.493 0.138 80.0)",
-          "oklch(0.607 0.138 80.0)",
-          "oklch(0.721 0.113 80.0)",
-          "oklch(0.836 0.088 80.0)",
-          "oklch(0.950 0.063 80.0)"
-        ],
-        "darkScheme": "oklch(0.38 0.07 80)",
-        "familyScale": {
-          "base": "oklch(0.80 0.15 80)",
-          "tint": "oklch(0.96 0.05 88)",
-          "mid": "oklch(0.90 0.10 84)",
-          "shade": "oklch(0.83 0.13 80)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.021 80.0)",
+          "oklch(0.264 0.037 80.0)",
+          "oklch(0.379 0.054 80.0)",
+          "oklch(0.493 0.060 80.0)",
+          "oklch(0.607 0.060 80.0)",
+          "oklch(0.721 0.054 80.0)",
+          "oklch(0.836 0.037 80.0)",
+          "oklch(0.950 0.021 80.0)"
+        ]
       },
       "run-mid": {
         "role": "secondary",
-        "displayName": "Runtime Amber, mid",
-        "canonical": "oklch(0.90 0.10 84)",
+        "displayName": "Runtime right face",
+        "canonical": "oklch(0.45 0.08 80)",
         "tonalRamp": [
-          "oklch(0.150 0.063 80.0)",
-          "oklch(0.264 0.088 80.0)",
-          "oklch(0.379 0.113 80.0)",
-          "oklch(0.493 0.138 80.0)",
-          "oklch(0.607 0.138 80.0)",
-          "oklch(0.721 0.113 80.0)",
-          "oklch(0.836 0.088 80.0)",
-          "oklch(0.950 0.063 80.0)"
-        ],
-        "darkScheme": "oklch(0.47 0.09 80)",
-        "familyScale": {
-          "base": "oklch(0.80 0.15 80)",
-          "tint": "oklch(0.96 0.05 88)",
-          "mid": "oklch(0.90 0.10 84)",
-          "shade": "oklch(0.83 0.13 80)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.028 80.0)",
+          "oklch(0.264 0.050 80.0)",
+          "oklch(0.379 0.072 80.0)",
+          "oklch(0.493 0.080 80.0)",
+          "oklch(0.607 0.080 80.0)",
+          "oklch(0.721 0.072 80.0)",
+          "oklch(0.836 0.050 80.0)",
+          "oklch(0.950 0.028 80.0)"
+        ]
       },
       "run-shade": {
         "role": "secondary",
-        "displayName": "Runtime Amber, shade",
-        "canonical": "oklch(0.83 0.13 80)",
+        "displayName": "Runtime left face",
+        "canonical": "oklch(0.52 0.1 80)",
         "tonalRamp": [
-          "oklch(0.150 0.063 80.0)",
-          "oklch(0.264 0.088 80.0)",
-          "oklch(0.379 0.113 80.0)",
-          "oklch(0.493 0.138 80.0)",
-          "oklch(0.607 0.138 80.0)",
-          "oklch(0.721 0.113 80.0)",
-          "oklch(0.836 0.088 80.0)",
-          "oklch(0.950 0.063 80.0)"
-        ],
-        "darkScheme": "oklch(0.54 0.11 80)",
-        "familyScale": {
-          "base": "oklch(0.80 0.15 80)",
-          "tint": "oklch(0.96 0.05 88)",
-          "mid": "oklch(0.90 0.10 84)",
-          "shade": "oklch(0.83 0.13 80)",
-          "on": "#1a1b1e"
-        }
-      },
-      "run-on": {
-        "role": "secondary",
-        "displayName": "Runtime Amber, on",
-        "canonical": "#1a1b1e",
-        "tonalRamp": [
-          "oklch(0.150 0.003 271.1)",
-          "oklch(0.264 0.004 271.1)",
-          "oklch(0.379 0.005 271.1)",
-          "oklch(0.493 0.006 271.1)",
-          "oklch(0.607 0.006 271.1)",
-          "oklch(0.721 0.005 271.1)",
-          "oklch(0.836 0.004 271.1)",
-          "oklch(0.950 0.003 271.1)"
-        ],
-        "darkScheme": "#16171a",
-        "familyScale": {
-          "base": "oklch(0.80 0.15 80)",
-          "tint": "oklch(0.96 0.05 88)",
-          "mid": "oklch(0.90 0.10 84)",
-          "shade": "oklch(0.83 0.13 80)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.035 80.0)",
+          "oklch(0.264 0.062 80.0)",
+          "oklch(0.379 0.089 80.0)",
+          "oklch(0.493 0.100 80.0)",
+          "oklch(0.607 0.100 80.0)",
+          "oklch(0.721 0.089 80.0)",
+          "oklch(0.836 0.062 80.0)",
+          "oklch(0.950 0.035 80.0)"
+        ]
       },
       "net": {
         "role": "secondary",
-        "displayName": "Network Teal",
-        "canonical": "oklch(0.66 0.11 195)",
+        "displayName": "Network and storage hue",
+        "canonical": "oklch(0.78 0.1 195)",
         "tonalRamp": [
-          "oklch(0.150 0.046 195.0)",
-          "oklch(0.264 0.064 195.0)",
-          "oklch(0.379 0.083 195.0)",
-          "oklch(0.493 0.101 195.0)",
-          "oklch(0.607 0.101 195.0)",
-          "oklch(0.721 0.083 195.0)",
-          "oklch(0.836 0.064 195.0)",
-          "oklch(0.950 0.046 195.0)"
-        ],
-        "darkScheme": "oklch(0.78 0.10 195)",
-        "familyScale": {
-          "base": "oklch(0.66 0.11 195)",
-          "tint": "oklch(0.94 0.035 195)",
-          "mid": "oklch(0.87 0.065 195)",
-          "shade": "oklch(0.78 0.09 195)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.035 195.0)",
+          "oklch(0.264 0.062 195.0)",
+          "oklch(0.379 0.089 195.0)",
+          "oklch(0.493 0.100 195.0)",
+          "oklch(0.607 0.100 195.0)",
+          "oklch(0.721 0.089 195.0)",
+          "oklch(0.836 0.062 195.0)",
+          "oklch(0.950 0.035 195.0)"
+        ]
       },
       "net-tint": {
         "role": "secondary",
-        "displayName": "Network Teal, tint",
-        "canonical": "oklch(0.94 0.035 195)",
+        "displayName": "Network and storage top face",
+        "canonical": "oklch(0.34 0.05 195)",
         "tonalRamp": [
-          "oklch(0.150 0.046 195.0)",
-          "oklch(0.264 0.064 195.0)",
-          "oklch(0.379 0.083 195.0)",
-          "oklch(0.493 0.101 195.0)",
-          "oklch(0.607 0.101 195.0)",
-          "oklch(0.721 0.083 195.0)",
-          "oklch(0.836 0.064 195.0)",
-          "oklch(0.950 0.046 195.0)"
-        ],
-        "darkScheme": "oklch(0.34 0.05 195)",
-        "familyScale": {
-          "base": "oklch(0.66 0.11 195)",
-          "tint": "oklch(0.94 0.035 195)",
-          "mid": "oklch(0.87 0.065 195)",
-          "shade": "oklch(0.78 0.09 195)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.018 195.0)",
+          "oklch(0.264 0.031 195.0)",
+          "oklch(0.379 0.045 195.0)",
+          "oklch(0.493 0.050 195.0)",
+          "oklch(0.607 0.050 195.0)",
+          "oklch(0.721 0.045 195.0)",
+          "oklch(0.836 0.031 195.0)",
+          "oklch(0.950 0.018 195.0)"
+        ]
       },
       "net-mid": {
         "role": "secondary",
-        "displayName": "Network Teal, mid",
-        "canonical": "oklch(0.87 0.065 195)",
+        "displayName": "Network and storage right face",
+        "canonical": "oklch(0.42 0.07 195)",
         "tonalRamp": [
-          "oklch(0.150 0.046 195.0)",
-          "oklch(0.264 0.064 195.0)",
-          "oklch(0.379 0.083 195.0)",
-          "oklch(0.493 0.101 195.0)",
-          "oklch(0.607 0.101 195.0)",
-          "oklch(0.721 0.083 195.0)",
-          "oklch(0.836 0.064 195.0)",
-          "oklch(0.950 0.046 195.0)"
-        ],
-        "darkScheme": "oklch(0.42 0.07 195)",
-        "familyScale": {
-          "base": "oklch(0.66 0.11 195)",
-          "tint": "oklch(0.94 0.035 195)",
-          "mid": "oklch(0.87 0.065 195)",
-          "shade": "oklch(0.78 0.09 195)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.025 195.0)",
+          "oklch(0.264 0.044 195.0)",
+          "oklch(0.379 0.063 195.0)",
+          "oklch(0.493 0.070 195.0)",
+          "oklch(0.607 0.070 195.0)",
+          "oklch(0.721 0.063 195.0)",
+          "oklch(0.836 0.044 195.0)",
+          "oklch(0.950 0.025 195.0)"
+        ]
       },
       "net-shade": {
         "role": "secondary",
-        "displayName": "Network Teal, shade",
-        "canonical": "oklch(0.78 0.09 195)",
+        "displayName": "Network and storage left face",
+        "canonical": "oklch(0.49 0.08 195)",
         "tonalRamp": [
-          "oklch(0.150 0.046 195.0)",
-          "oklch(0.264 0.064 195.0)",
-          "oklch(0.379 0.083 195.0)",
-          "oklch(0.493 0.101 195.0)",
-          "oklch(0.607 0.101 195.0)",
-          "oklch(0.721 0.083 195.0)",
-          "oklch(0.836 0.064 195.0)",
-          "oklch(0.950 0.046 195.0)"
-        ],
-        "darkScheme": "oklch(0.49 0.08 195)",
-        "familyScale": {
-          "base": "oklch(0.66 0.11 195)",
-          "tint": "oklch(0.94 0.035 195)",
-          "mid": "oklch(0.87 0.065 195)",
-          "shade": "oklch(0.78 0.09 195)",
-          "on": "#1a1b1e"
-        }
-      },
-      "net-on": {
-        "role": "secondary",
-        "displayName": "Network Teal, on",
-        "canonical": "#1a1b1e",
-        "tonalRamp": [
-          "oklch(0.150 0.003 271.1)",
-          "oklch(0.264 0.004 271.1)",
-          "oklch(0.379 0.005 271.1)",
-          "oklch(0.493 0.006 271.1)",
-          "oklch(0.607 0.006 271.1)",
-          "oklch(0.721 0.005 271.1)",
-          "oklch(0.836 0.004 271.1)",
-          "oklch(0.950 0.003 271.1)"
-        ],
-        "darkScheme": "#16171a",
-        "familyScale": {
-          "base": "oklch(0.66 0.11 195)",
-          "tint": "oklch(0.94 0.035 195)",
-          "mid": "oklch(0.87 0.065 195)",
-          "shade": "oklch(0.78 0.09 195)",
-          "on": "#1a1b1e"
-        }
+          "oklch(0.150 0.028 195.0)",
+          "oklch(0.264 0.050 195.0)",
+          "oklch(0.379 0.072 195.0)",
+          "oklch(0.493 0.080 195.0)",
+          "oklch(0.607 0.080 195.0)",
+          "oklch(0.721 0.072 195.0)",
+          "oklch(0.836 0.050 195.0)",
+          "oklch(0.950 0.028 195.0)"
+        ]
       },
       "doc": {
-        "role": "primary",
-        "displayName": "Document Blue",
-        "canonical": "oklch(0.50 0.15 255)",
+        "role": "secondary",
+        "displayName": "Document hue",
+        "canonical": "oklch(0.76 0.1 290)",
         "tonalRamp": [
-          "oklch(0.150 0.063 255.0)",
-          "oklch(0.264 0.088 255.0)",
-          "oklch(0.379 0.113 255.0)",
-          "oklch(0.493 0.138 255.0)",
-          "oklch(0.607 0.138 255.0)",
-          "oklch(0.721 0.113 255.0)",
-          "oklch(0.836 0.088 255.0)",
-          "oklch(0.950 0.063 255.0)"
-        ],
-        "darkScheme": "oklch(0.74 0.12 255)",
-        "familyScale": {
-          "base": "oklch(0.50 0.15 255)",
-          "tint": "oklch(0.93 0.035 255)",
-          "mid": "oklch(0.85 0.07 255)",
-          "shade": "oklch(0.75 0.10 255)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.035 290.0)",
+          "oklch(0.264 0.062 290.0)",
+          "oklch(0.379 0.089 290.0)",
+          "oklch(0.493 0.100 290.0)",
+          "oklch(0.607 0.100 290.0)",
+          "oklch(0.721 0.089 290.0)",
+          "oklch(0.836 0.062 290.0)",
+          "oklch(0.950 0.035 290.0)"
+        ]
       },
       "doc-tint": {
         "role": "secondary",
-        "displayName": "Document Blue, tint",
-        "canonical": "oklch(0.93 0.035 255)",
+        "displayName": "Document top face",
+        "canonical": "oklch(0.34 0.06 290)",
         "tonalRamp": [
-          "oklch(0.150 0.063 255.0)",
-          "oklch(0.264 0.088 255.0)",
-          "oklch(0.379 0.113 255.0)",
-          "oklch(0.493 0.138 255.0)",
-          "oklch(0.607 0.138 255.0)",
-          "oklch(0.721 0.113 255.0)",
-          "oklch(0.836 0.088 255.0)",
-          "oklch(0.950 0.063 255.0)"
-        ],
-        "darkScheme": "oklch(0.33 0.06 255)",
-        "familyScale": {
-          "base": "oklch(0.50 0.15 255)",
-          "tint": "oklch(0.93 0.035 255)",
-          "mid": "oklch(0.85 0.07 255)",
-          "shade": "oklch(0.75 0.10 255)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.021 290.0)",
+          "oklch(0.264 0.037 290.0)",
+          "oklch(0.379 0.054 290.0)",
+          "oklch(0.493 0.060 290.0)",
+          "oklch(0.607 0.060 290.0)",
+          "oklch(0.721 0.054 290.0)",
+          "oklch(0.836 0.037 290.0)",
+          "oklch(0.950 0.021 290.0)"
+        ]
       },
       "doc-mid": {
         "role": "secondary",
-        "displayName": "Document Blue, mid",
-        "canonical": "oklch(0.85 0.07 255)",
+        "displayName": "Document right face",
+        "canonical": "oklch(0.42 0.08 290)",
         "tonalRamp": [
-          "oklch(0.150 0.063 255.0)",
-          "oklch(0.264 0.088 255.0)",
-          "oklch(0.379 0.113 255.0)",
-          "oklch(0.493 0.138 255.0)",
-          "oklch(0.607 0.138 255.0)",
-          "oklch(0.721 0.113 255.0)",
-          "oklch(0.836 0.088 255.0)",
-          "oklch(0.950 0.063 255.0)"
-        ],
-        "darkScheme": "oklch(0.41 0.09 255)",
-        "familyScale": {
-          "base": "oklch(0.50 0.15 255)",
-          "tint": "oklch(0.93 0.035 255)",
-          "mid": "oklch(0.85 0.07 255)",
-          "shade": "oklch(0.75 0.10 255)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.028 290.0)",
+          "oklch(0.264 0.050 290.0)",
+          "oklch(0.379 0.072 290.0)",
+          "oklch(0.493 0.080 290.0)",
+          "oklch(0.607 0.080 290.0)",
+          "oklch(0.721 0.072 290.0)",
+          "oklch(0.836 0.050 290.0)",
+          "oklch(0.950 0.028 290.0)"
+        ]
       },
       "doc-shade": {
         "role": "secondary",
-        "displayName": "Document Blue, shade",
-        "canonical": "oklch(0.75 0.10 255)",
+        "displayName": "Document left face",
+        "canonical": "oklch(0.48 0.1 290)",
         "tonalRamp": [
-          "oklch(0.150 0.063 255.0)",
-          "oklch(0.264 0.088 255.0)",
-          "oklch(0.379 0.113 255.0)",
-          "oklch(0.493 0.138 255.0)",
-          "oklch(0.607 0.138 255.0)",
-          "oklch(0.721 0.113 255.0)",
-          "oklch(0.836 0.088 255.0)",
-          "oklch(0.950 0.063 255.0)"
-        ],
-        "darkScheme": "oklch(0.47 0.11 255)",
-        "familyScale": {
-          "base": "oklch(0.50 0.15 255)",
-          "tint": "oklch(0.93 0.035 255)",
-          "mid": "oklch(0.85 0.07 255)",
-          "shade": "oklch(0.75 0.10 255)",
-          "on": "#ffffff"
-        }
-      },
-      "doc-on": {
-        "role": "secondary",
-        "displayName": "Document Blue, on",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(0.150 0.000 89.9)",
-          "oklch(0.264 0.000 89.9)",
-          "oklch(0.379 0.000 89.9)",
-          "oklch(0.493 0.000 89.9)",
-          "oklch(0.607 0.000 89.9)",
-          "oklch(0.721 0.000 89.9)",
-          "oklch(0.836 0.000 89.9)",
-          "oklch(0.950 0.000 89.9)"
-        ],
-        "darkScheme": "#16171a",
-        "familyScale": {
-          "base": "oklch(0.50 0.15 255)",
-          "tint": "oklch(0.93 0.035 255)",
-          "mid": "oklch(0.85 0.07 255)",
-          "shade": "oklch(0.75 0.10 255)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.035 290.0)",
+          "oklch(0.264 0.062 290.0)",
+          "oklch(0.379 0.089 290.0)",
+          "oklch(0.493 0.100 290.0)",
+          "oklch(0.607 0.100 290.0)",
+          "oklch(0.721 0.089 290.0)",
+          "oklch(0.836 0.062 290.0)",
+          "oklch(0.950 0.035 290.0)"
+        ]
       },
       "eng": {
         "role": "secondary",
-        "displayName": "Engine Slate",
-        "canonical": "oklch(0.34 0.035 262)",
+        "displayName": "Engine hue",
+        "canonical": "oklch(0.8 0.02 262)",
         "tonalRamp": [
-          "oklch(0.150 0.015 262.0)",
-          "oklch(0.264 0.020 262.0)",
-          "oklch(0.379 0.026 262.0)",
-          "oklch(0.493 0.032 262.0)",
-          "oklch(0.607 0.032 262.0)",
-          "oklch(0.721 0.026 262.0)",
-          "oklch(0.836 0.020 262.0)",
-          "oklch(0.950 0.015 262.0)"
-        ],
-        "darkScheme": "oklch(0.80 0.02 262)",
-        "familyScale": {
-          "base": "oklch(0.34 0.035 262)",
-          "tint": "oklch(0.46 0.04 262)",
-          "mid": "oklch(0.37 0.035 262)",
-          "shade": "oklch(0.31 0.03 262)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.007 262.0)",
+          "oklch(0.264 0.012 262.0)",
+          "oklch(0.379 0.018 262.0)",
+          "oklch(0.493 0.020 262.0)",
+          "oklch(0.607 0.020 262.0)",
+          "oklch(0.721 0.018 262.0)",
+          "oklch(0.836 0.012 262.0)",
+          "oklch(0.950 0.007 262.0)"
+        ]
       },
       "eng-tint": {
         "role": "secondary",
-        "displayName": "Engine Slate, tint",
-        "canonical": "oklch(0.46 0.04 262)",
+        "displayName": "Engine top face",
+        "canonical": "oklch(0.34 0.012 262)",
         "tonalRamp": [
-          "oklch(0.150 0.015 262.0)",
-          "oklch(0.264 0.020 262.0)",
-          "oklch(0.379 0.026 262.0)",
-          "oklch(0.493 0.032 262.0)",
-          "oklch(0.607 0.032 262.0)",
-          "oklch(0.721 0.026 262.0)",
-          "oklch(0.836 0.020 262.0)",
-          "oklch(0.950 0.015 262.0)"
-        ],
-        "darkScheme": "oklch(0.62 0.025 262)",
-        "familyScale": {
-          "base": "oklch(0.34 0.035 262)",
-          "tint": "oklch(0.46 0.04 262)",
-          "mid": "oklch(0.37 0.035 262)",
-          "shade": "oklch(0.31 0.03 262)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.004 262.0)",
+          "oklch(0.264 0.007 262.0)",
+          "oklch(0.379 0.011 262.0)",
+          "oklch(0.493 0.012 262.0)",
+          "oklch(0.607 0.012 262.0)",
+          "oklch(0.721 0.011 262.0)",
+          "oklch(0.836 0.007 262.0)",
+          "oklch(0.950 0.004 262.0)"
+        ]
       },
       "eng-mid": {
         "role": "secondary",
-        "displayName": "Engine Slate, mid",
-        "canonical": "oklch(0.37 0.035 262)",
+        "displayName": "Engine right face",
+        "canonical": "oklch(0.42 0.016 262)",
         "tonalRamp": [
-          "oklch(0.150 0.015 262.0)",
-          "oklch(0.264 0.020 262.0)",
-          "oklch(0.379 0.026 262.0)",
-          "oklch(0.493 0.032 262.0)",
-          "oklch(0.607 0.032 262.0)",
-          "oklch(0.721 0.026 262.0)",
-          "oklch(0.836 0.020 262.0)",
-          "oklch(0.950 0.015 262.0)"
-        ],
-        "darkScheme": "oklch(0.52 0.025 262)",
-        "familyScale": {
-          "base": "oklch(0.34 0.035 262)",
-          "tint": "oklch(0.46 0.04 262)",
-          "mid": "oklch(0.37 0.035 262)",
-          "shade": "oklch(0.31 0.03 262)",
-          "on": "#ffffff"
-        }
+          "oklch(0.150 0.006 262.0)",
+          "oklch(0.264 0.010 262.0)",
+          "oklch(0.379 0.014 262.0)",
+          "oklch(0.493 0.016 262.0)",
+          "oklch(0.607 0.016 262.0)",
+          "oklch(0.721 0.014 262.0)",
+          "oklch(0.836 0.010 262.0)",
+          "oklch(0.950 0.006 262.0)"
+        ]
       },
       "eng-shade": {
         "role": "secondary",
-        "displayName": "Engine Slate, shade",
-        "canonical": "oklch(0.31 0.03 262)",
+        "displayName": "Engine left face",
+        "canonical": "oklch(0.48 0.02 262)",
         "tonalRamp": [
-          "oklch(0.150 0.015 262.0)",
-          "oklch(0.264 0.020 262.0)",
-          "oklch(0.379 0.026 262.0)",
-          "oklch(0.493 0.032 262.0)",
-          "oklch(0.607 0.032 262.0)",
-          "oklch(0.721 0.026 262.0)",
-          "oklch(0.836 0.020 262.0)",
-          "oklch(0.950 0.015 262.0)"
-        ],
-        "darkScheme": "oklch(0.46 0.02 262)",
-        "familyScale": {
-          "base": "oklch(0.34 0.035 262)",
-          "tint": "oklch(0.46 0.04 262)",
-          "mid": "oklch(0.37 0.035 262)",
-          "shade": "oklch(0.31 0.03 262)",
-          "on": "#ffffff"
-        }
-      },
-      "eng-on": {
-        "role": "secondary",
-        "displayName": "Engine Slate, on",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(0.150 0.000 89.9)",
-          "oklch(0.264 0.000 89.9)",
-          "oklch(0.379 0.000 89.9)",
-          "oklch(0.493 0.000 89.9)",
-          "oklch(0.607 0.000 89.9)",
-          "oklch(0.721 0.000 89.9)",
-          "oklch(0.836 0.000 89.9)",
-          "oklch(0.950 0.000 89.9)"
-        ],
-        "darkScheme": "#16171a",
-        "familyScale": {
-          "base": "oklch(0.34 0.035 262)",
-          "tint": "oklch(0.46 0.04 262)",
-          "mid": "oklch(0.37 0.035 262)",
-          "shade": "oklch(0.31 0.03 262)",
-          "on": "#ffffff"
-        }
-      },
-      "title": {
-        "role": "tertiary",
-        "displayName": "Title Ink",
-        "canonical": "#1a1b1e",
-        "tonalRamp": [
-          "oklch(0.150 0.003 271.1)",
-          "oklch(0.264 0.004 271.1)",
-          "oklch(0.379 0.005 271.1)",
-          "oklch(0.493 0.006 271.1)",
-          "oklch(0.607 0.006 271.1)",
-          "oklch(0.721 0.005 271.1)",
-          "oklch(0.836 0.004 271.1)",
-          "oklch(0.950 0.003 271.1)"
-        ],
-        "darkScheme": "#0e0f11"
-      },
-      "on-title": {
-        "role": "tertiary",
-        "displayName": "Ink on Title Block",
-        "canonical": "#eef0f3",
-        "tonalRamp": [
-          "oklch(0.150 0.005 258.3)",
-          "oklch(0.264 0.005 258.3)",
-          "oklch(0.379 0.005 258.3)",
-          "oklch(0.493 0.005 258.3)",
-          "oklch(0.607 0.005 258.3)",
-          "oklch(0.721 0.005 258.3)",
-          "oklch(0.836 0.005 258.3)",
-          "oklch(0.950 0.005 258.3)"
-        ],
-        "darkScheme": "#e8e6e0"
-      },
-      "on-title-2": {
-        "role": "tertiary",
-        "displayName": "Secondary Ink on Title Block",
-        "canonical": "#a9aeb5",
-        "tonalRamp": [
-          "oklch(0.150 0.005 256.7)",
-          "oklch(0.264 0.007 256.7)",
-          "oklch(0.379 0.009 256.7)",
-          "oklch(0.493 0.011 256.7)",
-          "oklch(0.607 0.011 256.7)",
-          "oklch(0.721 0.009 256.7)",
-          "oklch(0.836 0.007 256.7)",
-          "oklch(0.950 0.005 256.7)"
-        ],
-        "darkScheme": "#a8aab0"
+          "oklch(0.150 0.007 262.0)",
+          "oklch(0.264 0.012 262.0)",
+          "oklch(0.379 0.018 262.0)",
+          "oklch(0.493 0.020 262.0)",
+          "oklch(0.607 0.020 262.0)",
+          "oklch(0.721 0.018 262.0)",
+          "oklch(0.836 0.012 262.0)",
+          "oklch(0.950 0.007 262.0)"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home headline only (Get started sheet title uses the same voice to 4.4rem); 2.45rem on phones."
+        "purpose": "The hero h1 only."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Get started step headings (to 2.15rem)."
+      "h2": {
+        "displayName": "Section head",
+        "purpose": "Section heads, the closing head, the Get started and 404 h1."
+      },
+      "h3": {
+        "displayName": "Panel title",
+        "purpose": "Panel titles, Built in public, the latest episode."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Measurement figures in the schedule; denominator at 400 in ink-2."
+        "purpose": "Proof figures; the largest numbers on the page after the hero."
+      },
+      "figure-sm": {
+        "displayName": "Figure small",
+        "purpose": "Paired figures inside a cell."
+      },
+      "tab": {
+        "displayName": "Tab label",
+        "purpose": "The four path labels."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Part names and bill-of-materials subheads."
+        "purpose": "Cell and parts-grid heads."
       },
       "brand": {
         "displayName": "Wordmark",
-        "purpose": "CRANE beside the mark in the masthead and title block."
+        "purpose": "CRANE in the header and footer."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "Hero lede, 40ch."
+        "purpose": "The hero sentence naming Crane."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All prose, captions and the colophon, 64ch measure."
+        "purpose": "Prose in Source Serif 4."
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Navigation, tabs, more-links and tabular cells."
+        "purpose": "Nav, buttons, box heads, links on their own line."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes, captions, tables, status lines."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase drawing lettering: column heads, figure captions, sheet number, detail tag, title-block fields; zone letters 700 at 0.78rem, column-strip numerals 650 at 0.72rem."
-      },
-      "callout": {
-        "displayName": "Callout",
-        "purpose": "Uppercase plate names in Fig. 1 (19px in the 790-unit viewBox); sub-lines 18px, 450, width 92%; balloon numerals 18px, 700; Get started figures use 20px names, 19px sub-lines, paths in Source Code Pro 18px."
+        "purpose": "Column heads and in-component tags only; never a section kicker."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Commands and Zig source; ligatures off."
+        "purpose": "Code boxes, literals."
       },
-      "section": {
-        "displayName": "Section",
-        "purpose": "The larger section heads: Parts list, Detail A, measured, bill of materials, Not in 0.1, Get started; display voice at 2.2rem to 4.1rem."
-      },
-      "peak": {
-        "displayName": "Peak",
-        "purpose": "The WPT figure only, 3.2rem to 8.6rem, tabular lining numerals; denominator at 360 in ink-2."
+      "code-lg": {
+        "displayName": "Code large",
+        "purpose": "The hero install command."
       }
     },
     "colorSchemes": {
-      "dark": "prefers-color-scheme: dark (unless data-theme=light), or :root[data-theme=dark]; values in colorMeta.*.darkScheme."
+      "default": "dark",
+      "note": "The site ships one scheme, dark (color-scheme: dark). There is no light rendition; the earlier light Service Manual Sheet is retired."
     },
     "shadows": [
       {
-        "name": "nav-current-underline",
-        "value": "inset 0 -3px 0 var(--blue)",
-        "purpose": "Linework, not elevation: the current page's underline in the masthead."
-      },
-      {
-        "name": "balloon-active-ring",
-        "value": "0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink)",
-        "purpose": "Linework, not elevation: the double ring on an active part's balloon."
+        "name": "none",
+        "value": "none",
+        "purpose": "The system has no shadows. The selected tab uses a 1.5px inset ring (box-shadow: inset 0 0 0 1.5px var(--blue)), which is a border, not depth."
       }
     ],
     "motion": [
       {
-        "name": "ease-out",
+        "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one easing curve, for the settle, the drawing-in and every state change."
+        "purpose": "Mark settle (0.9s), plate lift (0.36s), arrow nudge (0.3s), cover zoom (0.6s)."
       },
       {
-        "name": "explode",
-        "value": "1300ms, delay 150ms, every plate together, from translateY(depth px) to 0",
-        "purpose": "The authored arrival: plates start stacked and separate on load. Off under reduced motion, under ?still and on phones."
+        "name": "settle",
+        "value": "0.9s",
+        "purpose": "The mark: top plate drops 9px, middle 4px onto the base, once."
       },
       {
-        "name": "callout-in",
-        "value": "opacity 0 to 1, 420ms, delay 1250ms + order x 55ms",
-        "purpose": "Callouts fade in once the plates have settled."
-      },
-      {
-        "name": "leader-draw",
-        "value": "stroke-dashoffset 1 to 0 (pathLength 1), 520ms, delay 1250ms + order x 55ms",
-        "purpose": "Leader lines draw in after the assembly."
-      },
-      {
-        "name": "glyph-draw",
-        "value": "stroke-dashoffset 1 to 0, 900ms, delay 1350ms + order x 70ms",
-        "purpose": "Each plate's own geometry is drawn in. Hidden on phones; the Pixels glyph is dotted and not animated."
-      },
-      {
-        "name": "detail-ref",
-        "value": "tag fade 500ms at 2000ms; leader draw 700ms at 2100ms",
-        "purpose": "The Detail A ring tag and leader arrive last."
-      },
-      {
-        "name": "scroll-draw",
-        "value": "1000ms leaders, wires and dimension lines (wires +150ms); WPT bar scaleX 1400ms; triggered once at 15% above the viewport foot",
-        "purpose": "Figures draw as they scroll in. Everything is already drawn without script or under reduced motion."
-      },
-      {
-        "name": "plate-lift",
-        "value": "translate 0 -14px, 360ms",
-        "purpose": "An active plate lifts along its axis."
+        "name": "tab-fade",
+        "value": "0.15s ease-out",
+        "purpose": "Panel crossfade on tab change."
       },
       {
         "name": "state",
-        "value": "180 to 200ms background-color, fill, stroke",
-        "purpose": "Row tints, balloon fills and plate strokes."
+        "value": "0.2s",
+        "purpose": "Colour, border and background changes on controls and cells."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition none",
+        "purpose": "prefers-reduced-motion: reduce turns every authored motion off; ?still stops the settle."
       }
     ],
     "breakpoints": [
       {
-        "name": "single-column",
-        "value": "max-width: 68rem"
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "xs-2",
+        "value": "480px"
       },
       {
         "name": "phone",
-        "value": "max-width: 44rem"
+        "value": "560px"
       },
       {
-        "name": "figure-unfloat",
-        "value": "max-width: 56rem (Get started figures stop floating)"
+        "name": "tab-list",
+        "value": "640px"
       },
       {
-        "name": "frame-wide",
-        "value": "max-width: 80rem (Get started figures narrow to 22rem)"
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "nav-menu",
+        "value": "860px"
+      },
+      {
+        "name": "wide",
+        "value": "960px"
+      },
+      {
+        "name": "grid-3",
+        "value": "1100px"
       }
     ],
     "linework": {
-      "ink": "1px to 1.5px",
-      "plate": "1.4px, 2.2px active",
-      "hatch": "45deg, 6px pitch, ink at 40%",
-      "absent-plate-dash": "7 5",
-      "absent-balloon-dash": "4 3",
-      "axis-dash": "14 4 2 4",
-      "frame": "1.5px ink side rails (1.75rem) and 1px ink strip rules",
-      "glyph": "1.15px ink at 72%, 1.7px in the subsystem hue when lifted",
-      "detail-ring": "dashed 7 5, 1.3px, with a 1px leader and a 1.5px tag",
-      "dimension": "1.1px ink dimension lines, 0.8px ink-2 extension lines, 1px ink end ticks",
-      "absent-figure-dash": "8 6"
+      "hairline": "1px rule (#34373c) between rows; 1px rule-strong (#4f535a) around controls and frames",
+      "drawing": "1.4px ink on plates; 1px leader lines; 0.7px hatching at 35% opacity",
+      "absence": "dashed 1.25px absent grey (#747a82)",
+      "corners": "0 radius everywhere; 50% only for balloons, key dots and status dots"
     },
     "mark": {
       "status": "approved",
@@ -1058,207 +709,190 @@
       ]
     },
     "provisional": {
-      "note": "The north star name 'The Service Manual Sheet' and the colour display names were proposed during the build and are not confirmed by the user."
+      "note": "The north star name \"The Dark Drawing Sheet\" and the colour display names were proposed during the build and are not confirmed by the user."
     },
     "workflow": {
-      "figures": "python3 tools/drawings.py regenerates fig1, fig3 (index.html) and fig21-fig23 (get-started/index.html) between <!--name:start--> and <!--name:end--> markers, and stamps ?v=<8-char sha1 of site.css+site.js> on both pages. Rerun after any CSS or JS change."
+      "facts": "python3 tools/facts.py rewrites the <!--fact:NAME--> regions (wpt, renderer, frameworks, perf, read, m01, m02) in index.html and get-started/index.html from the results site and the GitHub API, with their dates. Standard library only; --dry-run prints the diff; it never invents a value: on a missing source the region keeps what it had and the script exits 1. Run before every deploy and commit the result.",
+      "drawings": "python3 tools/drawings.py writes the exploded view and the small figures between <!--NAME:start--> and <!--NAME:end--> markers, then stamps ?v=<hash of site.css+site.js> on both. Rerun after any CSS or JS edit.",
+      "deploy": ".github/workflows/pages.yml publishes on push to main through an allow-list (index.html, get-started/, 404.html, assets/, favicon*, apple-touch-icon.png, icon-*.png, robots.txt, sitemap.xml) and fails if a page refers to a local file that did not publish. .impeccable/, PRODUCT.md, DESIGN.md, tools/ and README.md never ship.",
+      "urls": "Relative everywhere; only canonical, social-card, robots.txt and sitemap.xml addresses are absolute.",
+      "overview-video": "figure#overview carries data-youtube=\"\"; an 11-character id turns the placeholder slot into a play-in-place youtube-nocookie facade (assets/site.js)."
     }
   },
   "components": [
     {
-      "name": "Masthead Navigation",
+      "name": "Navigation",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "The title-block strip: wordmark cell, then nav cells ruled in hairlines; current page in link blue with a 3px inset underline.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M16 11 L29 17 L16 23 L3 17 Z\" fill=\"currentColor\" stroke=\"var(--paper, #f7f8f9)\" stroke-width=\"1.5\"/><path d=\"M16 2 L29 8 L16 14 L3 8 Z\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"3 2.2\"/></svg>CRANE</a><span class=\"ds-nav-sheet\">Sheet 1 of 2 · General arrangement</span><a href=\"#\" aria-current=\"page\">Get started</a><a href=\"#\">Evidence</a><a href=\"#\">GitHub</a></nav>",
-      "css": ".ds-nav { display: flex; height: 3.5rem; background: var(--paper, #f7f8f9); border-bottom: 1px solid var(--ink, #1a1b1e); font-family: var(--sans, Archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-nav a { display: flex; align-items: center; padding: 0 1.25rem; border-left: 1px solid var(--rule, #d3d7dc); color: var(--ink, #1a1b1e); text-decoration: none; font-size: 0.95rem; font-weight: 550; } .ds-nav a:hover { background: var(--paper-2, #eceef1); } .ds-nav a[aria-current='page'] { color: var(--blue, #0b57a8); box-shadow: inset 0 -3px 0 var(--blue, #0b57a8); } .ds-nav a:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: -3px; } .ds-nav .ds-nav-brand { gap: 0.6rem; border-left: 0; border-right: 1px solid var(--ink, #1a1b1e); font-weight: 800; font-stretch: 118%; font-size: 1.05rem; letter-spacing: 0.08em; } .ds-nav-brand svg { width: 1.6rem; height: 1.6rem; } .ds-nav-sheet { flex: 1; display: flex; align-items: center; padding: 0 1.25rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2, #55585e); }"
+      "description": "Sticky 60px header: wordmark left, ink-2 links, an outlined Get started.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">CRANE</a><span class=\"ds-links\"><a href=\"#\">Install</a><a href=\"#\">Results</a><a class=\"ds-cta\" href=\"#\">Get started</a></span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;min-height:60px;padding:0 16px;background:var(--paper,#16171a);border-bottom:1px solid var(--rule,#34373c);font-family:'Archivo',Arial,sans-serif;} .ds-brand{font-weight:800;font-stretch:118%;letter-spacing:.08em;color:var(--ink,#e8e6e0);text-decoration:none;margin-right:auto} .ds-links{display:flex;gap:2px} .ds-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;color:var(--ink-2,#a8aab0);text-decoration:none;font-size:.9375rem;font-weight:550} .ds-links a:hover{background:var(--raised,#1d1f23);color:var(--ink,#e8e6e0)} .ds-links a:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:3px} .ds-links .ds-cta{border:1px solid var(--rule-strong,#4f535a);color:var(--ink,#e8e6e0);margin-left:8px;font-weight:650}"
     },
     {
-      "name": "Command Block with Copy",
-      "kind": "custom",
-      "refersTo": "command-block",
-      "description": "A real command on the command ground with a hairline frame and a copy button in its own column that confirms in document blue.",
-      "html": "<figure class=\"ds-cmd\"><pre><code><span class=\"k\">const</span> browser = <span class=\"k\">await</span> chromium.connectOverCDP(\"http://127.0.0.1:9222\");</code></pre><button class=\"ds-copy\" type=\"button\">Copy</button></figure>",
-      "css": ".ds-cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; margin: 0; background: var(--code-bg, #eef0f3); border: 1px solid var(--rule, #d3d7dc); border-radius: 2px; } .ds-cmd pre { margin: 0; padding: 0.7rem 0.85rem; overflow-x: auto; font-family: var(--mono, 'Source Code Pro', ui-monospace, Menlo, monospace); font-size: 0.86rem; line-height: 1.55; color: var(--ink, #1a1b1e); font-feature-settings: 'liga' 0, 'calt' 0; } .ds-cmd .k { color: var(--blue-ink, #0a4a8f); } .ds-copy { margin: 0.4rem 0.4rem 0.4rem 0; appearance: none; border: 1px solid var(--rule-strong, #a6acb4); background: var(--paper, #f7f8f9); color: var(--ink, #1a1b1e); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25rem 0.45rem; border-radius: 2px; cursor: pointer; } .ds-copy:hover { border-color: var(--ink, #1a1b1e); } .ds-copy:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: 3px; } .ds-copy:active { color: var(--doc, oklch(0.50 0.15 255)); border-color: var(--doc, oklch(0.50 0.15 255)); }"
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled control: ink on paper, square, 44px.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Get started</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--ink,#e8e6e0);color:var(--paper,#16171a);border:1px solid var(--ink,#e8e6e0);border-radius:0;font:650 .9375rem/1.45 'Archivo',Arial,sans-serif;text-decoration:none} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink,#e8e6e0) 88%,white)} .ds-btn-primary:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:3px}"
     },
     {
-      "name": "Parts List Row",
-      "kind": "custom",
-      "refersTo": "balloon-part",
-      "description": "A numbered part keyed by its subsystem hue; hover lights the row in the subsystem tint and rings the balloon.",
-      "html": "<ol class=\"ds-parts\"><li class=\"ds-part\" style=\"--c: var(--proto, oklch(0.55 0.18 320)); --c-tint: var(--proto-tint, oklch(0.93 0.045 320)); --c-on: #fff\" tabindex=\"0\"><span class=\"ds-balloon\">2</span><h3>CDP and MCP</h3><p>The Chrome DevTools Protocol on 127.0.0.1:9222 and a Model Context Protocol server on :9223/mcp.</p></li><li class=\"ds-part ds-absent\" tabindex=\"0\"><span class=\"ds-balloon\">1</span><h3>Pixels: layout and paint</h3><p>Not in 0.1, by design.</p></li></ol>",
-      "css": ".ds-parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule, #d3d7dc); max-width: 36rem; } .ds-part { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 0.9rem; padding: 1rem 0.75rem 1.05rem 0; border-bottom: 1px solid var(--rule, #d3d7dc); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-part h3 { margin: 0.2rem 0 0; font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 1.1rem; font-weight: 700; line-height: 1.3; color: var(--ink, #1a1b1e); } .ds-part p { grid-column: 2; margin: 0.25rem 0 0; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 0.98rem; color: var(--ink, #1a1b1e); } .ds-balloon { grid-row: span 2; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); border: 1.5px solid var(--c); color: var(--c-on); font-family: var(--sans, Archivo, Arial, sans-serif); font-weight: 700; font-size: 0.95rem; font-variant-numeric: tabular-nums; } .ds-part:hover, .ds-part:focus-visible { background: var(--c-tint, var(--blue-wash, #e1e9f3)); outline: none; } .ds-part:hover .ds-balloon, .ds-part:focus-visible .ds-balloon { box-shadow: 0 0 0 2px var(--paper, #f7f8f9), 0 0 0 3.5px var(--ink, #1a1b1e); } .ds-absent .ds-balloon { background: transparent; border: 1.5px dashed var(--absent, #878c93); color: var(--ink-2, #55585e); }"
-    },
-    {
-      "name": "Exploded Plate",
-      "kind": "custom",
-      "refersTo": "balloon-part",
-      "description": "Signature: one axonometric plate with hatched left face, leader line and balloon; lifts 14px when active.",
-      "html": "<svg class=\"ds-plate-svg\" viewBox=\"0 0 600 200\"><defs><pattern id=\"ds-hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#1a1b1e\" stroke-width=\"0.7\" opacity=\"0.4\"/></pattern></defs><g class=\"ds-plate\" tabindex=\"0\"><path class=\"l\" d=\"M23 98 L228 150 L228 168 L23 116 Z\"/><path d=\"M23 98 L228 150 L228 168 L23 116 Z\" fill=\"url(#ds-hatch)\"/><path class=\"r\" d=\"M228 150 L433 98 L433 116 L228 168 Z\"/><path class=\"t\" d=\"M228 46 L433 98 L228 150 L23 98 Z\"/><path class=\"lead\" d=\"M433 98 H473\"/><circle cx=\"433\" cy=\"98\" r=\"2.6\" fill=\"#1a1b1e\"/><circle class=\"b\" cx=\"489\" cy=\"98\" r=\"15\"/><text class=\"n\" x=\"489\" y=\"98.5\">5</text><text class=\"nm\" x=\"515\" y=\"95\">NETWORKING</text></g></svg>",
-      "css": ".ds-plate-svg { width: 100%; max-width: 36rem; overflow: visible; } .ds-plate { cursor: pointer; transition: translate 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate path.t { fill: var(--net-tint, oklch(0.94 0.035 195)); } .ds-plate path.l { fill: var(--net-shade, oklch(0.78 0.09 195)); } .ds-plate path.r { fill: var(--net-mid, oklch(0.87 0.065 195)); } .ds-plate .t, .ds-plate .l, .ds-plate .r { stroke: var(--ink, #1a1b1e); stroke-width: 1.4; stroke-linejoin: round; } .ds-plate .lead { stroke: var(--ink, #1a1b1e); fill: none; } .ds-plate .b { fill: var(--net, oklch(0.66 0.11 195)); stroke: var(--net, oklch(0.66 0.11 195)); stroke-width: 1.4; } .ds-plate .n { font: 700 18px Archivo, Arial, sans-serif; fill: var(--net-on, #1a1b1e); text-anchor: middle; dominant-baseline: central; } .ds-plate .nm { font: 650 19px Archivo, Arial, sans-serif; font-stretch: 80%; letter-spacing: 0.05em; fill: var(--ink, #1a1b1e); } .ds-plate:hover, .ds-plate:focus-visible { translate: 0 -14px; outline: none; } .ds-plate:hover .t, .ds-plate:focus-visible .t { fill: var(--net-mid, oklch(0.87 0.065 195)); stroke-width: 2.2; } .ds-plate:focus-visible .b { stroke: var(--ink, #1a1b1e); stroke-width: 3.5; }"
-    },
-    {
-      "name": "Detail A Frame",
-      "kind": "card",
-      "refersTo": "detail-tag",
-      "description": "Detail view in ink: a paper-2 head band with a dashed round mark and label, spec step beside Crane's source on code ground, row by row.",
-      "html": "<div class=\"ds-detail\"><div class=\"ds-detail-tag\"><span class=\"ds-detail-name\"><span class=\"ds-detail-mark\">A</span>Detail A &middot; DOM Standard &sect; 4.2.5 &middot; pre-insert</span></div><div class=\"ds-step\" tabindex=\"0\"><div class=\"ds-spec\"><span>1.</span>Ensure pre-insertion validity of <em>node</em> into <em>parent</em> before <em>child</em>.</div><pre class=\"ds-src\">// Step 1: Ensure pre-insertion validity\ntry ensurePreInsertValidity(node, parent, child);</pre></div></div>",
-      "css": ".ds-detail { border: 1.5px solid var(--ink, #1a1b1e); max-width: 48rem; } .ds-detail-tag { padding: 0.65rem 1rem; border-bottom: 1px solid var(--ink, #1a1b1e); background: var(--paper-2, #eceef1); font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #1a1b1e); } .ds-detail-name { display: inline-flex; align-items: center; gap: 0.6rem; } .ds-detail-mark { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.4px dashed var(--ink, #1a1b1e); display: inline-grid; place-items: center; font-weight: 750; font-size: 0.85rem; } .ds-step { display: grid; grid-template-columns: 5fr 7fr; } .ds-step > * { padding: 0.85rem 1rem; margin: 0; border-bottom: 1px solid var(--rule, #d3d7dc); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-spec { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.5rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 1rem; line-height: 1.5; color: var(--ink, #1a1b1e); } .ds-spec span { font-family: var(--sans, Archivo, Arial, sans-serif); font-weight: 700; color: var(--doc, oklch(0.50 0.15 255)); } .ds-src { border-left: 1px solid var(--rule, #d3d7dc); background: var(--code-bg, #eef0f3); font-family: var(--mono, 'Source Code Pro', Menlo, monospace); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink, #1a1b1e); } .ds-step:hover > *, .ds-step:focus-visible > * { background: var(--doc-tint, oklch(0.93 0.035 255)); } .ds-step:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: -2px; }"
-    },
-    {
-      "name": "Title Block Footer",
-      "kind": "custom",
-      "refersTo": "titleblock",
-      "description": "The drawing's title block on ink: wordmark and colophon, then labelled fields divided by title rules.",
-      "html": "<footer class=\"ds-tb\"><div><strong>CRANE</strong><p>A headless web platform engine written in Zig.</p></div><div><span>Status</span>Pre-0.1: nightly builds</div><div><span>Evidence</span><a href=\"#\">Results, every run</a></div><div><span>Sheet</span>1 of 2</div></footer>",
-      "css": ".ds-tb { display: grid; grid-template-columns: 2fr repeat(3, 1fr); background: var(--title, #1a1b1e); color: var(--on-title, #eef0f3); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.92rem; } .ds-tb > div { padding: 0.8rem 1rem 1rem; border-right: 1px solid #3a3d43; } .ds-tb > div:last-child { border-right: 0; } .ds-tb strong { font-weight: 800; font-stretch: 118%; letter-spacing: 0.06em; font-size: 1.15rem; } .ds-tb p { font-family: var(--serif, 'Source Serif 4', Georgia, serif); color: var(--on-title-2, #a9aeb5); margin: 0.35rem 0 0; } .ds-tb span { display: block; margin-bottom: 0.3rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-title-2, #a9aeb5); } .ds-tb a { color: oklch(0.85 0.07 240); } .ds-tb a:hover { text-decoration-color: currentColor; } .ds-tb a:focus-visible { outline: 2px solid var(--on-title, #eef0f3); outline-offset: 3px; }"
-    },
-    {
-      "name": "Note and Warning",
-      "kind": "card",
-      "refersTo": "note",
-      "description": "A dashed hairline note with a label title; a warning turns the frame solid ink.",
-      "html": "<div class=\"ds-note\"><span>Note</span>Each archive is checked against SHA256SUMS.</div><div class=\"ds-note ds-warn\"><span>Never run a bare zig build</span>Name a step and pass -j2.</div>",
-      "css": ".ds-note { border: 1px dashed var(--rule-strong, #a6acb4); padding: 0.9rem 1.1rem; max-width: 40rem; margin: 0 0 1rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 0.98rem; color: var(--ink, #1a1b1e); background: var(--paper, #f7f8f9); } .ds-note span { display: block; margin-bottom: 0.3rem; font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #1a1b1e); } .ds-warn { border-style: solid; border-color: var(--ink, #1a1b1e); }"
-    },
-    {
-      "name": "Sheet Frame Zone Strip",
-      "kind": "custom",
-      "refersTo": "zone-strip",
-      "description": "The drawing sheet's border: an 8-cell numbered column strip and a zone letter on the rail.",
-      "html": "<div class=\"ds-frame\"><div class=\"ds-zones\"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class=\"ds-zone\"><b>B</b><p>Section content sits inside the rails.</p></div></div>",
-      "css": ".ds-frame { margin: 0 1.75rem; border-inline: 1.5px solid var(--ink, #1a1b1e); max-width: 40rem; } .ds-zones { display: grid; grid-template-columns: repeat(8, 1fr); border-bottom: 1px solid var(--ink, #1a1b1e); font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.72rem; font-weight: 650; font-stretch: 80%; color: var(--ink-2, #55585e); font-variant-numeric: tabular-nums; } .ds-zones span { text-align: center; padding: 0.2rem 0; border-left: 1px solid var(--rule, #d3d7dc); } .ds-zones span:first-child { border-left: 0; } .ds-zone { position: relative; padding: 1rem; } .ds-zone b { position: absolute; top: -1px; left: calc(-1.75rem - 1.5px); width: 1.75rem; padding: 0.45rem 0; border-top: 1.5px solid var(--ink, #1a1b1e); text-align: center; font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.78rem; font-weight: 700; } .ds-zone p { margin: 0; font-family: var(--serif, 'Source Serif 4', Georgia, serif); }"
-    },
-    {
-      "name": "Peak Figure with Dimension Bar",
-      "kind": "custom",
-      "refersTo": "peak-figure",
-      "description": "The one oversized number in passing green over a dimensioned bar whose passing share fills green.",
-      "html": "<figure class=\"ds-peak\"><p class=\"ds-peak-n\"><span>1,908,500</span><span class=\"ds-of\"> / 1,916,620</span></p><div class=\"ds-dim\"><span>1,908,500 passing</span></div><div class=\"ds-bar\"><div class=\"ds-pass\"></div></div></figure>",
-      "css": ".ds-peak { margin: 0; max-width: 44rem; } .ds-peak-n { font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 3.4rem; font-weight: 770; font-stretch: 104%; letter-spacing: -0.04em; line-height: 0.9; margin: 0 0 1rem; font-variant-numeric: tabular-nums lining-nums; color: var(--pass, #2e7d32); } .ds-of { color: var(--ink-2, #55585e); font-weight: 360; } .ds-dim { position: relative; height: 1.7rem; display: flex; align-items: center; justify-content: center; border-inline: 1px solid var(--ink, #1a1b1e); width: 99.6%; font-family: var(--sans, Archivo, Arial, sans-serif); font-size: 0.82rem; font-stretch: 86%; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2, #55585e); } .ds-dim::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink, #1a1b1e); } .ds-dim span { position: relative; background: var(--paper, #f7f8f9); padding: 0 0.6rem; } .ds-bar { display: flex; height: 2.75rem; border: 1.5px solid var(--ink, #1a1b1e); margin: 0.35rem 0; } .ds-pass { width: 99.6%; background: var(--pass, #2e7d32); }"
-    },
-    {
-      "name": "Revision Table",
-      "kind": "custom",
-      "refersTo": "revisions",
-      "description": "The title block's revision table: rev letter, date and the nightly build it links to.",
-      "html": "<div class=\"ds-rev\"><span class=\"ds-rev-t\">Revisions</span><table><thead><tr><th>Rev</th><th>Date</th><th>Build</th></tr></thead><tbody><tr><td>C</td><td>3 Dec 2026</td><td><a href=\"#\">nightly-2026-12-03</a></td></tr><tr><td>B</td><td>2 Dec 2026</td><td><a href=\"#\">nightly-2026-12-02</a></td></tr></tbody></table></div>",
-      "css": ".ds-rev { background: var(--title, #1a1b1e); color: var(--on-title, #eef0f3); padding: 0.6rem 1rem 1rem; font-family: var(--sans, Archivo, Arial, sans-serif); } .ds-rev-t { display: block; margin-bottom: 0.3rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-title-2, #a9aeb5); } .ds-rev table { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 0.86rem; } .ds-rev th, .ds-rev td { text-align: left; padding: 0.25rem 1.25rem 0.25rem 0; border-bottom: 1px solid #3a3d43; font-weight: 450; } .ds-rev th { color: var(--on-title-2, #a9aeb5); font-weight: 600; } .ds-rev td:first-child { font-weight: 700; width: 3rem; } .ds-rev a { color: oklch(0.85 0.07 240); }"
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Outlined button: transparent on paper, raised on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Fork</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:transparent;color:var(--ink,#e8e6e0);border:1px solid var(--rule-strong,#4f535a);border-radius:0;font:650 .9375rem/1.45 'Archivo',Arial,sans-serif;text-decoration:none} .ds-btn:hover{background:var(--raised,#1d1f23);border-color:var(--ink-2,#a8aab0)} .ds-btn:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:3px}"
     },
     {
       "name": "Install Block",
-      "description": "The README's nightly install as the page's primary action: platform switch, curl and SHA-256 commands, Copy; newest tag filled from the releases API.",
-      "refersTo": "DESIGN.md#components"
+      "kind": "custom",
+      "refersTo": "install-box",
+      "description": "Raised box: header bar with title and Copy, then the command with a generated prompt.",
+      "html": "<div class=\"ds-install\"><div class=\"ds-head\"><span class=\"ds-what\">Install the nightly</span><button class=\"ds-copy\" type=\"button\">Copy</button></div><pre><code>$ curl -fsSL https://example.com/install | bash\n$ crane-nightly --version</code></pre></div>",
+      "css": ".ds-install{background:var(--raised,#1d1f23);border:1px solid var(--rule-strong,#4f535a);color:var(--ink,#e8e6e0);max-width:560px} .ds-head{display:flex;align-items:center;min-height:48px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--rule,#34373c);background:var(--raised-2,#1a1b1f);font:650 .9375rem 'Archivo',Arial,sans-serif} .ds-copy{margin-left:auto;min-height:36px;padding:0 12px;background:transparent;color:var(--ink-2,#a8aab0);border:1px solid var(--rule-strong,#4f535a);border-radius:0;font:600 .875rem/1 'Archivo',Arial,sans-serif;cursor:pointer} .ds-copy:hover{color:var(--ink,#e8e6e0);border-color:var(--ink-2,#a8aab0);background:var(--raised,#1d1f23)} .ds-copy:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:3px} .ds-install pre{margin:0;padding:16px 24px 24px;font:.9375rem/1.7 'Source Code Pro',ui-monospace,Menlo,monospace;white-space:pre-wrap}"
+    },
+    {
+      "name": "Path Tab",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Segmented tab of the four-path switcher; the selected one takes blue-wash and a 1.5px blue inset ring.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" type=\"button\" aria-selected=\"true\"><span class=\"ds-t\">CLI</span><span class=\"ds-d\">Command line</span><span class=\"ds-p\">crane-nightly [url]</span></button><button class=\"ds-tab\" type=\"button\" aria-selected=\"false\"><span class=\"ds-t\">MCP</span><span class=\"ds-d\">AI agents</span><span class=\"ds-p\">:9223/mcp</span></button></div>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--rule-strong,#4f535a);max-width:520px} .ds-tab{appearance:none;border:0;border-left:1px solid var(--rule-strong,#4f535a);background:transparent;color:var(--ink-2,#a8aab0);padding:24px 24px 16px;text-align:left;display:grid;gap:4px;cursor:pointer;font:inherit} .ds-tab:first-child{border-left:0} .ds-t{font:800 1.25rem/1.1 'Archivo',Arial,sans-serif;font-stretch:118%;letter-spacing:-.01em} .ds-d{font:550 .9375rem/1.3 'Archivo',Arial,sans-serif} .ds-p{margin-top:4px;font:.8125rem 'Source Code Pro',ui-monospace,monospace} .ds-tab:hover{background:var(--raised-2,#1a1b1f)} .ds-tab:hover .ds-t{color:var(--ink,#e8e6e0)} .ds-tab[aria-selected=true]{background:var(--blue-wash,#1f2a38);box-shadow:inset 0 0 0 1.5px var(--blue,#8fb8f0);color:var(--ink,#e8e6e0)} .ds-tab[aria-selected=true] .ds-t{color:var(--ink,#e8e6e0)} .ds-tab:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:-5px}"
+    },
+    {
+      "name": "Proof Cell",
+      "kind": "card",
+      "refersTo": "proof-cell",
+      "description": "Ruled cell with one figure; green only when the figure passes.",
+      "html": "<div class=\"ds-cell\"><h3>Web platform tests</h3><p class=\"ds-num\">12,345<span class=\"ds-of\"> of 12,400</span></p><p class=\"ds-note\">Run 1, 3 Dec 2026</p></div>",
+      "css": ".ds-cell{background:var(--paper,#16171a);border:1px solid var(--rule,#34373c);padding:24px;max-width:320px;font-family:'Archivo',Arial,sans-serif;color:var(--ink,#e8e6e0)} .ds-cell h3{margin:0;font-size:1.125rem;font-weight:650;line-height:1.25} .ds-num{margin:12px 0 0;font-size:2.5rem;font-weight:760;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums lining-nums;color:var(--pass,#79c07d)} .ds-of{color:var(--ink-2,#a8aab0);font-weight:400;font-size:1rem;letter-spacing:-.01em} .ds-note{margin:12px 0 0;font-size:.875rem;line-height:1.45;color:var(--ink-2,#a8aab0)}"
+    },
+    {
+      "name": "Parts Cell",
+      "kind": "card",
+      "refersTo": "part-cell",
+      "description": "Cell of the 3x3 parts grid keyed to a drawing balloon; active takes the neutral raised ground.",
+      "html": "<ul class=\"ds-pgrid\"><li class=\"ds-pc\"><h3><span class=\"ds-b\">4</span>Event loop</h3><p>Tasks, microtasks, timers.</p></li><li class=\"ds-pc ds-active\"><h3><span class=\"ds-b\">5</span>Networking</h3><p>Fetch, HTTP/2, WebSockets.</p></li></ul>",
+      "css": ".ds-pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule,#34373c);border:1px solid var(--rule,#34373c);max-width:480px;font-family:'Archivo',Arial,sans-serif} .ds-pc{background:var(--paper,#16171a);padding:16px;display:flex;flex-direction:column;gap:8px} .ds-pc h3{margin:0;display:flex;align-items:center;gap:10px;font-size:1.125rem;font-weight:700;color:var(--ink,#e8e6e0)} .ds-b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:750;background:var(--run,oklch(.82 .13 80));color:var(--paper,#16171a)} .ds-pc p{margin:0;font-size:.875rem;line-height:1.45;color:var(--ink-2,#a8aab0)} .ds-active{background:var(--raised,#1d1f23)} .ds-active p{color:var(--ink,#e8e6e0)}"
+    },
+    {
+      "name": "Absent Part Cell",
+      "kind": "card",
+      "refersTo": "balloon-absent",
+      "description": "A part not in this release: dashed inner outline, dashed balloon, Not in 0.1 tag.",
+      "html": "<div class=\"ds-abs\"><h3><span class=\"ds-b\">1</span>Pixels<span class=\"ds-not\">Not in 0.1</span></h3><p>Layout and paint.</p></div>",
+      "css": ".ds-abs{position:relative;background:var(--paper,#16171a);padding:16px;max-width:320px;font-family:'Archivo',Arial,sans-serif} .ds-abs::after{content:'';position:absolute;inset:6px;border:1px dashed var(--rule-strong,#4f535a);pointer-events:none} .ds-abs h3{margin:0;display:flex;align-items:center;gap:10px;font-size:1.125rem;font-weight:700;color:var(--ink-2,#a8aab0)} .ds-b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:750;border:1.25px dashed var(--absent,#747a82);color:var(--ink-2,#a8aab0)} .ds-not{margin-left:auto;font-stretch:78%;font-weight:650;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--rule-strong,#4f535a);padding:2px 6px;white-space:nowrap} .ds-abs p{margin:8px 0 0;font-size:.875rem;color:var(--ink-2,#a8aab0)}"
+    },
+    {
+      "name": "DockYard Box",
+      "kind": "card",
+      "refersTo": "consult-box",
+      "description": "The one route to Crane consulting: quiet raised box, title, two sentences, arrow link.",
+      "html": "<div class=\"ds-consult\"><h3>Building Crane into your product?</h3><p>DockYard handles all Crane consulting.</p><a href=\"#\">Talk to DockYard</a></div>",
+      "css": ".ds-consult{margin:0;padding:16px 24px 24px;border:1px solid var(--rule,#34373c);background:var(--raised-2,#1a1b1f);color:var(--ink-2,#a8aab0);font:.9375rem/1.55 'Source Serif 4',Georgia,serif;max-width:460px} .ds-consult h3{margin:0;font:700 1.125rem/1.25 'Archivo',Arial,sans-serif;color:var(--ink,#e8e6e0)} .ds-consult p{margin:8px 0 0} .ds-consult a{display:inline-flex;margin-top:12px;font:600 .9375rem 'Archivo',Arial,sans-serif;color:var(--blue,#8fb8f0);text-decoration-thickness:1px;text-underline-offset:.2em} .ds-consult a:focus-visible{outline:2px solid var(--blue,#8fb8f0);outline-offset:3px}"
+    },
+    {
+      "name": "Note Box",
+      "kind": "custom",
+      "refersTo": "note-box",
+      "description": "Raised-2 box with a frame-line border for a note in Get started.",
+      "html": "<div class=\"ds-note-box\"><b>macOS.</b> If Gatekeeper blocks the first run, clear the quarantine flag.</div>",
+      "css": ".ds-note-box{padding:16px;border:1px solid var(--rule-strong,#4f535a);background:var(--raised-2,#1a1b1f);color:var(--ink,#e8e6e0);font:.9375rem/1.55 'Source Serif 4',Georgia,serif;max-width:460px} .ds-note-box b{font-family:'Archivo',Arial,sans-serif}"
     },
     {
       "name": "Overview Video Slot",
-      "description": "A dashed 16:9 frame until the overview video exists; data-youtube with an 11-character id swaps in a privacy-enhanced embed.",
-      "refersTo": "DESIGN.md#components"
-    },
-    {
-      "name": "Four Ways To Use It",
-      "description": "CLI, MCP, CDP and Zig/C articles with keyed inline balloons, commands and links to the Get started recipes.",
-      "refersTo": "DESIGN.md#components"
-    },
-    {
-      "name": "Roadmap",
-      "description": "Two milestones (0.1, 0.2) in an ink frame, version numerals at display scale, drawn status circles (filled, half, dashed), sourced from docs/roadmap.toml.",
-      "refersTo": "DESIGN.md#components"
-    },
-    {
-      "name": "Crane Weekly",
-      "description": "Episode plates in a three-column grid, newest spanning 2x2, each cover linking to the episode on YouTube in the playlist.",
-      "refersTo": "DESIGN.md#components"
+      "kind": "custom",
+      "refersTo": "video-frame",
+      "description": "16:9 raised frame with the mark in line weight until a YouTube id exists.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-slot\"><p class=\"ds-title\">An overview of Crane</p><p class=\"ds-soon\">In production</p></div></div>",
+      "css": ".ds-frame{position:relative;aspect-ratio:16/9;border:1px solid var(--rule-strong,#4f535a);background:var(--raised,#1d1f23);max-width:480px} .ds-slot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--ink,#e8e6e0);font-family:'Archivo',Arial,sans-serif} .ds-title{margin:0;font:720 1.375rem/1.25 'Archivo',Arial,sans-serif;font-stretch:110%;letter-spacing:-.02em} .ds-soon{margin:16px 0 0;border:1px dashed var(--rule-strong,#4f535a);padding:4px 12px;color:var(--ink-2,#a8aab0);font-stretch:78%;font-weight:650;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}"
     }
   ],
   "narrative": {
-    "northStar": "The Service Manual Sheet",
-    "overview": "\n**Creative North Star: \"The Service Manual Sheet\"**\n\nCrane is drawn the way an engine is documented in a service manual, and the site is the drawing sheet itself. It is two sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), each inside a ruled frame: ink side rails carrying zone letters (A to F, one per section, on both rails) and a numbered column strip, 1 to 8, along the top and the bottom edge. Inside the frame every surface is a part a draughtsman would recognise: an exploded axonometric of the engine with the parts' own geometry drawn on each plate, numbered callout balloons on leader lines, a Detail A ring pointing to the spec-beside-source view, a parts list keyed to the balloons, schedule tables with hairlines, dimensioned figures, and a title block with a revision table for a footer. The top plate, Pixels, is an empty dashed outline: \"minus the pixels\" made literal, and the reason dashed grey means absence everywhere in the system. It returns in \"Not in 0.1\" as a dashed plate dimensioned clientX 0 and clientY 0.\n\nThe ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration, and it is restrained (the user, 2026-12-03: \"too much color, I just didn't want to go monochromatic\"): plates rest as ink on paper and take their subsystem hue only while lifted; colour lives in the balloons, the colour key, the selected path tab and the step balloons. Every section sits on paper; only the footer title block is ink. Green and red are held back for pass and fail, and green appears only on passing figures. Type is Archivo on its width axis (expanded for display, condensed for lettering), Source Serif 4 for reading, Source Code Pro for commands.\n\nThe site was called \"too basic\" by the user, who chose the drawing's own vocabulary as the answer: part geometry, the frame, larger section heads, paced sections and drawn motion. Density follows the drawing, not a template: sections are paced as dense (tight, ruled tables), peak (the WPT result at full scale) and quiet (the absence band, with room around it). Motion is drawing: the assembly comes apart once on arrival, then the pen lines draw themselves in; figures lower on the page draw their leaders, wires and dimension lines as they scroll in.\n\nThe mark (three stacked isometric plates, the top one dashed) is **approved** (the user, 2026-12-03: \"the logo is fine\"). The name \"The Service Manual Sheet\" and the colour names below were proposed during the build and have not been confirmed by the user; they stand until the build contradicts them.",
+    "northStar": "The Dark Drawing Sheet",
+    "overview": "**Creative North Star: \"The Dark Drawing Sheet\"** (provisional: this name, and the descriptive colour names below, were proposed during the build and have not been confirmed by the user)\n\nCrane's site is a precise engineering document read in the dark. The world is the original technical drawing, kept from the first rendition of the site (Crane is drawn the way an engine is documented) and turned over to a dark ground: hairline rules, square corners, an exploded axonometric of the engine with numbered balloons, schedules and spec-beside-source tables ruled in lines instead of boxed in cards. There is no sheet frame, no zone rails, no title block and no revision table any more. The page is the \"Four paths\" structure: a calm centred hero that installs in one line and holds the overview video, four equal ways in (CLI, MCP, CDP, Zig/C) behind a keyboard tablist, evidence that survives checking, the spec beside the code, what is inside and what is next, Crane Weekly, and a closing install band.\n\nCredibility comes from exactness, not decoration. The site refuses themed costume and the neon dev-tool page alike: the ground is a near-black neutral (#16171a), ink is a warm off-white, and colour is accents only. The one link and focus blue (#8fb8f0) marks what can be acted on and the selected control; pass green (#79c07d) appears only on passing figures and the \"Copied\" confirmation; five subsystem hues appear only on the exploded drawing's balloons, the key, the lifted plate and its glyph. Everything else is ink, ink-2 and hairline. No shadows, no gradients: depth is the drawing's geometry, hatching and tonal steps between three grounds.\n\nThe mark (three stacked isometric plates, the top one dashed) is **approved** (the user, 2026-12-03: \"the logo is fine\") and does not change. Its dashed top plate is \"minus the pixels\" made literal, and the origin of the rule that a dashed grey outline means \"not in this release\". The one authored motion is the mark's two upper plates settling onto the lower one, once, in 0.9 s.",
     "keyCharacteristics": [
-      "A framed drawing sheet: side rails with zone letters, a numbered 1-8 column strip, a title block with revisions.",
-      "Exploded axonometric of nine plates, numbered 1 to 9, each with its own drawn geometry; the top plate dashed and empty; a Detail A ring leading to the source.",
-      "Restrained, keyed colour: ink on paper at rest, subsystem hue only when lifted or on balloons and the key.",
-      "Hairline-ruled, square-cornered parts: tables, frames and title blocks instead of cards.",
-      "Archivo's width axis carries the voice: expanded headings, condensed caps lettering.",
-      "No shadows, no gradients; depth is drawn, not lit.",
-      "Dashed grey always means \"not here\" (not in 0.1, not yet).",
-      "Figures are generated from `tools/drawings.py`, never hand-edited."
+      "Dark, hairline, square-cornered; three grounds (paper, raised, media) separated by 1px rules rather than shadows.",
+      "Three faces with fixed jobs: Archivo (width axis) for display, UI and data; Source Serif 4 for reading; Source Code Pro for literals.",
+      "Colour is accents only: blue for action and selection, green for passing figures, subsystem hues on the drawing's balloons.",
+      "Exploded drawing of nine plates, the top one (Pixels) dashed and empty, keyed to a 3x3 parts grid.",
+      "The four-path switcher is the signature interaction; every page also reads in full without script.",
+      "Figures are never typed by hand: the numbers come from `tools/facts.py`, the drawings from `tools/drawings.py`."
     ],
     "rules": [
       {
         "name": "The Subsystem Key Rule",
-        "body": "A subsystem keeps one hue everywhere it appears (balloon, key dot, lifted plate and glyph, active row tint), and no subsystem may be green or red.",
+        "body": "A subsystem keeps one hue everywhere it appears (balloon, key dot, lifted plate and glyph), and the hue never reaches text, buttons, cards, section grounds or the page chrome. No subsystem may be green.",
         "section": "colors"
       },
       {
         "name": "The Ink At Rest Rule",
-        "body": "A plate is ink on paper until it is lifted. Colour is earned by interaction, not applied by default (the user: \"too much color\").",
+        "body": "A plate is ink hairlines on paper until it is lifted. Colour is earned by interaction, not applied by default.",
         "section": "colors"
       },
       {
-        "name": "The Pass-Fail Reserve Rule",
-        "body": "Green means passing, red means failure, grey means blocking; none of them is ever used decoratively.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Paper Rule",
-        "body": "Every section sits on paper; the footer title block alone is ink, and it re-binds the ink tokens rather than restyling its children. Never tint a section ground.",
+        "name": "The Pass Reserve Rule",
+        "body": "Green means a passing figure. It is never decorative, never a button, never a border.",
         "section": "colors"
       },
       {
         "name": "The Dashed Absence Rule",
-        "body": "A dashed grey outline means \"not in this release\". It is never a decorative border.",
+        "body": "A dashed grey outline means \"not in this release\" or \"not yet\". It is never a decorative border.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accents Only Rule",
+        "body": "If a surface can be drawn as ink on a ground and a hairline, it is. A new colour must be an action (blue), a passing figure (green) or a subsystem balloon.",
         "section": "colors"
       },
       {
         "name": "The Width Axis Rule",
-        "body": "Width carries hierarchy: expanded (104 to 118%) for display, section heads and the wordmark; condensed (78 to 90%) for labels, callouts and balloon numerals; normal for UI.",
+        "body": "Width carries hierarchy: expanded (108 to 118%) for display, heads, tabs and the wordmark; condensed (78 to 82%) for labels and balloon-side lettering; normal for UI and data.",
         "section": "typography"
       },
       {
         "name": "The Serif Reads Rule",
-        "body": "Sentences a person reads are set in Source Serif 4; Archivo is for headings, lettering, controls and tabular data.",
+        "body": "Sentences a person reads are Source Serif 4; Archivo is for headings, controls, captions and tabular data; Source Code Pro is only for literals.",
         "section": "typography"
       },
       {
         "name": "The Tabular Figures Rule",
-        "body": "Every number in a table, balloon or figure uses tabular lining numerals.",
+        "body": "Every number in a table, balloon, count or figure uses tabular lining numerals.",
         "section": "typography"
       },
       {
-        "name": "The One Peak Rule",
-        "body": "Only one number on the site is set at Peak size: the WPT result. Everything else stays at Figure or below.",
+        "name": "The Proof Leads Rule",
+        "body": "The proof figures sit at H2 scale so the evidence is the loudest type under the hero. No other number is set that large.",
         "section": "typography"
       },
       {
         "name": "The Drawn Depth Rule",
-        "body": "Depth comes from the drawing's geometry and hatching, never from light. If a surface needs to stand forward, rule it or draw it; do not shadow it.",
+        "body": "If a surface needs to stand forward, step its ground one tone or rule it; do not shadow it.",
         "section": "elevation"
       },
       {
         "name": "The Drawn Motion Rule",
-        "body": "Motion is the pen drawing, not an object moving: the assembly separates once, lines draw on and are done; nothing loops, bounces or follows the pointer. State changes are at most 360ms.",
+        "body": "Motion is a drawing settling, not an object performing. Authored motion: the mark settles once (0.9 s, ease `cubic-bezier(0.16, 1, 0.3, 1)`); tabs crossfade in 150 ms; a parts plate lifts 16px in 360 ms with its grid cell; link and control colour fades are 200 ms. Nothing loops, bounces or follows the pointer; reduced motion turns all of it off, and `?still` stops the settle for screenshots.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put every new surface on paper; keep colour to the subsystem key, balloons, the selected path and step balloons, and never tint a whole section.",
-      "**Do** leave plates ink on paper at rest and let the subsystem hue appear only when lifted.",
-      "**Do** key anything about a subsystem to its hue family (`proto`, `run`, `net`, `doc`, `eng`) across balloon, key and lifted plate.",
-      "**Do** draw absence as a dashed absence-grey outline, and say in words what is absent.",
-      "**Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames, zone strips and title blocks.",
-      "**Do** give a new figure its own drawn geometry in the plates' vocabulary, generated from `tools/drawings.py`, with leaders and dimension lines that draw on scroll.",
-      "**Do** set reading text in Source Serif 4 at 64ch and lettering in condensed Archivo caps at 0.78rem.",
-      "**Do** keep every figure in tabular lining numerals, with its run and date beside it.",
-      "**Do** use the approved mark as drawn: three plates, the top one dashed, never filled."
+      "**Do** keep every surface on paper, raised or media, separated by 1px rules; stack grounds, do not frame with colour.",
+      "**Do** reserve blue for what is actionable or selected, green for passing figures, and the five subsystem hues for the exploded drawing's balloons, key, lifted plate and glyph.",
+      "**Do** write every number from its source: the facts between `<!--fact:NAME-->` markers come from `tools/facts.py` with their dates, the drawings from `tools/drawings.py`.",
+      "**Do** use `crane-nightly` in every command; a release will be `crane`.",
+      "**Do** keep pages complete without script, URLs relative, tap targets at 44px on coarse pointers and text readable at 200% and at 320px.",
+      "**Do** say what is not there with a dashed grey outline, and say what the limits are next to the claim.",
+      "**Do** keep the mark as approved: three plates, the top dashed."
     ],
     "donts": [
-      "**Don't** use shadows, gradients or rounded cards; depth is drawn, and corners are square except the 2px hairline radius and the circular balloons.",
-      "**Don't** use green, red or blocking grey for anything but pass, failure and blocking, and never give a subsystem a green or red hue.",
-      "**Don't** use a dashed outline as decoration; dashed means not here (the Detail A ring is the one drafting-convention exception).",
-      "**Don't** add motion that loops, bounces or follows the pointer; motion is the assembly settling, pen lines drawing on once, and state changes of at most 360ms. Reduced motion gets the settled drawing.",
-      "**Don't** set a second number at Peak size, or section heads smaller than the Section role.",
-      "**Don't** reach for the category's split hero with a terminal card, a three-up feature grid, dark neon or terminal costume."
+      "**Don't** add shadows, gradients, rounded corners, tinted section bands or glass.",
+      "**Don't** put a subsystem hue on text, a button, a card or a section ground, or use green or red for anything but pass and fail.",
+      "**Don't** hand-copy a figure, a date, a run id or a count into a page, and never invent one: when `tools/facts.py` cannot fetch a source the region keeps what it had.",
+      "**Don't** pull consulting anywhere but DockYard, or put a number on the page that is not dated.",
+      "**Don't** reintroduce the retired light sheet: framed sheet, zone rails, column strip, title block, revision table or a bill of materials on the home page.",
+      "**Don't** make plates tab stops, or put the only route to information in hover."
     ]
   }
 }
