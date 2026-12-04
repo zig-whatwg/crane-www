@@ -79,14 +79,6 @@
   --net: oklch(0.66 0.11 195); --net-tint: oklch(0.94 0.035 195); --net-mid: oklch(0.87 0.065 195); --net-shade: oklch(0.78 0.09 195); --net-on: #1a1b1e;
   --doc: oklch(0.50 0.15 255); --doc-tint: oklch(0.93 0.035 255); --doc-mid: oklch(0.85 0.07 255); --doc-shade: oklch(0.75 0.10 255); --doc-on: #ffffff;
   --eng: oklch(0.34 0.035 262); --eng-tint: oklch(0.46 0.04 262); --eng-mid: oklch(0.37 0.035 262); --eng-shade: oklch(0.31 0.03 262); --eng-on: #ffffff;
-  /* Fields: the drawing's film, and the deep spec-blue ground of the measurements. */
-  --film: oklch(0.95 0.022 245);
-  --field: oklch(0.36 0.10 255);
-  --on-field: #f5f7fa;
-  --on-field-2: oklch(0.86 0.035 250);
-  --field-rule: oklch(0.50 0.08 255);
-  --field-pass: oklch(0.87 0.14 150);
-  --field-link: oklch(0.88 0.07 230);
   --title: #1a1b1e;
   --on-title: #eef0f3;
   --on-title-2: #a9aeb5;
@@ -127,13 +119,6 @@
     --net: oklch(0.78 0.10 195); --net-tint: oklch(0.34 0.05 195); --net-mid: oklch(0.42 0.07 195); --net-shade: oklch(0.49 0.08 195); --net-on: #16171a;
     --doc: oklch(0.74 0.12 255); --doc-tint: oklch(0.33 0.06 255); --doc-mid: oklch(0.41 0.09 255); --doc-shade: oklch(0.47 0.11 255); --doc-on: #16171a;
     --eng: oklch(0.80 0.02 262); --eng-tint: oklch(0.62 0.025 262); --eng-mid: oklch(0.52 0.025 262); --eng-shade: oklch(0.46 0.02 262); --eng-on: #16171a;
-    --film: oklch(0.215 0.02 250);
-    --field: oklch(0.28 0.075 255);
-    --on-field: #eef1f6;
-    --on-field-2: oklch(0.82 0.035 250);
-    --field-rule: oklch(0.42 0.07 255);
-    --field-pass: oklch(0.85 0.13 150);
-    --field-link: oklch(0.86 0.07 230);
     --title: #0e0f11;
     --on-title: #e8e6e0;
     --on-title-2: #a8aab0;
@@ -164,13 +149,6 @@
   --net: oklch(0.78 0.10 195); --net-tint: oklch(0.34 0.05 195); --net-mid: oklch(0.42 0.07 195); --net-shade: oklch(0.49 0.08 195); --net-on: #16171a;
   --doc: oklch(0.74 0.12 255); --doc-tint: oklch(0.33 0.06 255); --doc-mid: oklch(0.41 0.09 255); --doc-shade: oklch(0.47 0.11 255); --doc-on: #16171a;
   --eng: oklch(0.80 0.02 262); --eng-tint: oklch(0.62 0.025 262); --eng-mid: oklch(0.52 0.025 262); --eng-shade: oklch(0.46 0.02 262); --eng-on: #16171a;
-  --film: oklch(0.215 0.02 250);
-  --field: oklch(0.28 0.075 255);
-  --on-field: #eef1f6;
-  --on-field-2: oklch(0.82 0.035 250);
-  --field-rule: oklch(0.42 0.07 255);
-  --field-pass: oklch(0.85 0.13 150);
-  --field-link: oklch(0.86 0.07 230);
   --title: #0e0f11;
   --on-title: #e8e6e0;
   --on-title-2: #a8aab0;
@@ -263,9 +241,8 @@ strong { font-weight: 650; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border-bottom: 1px solid var(--ink);
-  background: var(--film);
 }
-.assembly-text { background: var(--paper); padding: clamp(1.5rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3rem) 0 var(--gutter); border-right: 1px solid var(--rule); }
+.assembly-text { padding: clamp(1.5rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3rem) 0 var(--gutter); border-right: 1px solid var(--rule); }
 .drawing {
   margin: 0;
   position: sticky; top: var(--header-h);
@@ -389,7 +366,7 @@ strong { font-weight: 650; }
 .exploded .plate .sub { font-family: var(--sans); font-stretch: 92%; font-weight: 450; font-size: 18px; fill: var(--ink-2); }
 .exploded .plate.absent .left-h { display: none; }
 .exploded .plate.absent .top, .exploded .plate.absent .left, .exploded .plate.absent .right { fill: none; stroke: var(--absent); stroke-dasharray: 7 5; }
-.exploded .plate.absent .bal { fill: var(--film); stroke: var(--absent); stroke-dasharray: 4 3; }
+.exploded .plate.absent .bal { fill: var(--paper); stroke: var(--absent); stroke-dasharray: 4 3; }
 .exploded .plate.absent .name { fill: var(--ink-2); }
 .exploded .hatch-line { stroke: var(--ink); stroke-width: 0.7; opacity: 0.4; }
 .exploded .g-eng .hatch-line { stroke: var(--paper); }
@@ -415,19 +392,14 @@ strong { font-weight: 650; }
 /* ------------------------------------------------------------ sections */
 
 .section { padding: clamp(3rem, 8vh, 5.5rem) var(--gutter); border-bottom: 1px solid var(--ink); }
-.section.field { background: var(--field); color: var(--on-field); --ink: var(--on-field); --ink-2: var(--on-field-2); --rule: var(--field-rule); --pass: var(--field-pass); --blue: var(--field-link); --code-bg: color-mix(in oklch, var(--field) 80%, black); }
-.section.field ::selection { background: var(--on-field); color: var(--field); }
-.section.field :focus-visible { outline-color: var(--on-field); }
 .section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(1.5rem, 3vw, 3rem); align-items: end; margin-bottom: 2.25rem; }
 .section-head p { max-width: var(--measure); color: var(--ink-2); margin: 0; }
 
 /* Detail A: the spec beside the source. */
-.detail { border: 1.5px solid var(--doc); position: relative; }
+.detail { border: 1.5px solid var(--ink); position: relative; }
 .detail-tag {
-  --ink: var(--doc-on); --ink-2: var(--doc-on); --blue: var(--doc-on);
-  color: var(--doc-on);
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.25rem; justify-content: space-between;
-  padding: 0.65rem 1rem; border-bottom: 1.5px solid var(--doc); background: var(--doc);
+  padding: 0.65rem 1rem; border-bottom: 1px solid var(--ink); background: var(--paper-2);
 }
 .detail-tag .label { color: var(--ink); }
 .detail-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -483,7 +455,6 @@ strong { font-weight: 650; }
 .bom p { max-width: 52ch; margin-top: 1rem; }
 
 /* What is not in 0.1. */
-.section.absent-section { background: var(--film); }
 .absent-band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
 .absent-band svg { width: clamp(7rem, 14vw, 11rem); height: auto; }
 .absent-band svg path { fill: none; stroke: var(--absent); stroke-width: 2; stroke-dasharray: 8 6; stroke-linejoin: round; }
@@ -510,7 +481,6 @@ strong { font-weight: 650; }
 .sheet-index li a { display: grid; grid-template-columns: 2rem 1fr; padding: 0.35rem 0; color: var(--ink); text-decoration: none; }
 .sheet-index li a:hover { color: var(--blue); }
 .sheet-index li a[aria-current="true"] { color: var(--blue); font-weight: 650; }
-.sheet-index { background: var(--film); }
 .sheet-index li a span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .sheet-index li.sub a { padding-left: 2rem; font-size: 0.9rem; grid-template-columns: 1fr; }
 .sheet-body { padding: 2.5rem var(--gutter) 4rem clamp(1.5rem, 4vw, 4rem); min-width: 0; }
@@ -554,9 +524,9 @@ strong { font-weight: 650; }
 @media (max-width: 68rem) {
   .assembly { grid-template-columns: minmax(0, 1fr); }
   .assembly-text { display: contents; }
-  .hero { order: 1; padding: 1.75rem var(--gutter) 2rem; background: var(--paper); }
+  .hero { order: 1; padding: 1.75rem var(--gutter) 2rem; }
   .drawing { order: 2; position: relative; top: 0; height: auto; border-top: 1px solid var(--rule); padding: 0.5rem var(--gutter) 0; }
-  .parts { order: 3; padding-left: var(--gutter); padding-right: var(--gutter); background: var(--paper); }
+  .parts { order: 3; padding-left: var(--gutter); padding-right: var(--gutter); }
   .drawing svg.exploded { height: auto; max-height: 34rem; }
   .hero { min-height: 0; }
   .picker { margin-top: 2rem; padding-top: 0; }

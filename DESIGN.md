@@ -44,13 +44,6 @@ colors:
   eng-mid: "oklch(0.37 0.035 262)"
   eng-shade: "oklch(0.31 0.03 262)"
   eng-on: "#ffffff"
-  film: "oklch(0.95 0.022 245)"
-  field: "oklch(0.36 0.10 255)"
-  on-field: "#f5f7fa"
-  on-field-2: "oklch(0.86 0.035 250)"
-  field-rule: "oklch(0.50 0.08 255)"
-  field-pass: "oklch(0.87 0.14 150)"
-  field-link: "oklch(0.88 0.07 230)"
   title: "#1a1b1e"
   on-title: "#eef0f3"
   on-title-2: "#a9aeb5"
@@ -186,7 +179,7 @@ components:
     rounded: "{rounded.balloon}"
     size: "2.1rem"
   balloon-absent:
-    backgroundColor: "{colors.film}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink-2}"
     rounded: "{rounded.balloon}"
     size: "2.1rem"
@@ -199,18 +192,14 @@ components:
     backgroundColor: "{colors.proto-tint}"
     textColor: "{colors.ink}"
   detail-tag:
-    backgroundColor: "{colors.doc}"
-    textColor: "{colors.doc-on}"
+    backgroundColor: "{colors.paper-2}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     padding: "0.65rem 1rem"
   detail-step-active:
     backgroundColor: "{colors.doc-tint}"
-  field-section:
-    backgroundColor: "{colors.field}"
-    textColor: "{colors.on-field}"
-    padding: "{spacing.section}"
   schedule-figure-pass:
-    textColor: "{colors.field-pass}"
+    textColor: "{colors.pass}"
     typography: "{typography.figure}"
   titleblock:
     backgroundColor: "{colors.title}"
@@ -231,7 +220,7 @@ components:
 
 Crane is drawn the way an engine is documented in a service manual. The site is a set of drawing sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), and every surface is a part a draughtsman would recognise: an exploded axonometric of the engine, numbered callout balloons on leader lines, a parts list keyed to them, a detail-view frame, schedule tables with hairlines, and a title block for a footer. The top plate of the drawing, Pixels, is an empty dashed outline: "minus the pixels" made literal, and the reason dashed grey means absence everywhere in the system.
 
-The ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration: each engine subsystem keeps one hue across its plates, balloons and key, and four grounds (paper, a pale blue film behind drawings, a deep spec-blue field under the measurements, and an ink title block) do the large-scale colour work. Green and red are held back for pass and fail. Type is Archivo on its width axis (expanded for display, condensed for lettering), with Source Serif 4 for reading and Source Code Pro for commands.
+The ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration: each engine subsystem keeps one hue across its plates, balloons and key, and that key is where the page's colour lives. Every section sits on the same paper; only the footer's title block is ink. (The user, 2026-12-03: a fuller colour pass with blue fields was "too much color" - the aim is only not to be monochromatic.) Green and red are held back for pass and fail. Type is Archivo on its width axis (expanded for display, condensed for lettering), with Source Serif 4 for reading and Source Code Pro for commands.
 
 The density is a working drawing's: generous margins around tight, ruled tables. Motion is one authored event, the assembly coming apart on arrival, plus a plate lifting along its leader line when its part is pointed at. The mark (three stacked isometric plates, the top one dashed) is a **proposal awaiting the user's approval**; PRODUCT.md forbids treating any mark as settled until then.
 
@@ -245,7 +234,7 @@ The density is a working drawing's: generous margins around tight, ruled tables.
 
 ## Colors
 
-A cool drafting white sheet in black ink, keyed by five subsystem hues and grounded by four fields, with the results site's pass, fail and blocking colours reserved for results.
+A cool drafting white sheet in black ink, keyed by five subsystem hues on one paper ground, with the results site's pass, fail and blocking colours reserved for results.
 
 ### Primary
 - **Spec Link Blue** (`blue`): the results site's link blue. Links, the focus outline (2px, 3px offset), the current page in the masthead, the active state of the Pixels plate, and comment colour (`blue-ink`) in code. `blue-wash` and `select` are its pale washes for the fallback active row and text selection.
@@ -259,11 +248,8 @@ Each family carries a base (balloon fill and key dot), `-tint` (plate top), `-mi
 - **Document Blue** (`doc` family): parts 7 and 8, CSS, DOM and HTML.
 - **Engine Slate** (`eng` family): part 9, V8, the dark base plate. Its ramp is inverted (tint lighter than base) because the plate is drawn dark; its hatching is drawn in paper rather than ink.
 
-### Tertiary: the fields
-- **Drawing Film** (`film`): a pale blue film behind the exploded view, the "Not in 0.1" band and the Get started sheet index.
-- **Measurement Field** (`field`): the deep spec-blue ground of the measurement schedule. The section re-binds ink, ink-2, rule, pass, link and code-bg to `on-field`, `on-field-2`, `field-rule`, `field-pass`, `field-link` and a 20% darker mix of the field, so every component inside works unchanged.
-- **Title Ink** (`title`): the footer title block, with `on-title`, `on-title-2`, `title-rule` and `title-link` re-bound the same way.
-
+### Tertiary: the title ink
+- **Title Ink** (`title`): the footer title block, with `on-title`, `on-title-2`, `title-rule` and `title-link` re-bound so the ink tokens read on it.
 ### Neutral
 - **Drafting White** (`paper`): the page and every reading surface. `paper-2` is the hover fill for tabs, nav links and targets.
 - **Drawing Ink** (`ink`): text, all linework, the masthead and section rules. `ink-2` for secondary text, captions and labels.
@@ -280,7 +266,7 @@ Each family carries a base (balloon fill and key dot), `-tint` (plate top), `-mi
 
 **The Pass-Fail Reserve Rule.** Green means passing, red means failure, grey means blocking; none of them is ever used decoratively.
 
-**The Four Grounds Rule.** A section sits on paper, film, the measurement field or the title ink, and nothing else. A coloured ground re-binds the ink tokens rather than restyling its children.
+**The One Paper Rule.** Every section sits on paper; the footer title block alone is ink, and it re-binds the ink tokens rather than restyling its children. Colour lives in the subsystem key, the selected path and the step balloons, never in section grounds (the user, 2026-12-03: "too much color").
 
 **The Dashed Absence Rule.** A dashed grey outline means "not in this release". It is never a decorative border.
 
@@ -312,7 +298,7 @@ Each family carries a base (balloon fill and key dot), `-tint` (plate top), `-mi
 
 ## Layout
 
-The recurring grid is a 5:7 split (`minmax(0, 5fr) minmax(0, 7fr)`): the home assembly (text and picker left, drawing right), every section head (heading left, intro right, bottom-aligned), the Detail A spec and source columns, its footer, and the bill of materials. The Get started sheet is a 15rem sheet index on film beside the body.
+The recurring grid is a 5:7 split (`minmax(0, 5fr) minmax(0, 7fr)`): the home assembly (text and picker left, drawing right), every section head (heading left, intro right, bottom-aligned), the Detail A spec and source columns, its footer, and the bill of materials. The Get started sheet is a 15rem sheet index beside the body.
 
 Page margins are the fluid gutter (1rem to 3rem). Sections pad vertically by `section` and are separated by a full-width 1px ink rule. Prose is held to 64ch; ledes to 40 to 44ch; part descriptions to 52ch.
 
@@ -365,13 +351,12 @@ The proposed mark is three stacked isometric plates, the lower two filled, the t
 Nine plates on a dash-dot centre axis, each a focusable button with a leader line ending in a dot, a balloon, an uppercase callout name and a sub-line. Plates take their subsystem's tint, mid and shade faces under ink linework (1.4px); the Pixels plate is unfilled and dashed in absence grey, and turns link blue when active. Focus-visible thickens the balloon ring to 3.5px. A caption line (Fig. 1, and the dated run it was measured against) sits under a `rule` at the drawing's foot.
 
 ### Detail A (spec beside source)
-- **Frame:** 1.5px document blue border; the head is a document blue band carrying the detail's label and the source link in white.
+- **Frame:** 1.5px ink border; the head is a `paper-2` band under a 1px ink rule carrying the detail's label and the source link.
 - **Body:** spec steps (numbered in document blue, serif text) beside Crane's Zig on `code-bg`, row by row, ruled in `rule`; hovering a step tints both cells `doc-tint`.
 - **Foot:** two notes under a 1px ink rule, split 5:7.
 
 ### Measurement schedule
-- **Ground:** the deep spec-blue field, re-bound so ink, rules, links and pass green read on it.
-- **Table:** Archivo rows ruled in hairlines, a 1.5px header rule, row heads at 26% width with serif small print, big tabular figures (passing figures in field green), a "beside it" comparison list and a dated run link. The caption sits below, in serif. On phones each row stacks.
+- **Table:** Archivo rows ruled in hairlines, a 1.5px header rule, row heads at 26% width with serif small print, big tabular figures (passing figures in conformance green), a "beside it" comparison list and a dated run link. The caption sits below, in serif. On phones each row stacks.
 - The same schedule pattern, on paper, lists the four paths ("Start where you are") and the bill of materials.
 
 ### Title block (footer)
@@ -383,7 +368,7 @@ Each step opens under a 1.5px ink rule with a 3rem document blue balloon beside 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every new surface on one of the four grounds (paper, film, field, title ink) and re-bind ink tokens for a coloured ground instead of restyling its children.
+- **Do** put every new surface on paper; keep colour to the subsystem key and the few blue actions, and never tint a whole section.
 - **Do** key anything about a subsystem to its hue family (`proto`, `run`, `net`, `doc`, `eng`) across plate, balloon, key and active tint.
 - **Do** draw absence as a dashed absence-grey outline, and say in words what is absent.
 - **Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames and title blocks.

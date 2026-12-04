@@ -853,118 +853,6 @@
           "on": "#ffffff"
         }
       },
-      "film": {
-        "role": "tertiary",
-        "displayName": "Drawing Film",
-        "canonical": "oklch(0.95 0.022 245)",
-        "tonalRamp": [
-          "oklch(0.150 0.009 245.0)",
-          "oklch(0.264 0.013 245.0)",
-          "oklch(0.379 0.017 245.0)",
-          "oklch(0.493 0.020 245.0)",
-          "oklch(0.607 0.020 245.0)",
-          "oklch(0.721 0.017 245.0)",
-          "oklch(0.836 0.013 245.0)",
-          "oklch(0.950 0.009 245.0)"
-        ],
-        "darkScheme": "oklch(0.215 0.02 250)"
-      },
-      "field": {
-        "role": "tertiary",
-        "displayName": "Measurement Field",
-        "canonical": "oklch(0.36 0.10 255)",
-        "tonalRamp": [
-          "oklch(0.150 0.042 255.0)",
-          "oklch(0.264 0.058 255.0)",
-          "oklch(0.379 0.075 255.0)",
-          "oklch(0.493 0.092 255.0)",
-          "oklch(0.607 0.092 255.0)",
-          "oklch(0.721 0.075 255.0)",
-          "oklch(0.836 0.058 255.0)",
-          "oklch(0.950 0.042 255.0)"
-        ],
-        "darkScheme": "oklch(0.28 0.075 255)"
-      },
-      "on-field": {
-        "role": "tertiary",
-        "displayName": "Ink on Field",
-        "canonical": "#f5f7fa",
-        "tonalRamp": [
-          "oklch(0.150 0.005 258.3)",
-          "oklch(0.264 0.005 258.3)",
-          "oklch(0.379 0.005 258.3)",
-          "oklch(0.493 0.005 258.3)",
-          "oklch(0.607 0.005 258.3)",
-          "oklch(0.721 0.005 258.3)",
-          "oklch(0.836 0.005 258.3)",
-          "oklch(0.950 0.005 258.3)"
-        ],
-        "darkScheme": "#eef1f6"
-      },
-      "on-field-2": {
-        "role": "tertiary",
-        "displayName": "Secondary Ink on Field",
-        "canonical": "oklch(0.86 0.035 250)",
-        "tonalRamp": [
-          "oklch(0.150 0.015 250.0)",
-          "oklch(0.264 0.020 250.0)",
-          "oklch(0.379 0.026 250.0)",
-          "oklch(0.493 0.032 250.0)",
-          "oklch(0.607 0.032 250.0)",
-          "oklch(0.721 0.026 250.0)",
-          "oklch(0.836 0.020 250.0)",
-          "oklch(0.950 0.015 250.0)"
-        ],
-        "darkScheme": "oklch(0.82 0.035 250)"
-      },
-      "field-rule": {
-        "role": "tertiary",
-        "displayName": "Hairline on Field",
-        "canonical": "oklch(0.50 0.08 255)",
-        "tonalRamp": [
-          "oklch(0.150 0.033 255.0)",
-          "oklch(0.264 0.047 255.0)",
-          "oklch(0.379 0.060 255.0)",
-          "oklch(0.493 0.073 255.0)",
-          "oklch(0.607 0.073 255.0)",
-          "oklch(0.721 0.060 255.0)",
-          "oklch(0.836 0.047 255.0)",
-          "oklch(0.950 0.033 255.0)"
-        ],
-        "darkScheme": "oklch(0.42 0.07 255)"
-      },
-      "field-pass": {
-        "role": "semantic",
-        "displayName": "Passing Green on Field",
-        "canonical": "oklch(0.87 0.14 150)",
-        "tonalRamp": [
-          "oklch(0.150 0.059 150.0)",
-          "oklch(0.264 0.082 150.0)",
-          "oklch(0.379 0.105 150.0)",
-          "oklch(0.493 0.128 150.0)",
-          "oklch(0.607 0.128 150.0)",
-          "oklch(0.721 0.105 150.0)",
-          "oklch(0.836 0.082 150.0)",
-          "oklch(0.950 0.059 150.0)"
-        ],
-        "darkScheme": "oklch(0.85 0.13 150)"
-      },
-      "field-link": {
-        "role": "tertiary",
-        "displayName": "Link on Field",
-        "canonical": "oklch(0.88 0.07 230)",
-        "tonalRamp": [
-          "oklch(0.150 0.029 230.0)",
-          "oklch(0.264 0.041 230.0)",
-          "oklch(0.379 0.053 230.0)",
-          "oklch(0.493 0.064 230.0)",
-          "oklch(0.607 0.064 230.0)",
-          "oklch(0.721 0.053 230.0)",
-          "oklch(0.836 0.041 230.0)",
-          "oklch(0.950 0.029 230.0)"
-        ],
-        "darkScheme": "oklch(0.86 0.07 230)"
-      },
       "title": {
         "role": "tertiary",
         "displayName": "Title Ink",
@@ -1202,7 +1090,7 @@
       "refersTo": "balloon-part",
       "description": "Signature: one axonometric plate with hatched left face, leader line and balloon; lifts 14px when active.",
       "html": "<svg class=\"ds-plate-svg\" viewBox=\"0 0 600 200\"><defs><pattern id=\"ds-hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#1a1b1e\" stroke-width=\"0.7\" opacity=\"0.4\"/></pattern></defs><g class=\"ds-plate\" tabindex=\"0\"><path class=\"l\" d=\"M23 98 L228 150 L228 168 L23 116 Z\"/><path d=\"M23 98 L228 150 L228 168 L23 116 Z\" fill=\"url(#ds-hatch)\"/><path class=\"r\" d=\"M228 150 L433 98 L433 116 L228 168 Z\"/><path class=\"t\" d=\"M228 46 L433 98 L228 150 L23 98 Z\"/><path class=\"lead\" d=\"M433 98 H473\"/><circle cx=\"433\" cy=\"98\" r=\"2.6\" fill=\"#1a1b1e\"/><circle class=\"b\" cx=\"489\" cy=\"98\" r=\"15\"/><text class=\"n\" x=\"489\" y=\"98.5\">5</text><text class=\"nm\" x=\"515\" y=\"95\">NETWORKING</text></g></svg>",
-      "css": ".ds-plate-svg { width: 100%; max-width: 36rem; background: var(--film, oklch(0.95 0.022 245)); overflow: visible; } .ds-plate { cursor: pointer; transition: translate 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate path.t { fill: var(--net-tint, oklch(0.94 0.035 195)); } .ds-plate path.l { fill: var(--net-shade, oklch(0.78 0.09 195)); } .ds-plate path.r { fill: var(--net-mid, oklch(0.87 0.065 195)); } .ds-plate .t, .ds-plate .l, .ds-plate .r { stroke: var(--ink, #1a1b1e); stroke-width: 1.4; stroke-linejoin: round; } .ds-plate .lead { stroke: var(--ink, #1a1b1e); fill: none; } .ds-plate .b { fill: var(--net, oklch(0.66 0.11 195)); stroke: var(--net, oklch(0.66 0.11 195)); stroke-width: 1.4; } .ds-plate .n { font: 700 18px Archivo, Arial, sans-serif; fill: var(--net-on, #1a1b1e); text-anchor: middle; dominant-baseline: central; } .ds-plate .nm { font: 650 19px Archivo, Arial, sans-serif; font-stretch: 80%; letter-spacing: 0.05em; fill: var(--ink, #1a1b1e); } .ds-plate:hover, .ds-plate:focus-visible { translate: 0 -14px; outline: none; } .ds-plate:hover .t, .ds-plate:focus-visible .t { fill: var(--net-mid, oklch(0.87 0.065 195)); stroke-width: 2.2; } .ds-plate:focus-visible .b { stroke: var(--ink, #1a1b1e); stroke-width: 3.5; }"
+      "css": ".ds-plate-svg { width: 100%; max-width: 36rem; overflow: visible; } .ds-plate { cursor: pointer; transition: translate 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate path.t { fill: var(--net-tint, oklch(0.94 0.035 195)); } .ds-plate path.l { fill: var(--net-shade, oklch(0.78 0.09 195)); } .ds-plate path.r { fill: var(--net-mid, oklch(0.87 0.065 195)); } .ds-plate .t, .ds-plate .l, .ds-plate .r { stroke: var(--ink, #1a1b1e); stroke-width: 1.4; stroke-linejoin: round; } .ds-plate .lead { stroke: var(--ink, #1a1b1e); fill: none; } .ds-plate .b { fill: var(--net, oklch(0.66 0.11 195)); stroke: var(--net, oklch(0.66 0.11 195)); stroke-width: 1.4; } .ds-plate .n { font: 700 18px Archivo, Arial, sans-serif; fill: var(--net-on, #1a1b1e); text-anchor: middle; dominant-baseline: central; } .ds-plate .nm { font: 650 19px Archivo, Arial, sans-serif; font-stretch: 80%; letter-spacing: 0.05em; fill: var(--ink, #1a1b1e); } .ds-plate:hover, .ds-plate:focus-visible { translate: 0 -14px; outline: none; } .ds-plate:hover .t, .ds-plate:focus-visible .t { fill: var(--net-mid, oklch(0.87 0.065 195)); stroke-width: 2.2; } .ds-plate:focus-visible .b { stroke: var(--ink, #1a1b1e); stroke-width: 3.5; }"
     },
     {
       "name": "Detail A Frame",
@@ -1211,14 +1099,6 @@
       "description": "A detail-view frame in document blue: spec step beside Crane's source, row by row.",
       "html": "<div class=\"ds-detail\"><div class=\"ds-detail-tag\">Detail A · DOM Standard § 4.2.5 · pre-insert</div><div class=\"ds-step\" tabindex=\"0\"><div class=\"ds-spec\"><span>1.</span>Ensure pre-insertion validity of <em>node</em> into <em>parent</em> before <em>child</em>.</div><pre class=\"ds-src\">// Step 1: Ensure pre-insertion validity\ntry ensurePreInsertValidity(node, parent, child);</pre></div></div>",
       "css": ".ds-detail { border: 1.5px solid var(--doc, oklch(0.50 0.15 255)); max-width: 48rem; } .ds-detail-tag { background: var(--doc, oklch(0.50 0.15 255)); color: var(--doc-on, #fff); padding: 0.65rem 1rem; font-family: var(--sans, Archivo, Arial, sans-serif); font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-step { display: grid; grid-template-columns: 5fr 7fr; } .ds-step > * { padding: 0.85rem 1rem; margin: 0; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-spec { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.5rem; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: 1rem; line-height: 1.5; color: var(--ink, #1a1b1e); } .ds-spec span { font-family: var(--sans, Archivo, Arial, sans-serif); font-weight: 700; color: var(--doc, oklch(0.50 0.15 255)); } .ds-src { border-left: 1px solid var(--rule, #d3d7dc); background: var(--code-bg, #eef0f3); font-family: var(--mono, 'Source Code Pro', Menlo, monospace); font-size: 0.84rem; line-height: 1.6; color: var(--blue-ink, #0a4a8f); overflow-x: auto; } .ds-step:hover > *, .ds-step:focus-visible > * { background: var(--doc-tint, oklch(0.93 0.035 255)); } .ds-step:focus-visible { outline: 2px solid var(--blue, #0b57a8); outline-offset: 3px; }"
-    },
-    {
-      "name": "Measurement Schedule",
-      "kind": "custom",
-      "refersTo": "field-section",
-      "description": "A hairline-ruled schedule on the deep spec-blue field, with a big tabular figure in field green and a dated run link.",
-      "html": "<div class=\"ds-field\"><table class=\"ds-schedule\"><thead><tr><th>Measure</th><th>Crane</th><th>Run</th></tr></thead><tbody><tr><th>Web Platform Tests<small>15,126 files of the 0.1 worklist</small></th><td><span class=\"ds-fig\">1,908,500 <span>/ 1,916,620</span></span></td><td><a href=\"#\">Read the run</a></td></tr></tbody></table></div>",
-      "css": ".ds-field { background: var(--field, oklch(0.36 0.10 255)); color: var(--on-field, #f5f7fa); padding: 2rem; } .ds-schedule { width: 100%; border-collapse: collapse; font-family: var(--sans, Archivo, Arial, sans-serif); } .ds-schedule th, .ds-schedule td { text-align: left; vertical-align: top; padding: 1.1rem 1.25rem 1.15rem 0; border-bottom: 1px solid var(--field-rule, oklch(0.50 0.08 255)); } .ds-schedule thead th { border-bottom: 1.5px solid var(--on-field, #f5f7fa); padding: 0 0 0.55rem; font-stretch: 78%; font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-field-2, oklch(0.86 0.035 250)); } .ds-schedule tbody th { font-weight: 700; font-size: 1.05rem; } .ds-schedule small { display: block; font: 450 0.88rem 'Source Serif 4', Georgia, serif; color: var(--on-field-2, oklch(0.86 0.035 250)); margin-top: 0.3rem; } .ds-fig { font-size: 2.2rem; font-weight: 700; font-stretch: 96%; letter-spacing: -0.02em; line-height: 1; color: var(--field-pass, oklch(0.87 0.14 150)); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; } .ds-fig span { font-weight: 400; color: var(--on-field-2, oklch(0.86 0.035 250)); } .ds-schedule a { color: var(--field-link, oklch(0.88 0.07 230)); font-weight: 600; text-underline-offset: 0.18em; } .ds-schedule a:focus-visible { outline: 2px solid var(--on-field, #f5f7fa); outline-offset: 3px; }"
     },
     {
       "name": "Title Block Footer",
@@ -1239,7 +1119,7 @@
   ],
   "narrative": {
     "northStar": "The Service Manual Sheet",
-    "overview": "Crane is drawn the way an engine is documented in a service manual. The site is a set of drawing sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), and every surface is a part a draughtsman would recognise: an exploded axonometric of the engine, numbered callout balloons on leader lines, a parts list keyed to them, a detail-view frame, schedule tables with hairlines, and a title block for a footer. The top plate of the drawing, Pixels, is an empty dashed outline: \"minus the pixels\" made literal, and the reason dashed grey means absence everywhere in the system.\n\nThe ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration: each engine subsystem keeps one hue across its plates, balloons and key, and four grounds (paper, a pale blue film behind drawings, a deep spec-blue field under the measurements, and an ink title block) do the large-scale colour work. Green and red are held back for pass and fail. Type is Archivo on its width axis (expanded for display, condensed for lettering), with Source Serif 4 for reading and Source Code Pro for commands.\n\nThe density is a working drawing's: generous margins around tight, ruled tables. Motion is one authored event, the assembly coming apart on arrival, plus a plate lifting along its leader line when its part is pointed at. The mark (three stacked isometric plates, the top one dashed) is a **proposal awaiting the user's approval**; PRODUCT.md forbids treating any mark as settled until then.",
+    "overview": "Crane is drawn the way an engine is documented in a service manual. The site is a set of drawing sheets (Sheet 1 of 2, the general arrangement; Sheet 2 of 2, the assembly instructions), and every surface is a part a draughtsman would recognise: an exploded axonometric of the engine, numbered callout balloons on leader lines, a parts list keyed to them, a detail-view frame, schedule tables with hairlines, and a title block for a footer. The top plate of the drawing, Pixels, is an empty dashed outline: \"minus the pixels\" made literal, and the reason dashed grey means absence everywhere in the system.\n\nThe ground is cool drafting white, the same paper as Crane's results site, so a visitor crossing between the two feels one project. Linework is black ink at 1 to 1.5px. Colour is a key, not a decoration: each engine subsystem keeps one hue across its plates, balloons and key, and that key is where the page's colour lives. Every section sits on the same paper; only the footer's title block is ink. Green and red are held back for pass and fail. Type is Archivo on its width axis (expanded for display, condensed for lettering), with Source Serif 4 for reading and Source Code Pro for commands.\n\nThe density is a working drawing's: generous margins around tight, ruled tables. Motion is one authored event, the assembly coming apart on arrival, plus a plate lifting along its leader line when its part is pointed at. The mark (three stacked isometric plates, the top one dashed) is a **proposal awaiting the user's approval**; PRODUCT.md forbids treating any mark as settled until then.",
     "keyCharacteristics": [
       "Exploded axonometric of nine plates, numbered 1 to 9, the top plate dashed and empty.",
       "Colour-keyed assembly: protocols magenta-violet, runtime amber, network and storage teal, document blue, engine slate.",
@@ -1260,8 +1140,8 @@
         "section": "colors"
       },
       {
-        "name": "The Four Grounds Rule",
-        "body": "A section sits on paper, film, the measurement field or the title ink, and nothing else. A coloured ground re-binds the ink tokens rather than restyling its children.",
+        "name": "The One Paper Rule",
+        "body": "Every section sits on paper; the footer title block alone is ink, and it re-binds the ink tokens rather than restyling its children. Colour lives in the subsystem key, the selected path and the step balloons, never in section grounds (the user, 2026-12-03: \"too much color\").",
         "section": "colors"
       },
       {
@@ -1296,7 +1176,7 @@
       }
     ],
     "dos": [
-      "**Do** put every new surface on one of the four grounds (paper, film, field, title ink) and re-bind ink tokens for a coloured ground instead of restyling its children.",
+      "**Do** put every new surface on paper; keep colour to the subsystem key and the few blue actions, and never tint a whole section.",
       "**Do** key anything about a subsystem to its hue family (`proto`, `run`, `net`, `doc`, `eng`) across plate, balloon, key and active tint.",
       "**Do** draw absence as a dashed absence-grey outline, and say in words what is absent.",
       "**Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames and title blocks.",
