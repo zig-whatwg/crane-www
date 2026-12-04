@@ -102,6 +102,10 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 All Crane consulting goes through DockYard (https://dockyard.com) (the user, 2026-12-04). The site carries a note along
 the lines of "Want to integrate Crane into your product? Reach out to DockYard for all Crane consulting services" -
 wording may be refined, the routing may not. No other service providers, partners or customers are named.
+Wording in use (made more approachable at the user's request, 2026-12-04): "Building Crane into your product?
+DockYard handles all Crane consulting. Whether you're embedding Crane in your stack, wiring it into an AI agent, or
+planning around what lands in 0.1 and 0.2, they'll help you scope it and get it running." CTA: "Talk to DockYard about
+your project →"; footer: "Crane consulting: DockYard →".
 
 ## Media
 
