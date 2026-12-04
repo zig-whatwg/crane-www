@@ -242,7 +242,7 @@ strong { font-weight: 650; }
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border-bottom: 1px solid var(--ink);
 }
-.assembly-text { padding: clamp(1.5rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3rem) 0 var(--gutter); border-right: 1px solid var(--rule); }
+.assembly-text { padding: clamp(1.5rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3rem) 1rem var(--gutter); border-right: 1px solid var(--rule); }
 .drawing {
   margin: 0;
   position: sticky; top: var(--header-h);
