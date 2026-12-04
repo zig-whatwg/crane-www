@@ -402,7 +402,7 @@ Two ruled columns (0.1, then 0.2): a Figure-size version number and a title, the
 The latest episode takes the wide column with a 16:9 cover, a visible Play mark and inline playback; three earlier episodes list beside it (2fr cover, 3fr text, ruled). Covers are lazy 480w and 960w WebP with provenance sidecars. Nothing loads from YouTube until Play is pressed; a "Watch on YouTube" link stays for blocked embeds.
 
 ### Overview video slot
-A 16:9 raised frame with a hairline border. Until it carries an id the slot shows the mark in line weight, "An overview of Crane" and an "In production" label with a dashed border. Setting `data-youtube="<11-character id>"` on the figure turns the slot into the same facade as the episodes (thumbnail, Play, inline `youtube-nocookie` embed).
+A 16:9 raised frame with a hairline border holding the "Crane Intro" cover (self-hosted `assets/video/intro.webp`), a "Play the intro" mark, and a caption with "Watch on YouTube". A click swaps in the privacy-enhanced embed with autoplay; nothing loads from YouTube before that.
 
 ### DockYard box
 A raised-2 box with a hairline frame, a title, two sentences and an arrow link: "All Crane consulting goes through DockYard." It appears at the end of the Zig/C panel, in the closing band and, as one line, in the footer. It is the only route to consulting.
@@ -438,5 +438,5 @@ Hairline-topped columns on paper: the about column (wordmark, one paragraph, Doc
 - **Drawings** (`tools/drawings.py`): writes the exploded view and the small figures between `<!--NAME:start-->` and `<!--NAME:end-->` markers, then stamps `site.css?v=` and `site.js?v=` with a hash of both files. Rerun after any CSS or JS edit.
 - **Deploy**: `.github/workflows/pages.yml` publishes on every push to `main` through an allow-list (`index.html`, `get-started/`, `404.html`, `assets/`, `favicon*`, `apple-touch-icon.png`, `icon-*.png`, `robots.txt`, `sitemap.xml`) and fails when a page refers to a local file that did not publish; `.impeccable/`, `PRODUCT.md`, `DESIGN.md`, `tools/` and `README.md` never ship.
 - **URLs** are relative everywhere (the site is a project page under `/crane-www/`); the only absolute URLs are the canonical and social-card addresses, `robots.txt` and `sitemap.xml`.
-- **Overview video**: the figure `#overview` carries `data-youtube=""`; filling in an 11-character id turns the placeholder into a play-in-place facade.
+- **Overview video**: `#overview` is a static click-to-play cover (`a.media[data-play="QjbuYSkM1QU"]`), the same facade as the Weekly episodes; to change the video, replace the id, the cover images and the caption link.
 - **Live additions in the browser** (`assets/site.js`): the GitHub star count shows only when the GitHub API answers. The site never names a nightly tag or date (the user, 2026-12-04); it links the Releases page.

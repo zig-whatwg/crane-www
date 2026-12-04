@@ -147,19 +147,6 @@
   }
   doc.querySelectorAll("a[data-play]").forEach(playInPlace);
 
-  // The overview video: once the figure carries a YouTube id, its slot becomes a facade like the episodes'.
-  doc.querySelectorAll(".video[data-youtube]").forEach(function (fig) {
-    var id = (fig.dataset.youtube || "").trim();
-    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-    var a = doc.createElement("a");
-    a.className = "media";
-    a.href = "https://www.youtube.com/watch?v=" + id;
-    a.dataset.play = id;
-    a.setAttribute("aria-label", "Play the overview of Crane");
-    a.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"><span class="pi"><svg aria-hidden="true"><use href="#i-play"/></svg></span>Play</span>';
-    fig.querySelector(".slot").replaceWith(a);
-    playInPlace(a);
-  });
 
   // Live GitHub facts: the newest nightly tag and the star count. The static values stay on any failure.
   function cached(key, url, ttl, done) {
