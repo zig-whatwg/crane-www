@@ -113,6 +113,8 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   CDP, Zig/C) full width, a proof strip (WPT, frameworks, MCP parity, memory vs time), spec beside code,
   parts grid, roadmap 0.1 -> 0.2, Crane Weekly (inline) with the overview video, a closing install band;
   the bill of materials and revision table move to Get started. Research: .impeccable/research/oss-sites.md.
+- Dark ground (the user, 2026-12-04: "I don't like the lighter themes"): the redesign is set on a dark
+  ground, with restrained colour and none of the neon/glow dev-tool look ruled out on 2026-12-03.
 
 ## Evidence on Hand
 
