@@ -354,9 +354,9 @@ strong { font-weight: 650; }
 
 /* The exploded view (SVG). */
 .exploded .axis { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 14 4 2 4; fill: none; }
-.exploded .plate .top { fill: var(--c-tint, var(--paper)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.exploded .plate .left { fill: var(--c-shade, var(--face-left)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.exploded .plate .right { fill: var(--c-mid, var(--face-right)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.exploded .plate .top { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.exploded .plate .left { fill: var(--face-left); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.exploded .plate .right { fill: var(--face-right); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
 .exploded .plate .left-h { fill: url(#hatch); stroke: none; pointer-events: none; }
 .exploded .plate .lead { stroke: var(--ink); stroke-width: 1; fill: none; }
 .exploded .plate .dot { fill: var(--ink); }
@@ -369,11 +369,12 @@ strong { font-weight: 650; }
 .exploded .plate.absent .bal { fill: var(--paper); stroke: var(--absent); stroke-dasharray: 4 3; }
 .exploded .plate.absent .name { fill: var(--ink-2); }
 .exploded .hatch-line { stroke: var(--ink); stroke-width: 0.7; opacity: 0.4; }
-.exploded .g-eng .hatch-line { stroke: var(--paper); }
 .exploded .plate { cursor: pointer; transition: translate 360ms var(--ease-out); }
 .exploded .plate .top, .exploded .plate .bal, .exploded .plate .lead { transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
 .exploded .plate.is-active { translate: 0 -14px; }
-.exploded .plate.is-active .top { fill: var(--c-mid, none); stroke-width: 2.2; }
+.exploded .plate.is-active .top { fill: var(--c-tint, none); stroke-width: 2.2; }
+.exploded .plate.is-active .right { fill: var(--c-mid, var(--face-right)); }
+.exploded .plate.is-active .left { fill: var(--c-shade, var(--face-left)); }
 .exploded .plate.is-active .left, .exploded .plate.is-active .right { stroke-width: 2.2; }
 .exploded .plate.is-active .bal { stroke: var(--ink); stroke-width: 2.5; }
 .exploded .plate.is-active .lead { stroke-width: 2; }
