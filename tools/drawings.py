@@ -235,8 +235,8 @@ def fig_run():
         port = poly([I(u, v0, 40), I(u, v0 + 22, 40), I(u, v0 + 22, 20), I(u, v0, 20)])
         parts.append(f'<path class="port" d="{port}"/>')
         x, y = I(u, v0 + 11, 30)
-        ty = 150 + k * 46
-        parts.append(leader(x, y, 330, ty) + label(338, ty + 5, txt, sub))
+        ty = 140 + k * 58
+        parts.append(leader(x, y, 330, ty) + f'<text class="name" x="338" y="{f(ty + 5)}">{txt}</text><text class="sub" x="338" y="{f(ty + 26)}">{sub}</text>')
     parts.append(caption_under(I, 110, 80, 0, "crane", "one process"))
     return figure("fig22", 560, 300, "The crane daemon as a block with two ports: CDP on 127.0.0.1:9222 and MCP on 127.0.0.1:9223/mcp.", "".join(parts))
 
@@ -265,7 +265,7 @@ def fig_connect():
             parts.append(caption_under(I, 70, 50, 0, left))
             parts.append(caption_under(I, 260, 10, 0, "crane"))
             mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            parts.append(f'<text class="sub via" x="{f(mx)}" y="{f(my-12)}" text-anchor="middle">{via}</text>')
+            parts.append(f'<text class="sub via" x="{f(mx)}" y="{f(my-30)}" text-anchor="middle">{via}</text>')
         parts.append('</g>')
     return figure("fig23", 560, 510, "Three ways in: A, Playwright over CDP to crane; B, an AI agent to crane over MCP; C, your program with libcrane linked inside it.", "".join(parts))
 

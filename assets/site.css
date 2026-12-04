@@ -308,7 +308,7 @@ strong { font-weight: 650; }
   margin: 0;
 }
 .cmd + .cmd { margin-top: 0.5rem; }
-.cmd pre { margin: 0; padding: 0.7rem 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
+.cmd pre { margin: 0; padding: 0.7rem 0.85rem; white-space: pre; overflow-x: auto; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
 .cmd .c { color: var(--ink-2); }
 .cmd .k { color: var(--blue-ink); }
 .copy {
@@ -499,7 +499,7 @@ strong { font-weight: 650; }
 .callout-step h3 .balloon-sm { margin-right: 0.45rem; vertical-align: 0.1em; background: var(--c, transparent); border-color: var(--c, currentColor); color: var(--c-on, inherit); }
 .callout-step p, .callout-step ul { max-width: var(--measure); }
 .callout-step > div > p:first-of-type { margin-top: 0.8rem; }
-.callout-step .cmd { margin: 0.9rem 0 1.1rem; }
+.callout-step .cmd { margin: 0.9rem 0 1.1rem; clear: right; }
 .callout-step ul { padding-left: 1.2rem; }
 .callout-step li { margin-bottom: 0.35rem; }
 
@@ -682,9 +682,9 @@ main > .zones:last-child { border-bottom: 0; border-top: 1px solid var(--ink); }
 .fig .bal.keyed { fill: var(--c); stroke: var(--c); }
 .fig .bal-n { font-family: var(--sans); font-weight: 700; font-size: 13px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .fig .bal.keyed + .bal-n { fill: var(--c-on); }
-.fig .name { font-family: var(--sans); font-stretch: 82%; font-weight: 650; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink); }
-.fig .sub { font-family: var(--sans); font-stretch: 92%; font-size: 16px; fill: var(--ink-2); }
-.fig .path { font-family: var(--mono); font-size: 16px; fill: var(--ink); }
+.fig .name { font-family: var(--sans); font-stretch: 82%; font-weight: 650; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink); }
+.fig .sub { font-family: var(--sans); font-stretch: 92%; font-size: 19px; fill: var(--ink-2); }
+.fig .path { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
 .fig .bal-n { font-size: 15px !important; }
 .fig .absent { fill: none; stroke: var(--absent); stroke-width: 2; stroke-dasharray: 8 6; stroke-linejoin: round; }
 .fig .dim { fill: none; stroke: var(--ink); stroke-width: 1.1; }
