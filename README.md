@@ -1,0 +1,81 @@
+# crane-www
+
+The website of [Crane](https://github.com/zig-whatwg/crane), a headless web platform engine written in Zig: "the
+browser, minus the pixels". It is published at <https://zig-whatwg.github.io/crane-www/>.
+
+Two pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
+Node toolchain:
+
+| Path | What it is |
+| :--- | :--- |
+| `index.html` | The home page: what Crane is, the one-line install, four ways to use it, the published figures, the spec beside the code, the parts, the roadmap, Crane Weekly |
+| `get-started/index.html` | Install, run, MCP, CDP, Zig and C, the limits, building from source, reporting a bug |
+| `404.html` | Served by GitHub Pages for any missing path |
+| `assets/site.css`, `assets/site.js` | The one stylesheet and the one script; every page reads without the script |
+| `assets/fonts/` | Archivo, Source Serif 4 and Source Code Pro, self-hosted (SIL OFL 1.1) |
+| `assets/weekly/` | Crane Weekly covers (960w and 480w WebP), each with a `.json` sidecar saying where it came from |
+| `tools/facts.py` | Writes the published figures into the pages |
+| `tools/drawings.py` | Draws the technical figures into the pages and stamps the asset version |
+
+Every URL in the pages is relative, so the site works under any path (it is a project site, under `/crane-www/`).
+The only absolute URLs are the canonical and social-card addresses in each page's `<head>`, `robots.txt` and
+`sitemap.xml`; change them together if the site moves to its own domain.
+
+## Preview
+
+```bash
+python3 -m http.server 8765
+```
+
+then open <http://127.0.0.1:8765/>. Add `?still` to a URL to stop the one animation (for screenshots).
+
+## The figures: `tools/facts.py`
+
+No figure is typed into a page by hand. Each one sits between markers, `<!--fact:NAME-->...<!--/fact:NAME-->`, once
+per page, and `tools/facts.py` rewrites them from their sources with the date of the run they come from:
+
+| Fact | Source |
+| :--- | :--- |
+| `wpt`, `renderer` | The WPT results page: subtests, files, the 0.1 gate and its revision history, the needs-renderer exemptions |
+| `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
+| `perf` | The performance page: memory and time beside each browser, its round and date |
+| `read` | The date the figures were copied (written only when all three above were fetched) |
+| `nightly`, `nightlies` | GitHub releases: the newest nightly tag, and the ones still kept |
+| `m01`, `m02` | GitHub milestones 0.1 and 0.2: counts, and the open issues grouped by label (0.2: a selection) |
+
+```bash
+python3 tools/facts.py            # fetch and rewrite
+python3 tools/facts.py --dry-run  # fetch and print the diff; write nothing
+python3 -m unittest tools/test_facts.py
+```
+
+It never invents a value: when a source cannot be fetched or does not say what the script expects, that region
+keeps what it had, the script names it, and it exits 1. Python 3 standard library only. Set `GITHUB_TOKEN` (or
+`GH_TOKEN`) to lift the GitHub API's limit of 60 requests an hour. Run it before every deploy and commit the result.
+
+In the browser, `assets/site.js` replaces the nightly tag with a newer one and shows the GitHub star count when the
+GitHub API answers; when it does not, the page keeps what `tools/facts.py` wrote and the count stays hidden.
+
+## The drawings: `tools/drawings.py`
+
+```bash
+python3 tools/drawings.py
+```
+
+Draws the exploded view of Crane's parts (home), the daemon with its two ports (home and Get started) and the
+nightly archive (Get started) between `<!--NAME:start-->` and `<!--NAME:end-->` markers, then stamps
+`site.css?v=` and `site.js?v=` in every page with a hash of the two files. Run it after editing either file.
+
+## Deploy
+
+`.github/workflows/pages.yml` publishes on every push to `main`. It copies an allow-list into `_site`:
+`index.html`, `get-started/`, `404.html`, `assets/`, `favicon*`, `apple-touch-icon.png`, `icon-*.png`, `robots.txt`
+and `sitemap.xml`, fails if a page refers to a local file that was not copied, and deploys it with
+`actions/upload-pages-artifact` and `actions/deploy-pages`. Everything else in the repository (`.impeccable/`,
+`PRODUCT.md`, `DESIGN.md`, `tools/`, this README) is never published. In the repository's settings, Pages must use
+"GitHub Actions" as its source.
+
+## Licence
+
+MIT, as Crane: see [LICENSE](LICENSE). The fonts are under the SIL Open Font License 1.1
+([assets/fonts/LICENSE.txt](assets/fonts/LICENSE.txt)).

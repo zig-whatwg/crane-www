@@ -1,0 +1,55 @@
+# Publishes the site to GitHub Pages. Only the allow-list below is copied into the artifact: working files
+# (.impeccable/, PRODUCT.md, DESIGN.md, tools/, README.md) never publish.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the allow-list into _site
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp -R index.html get-started 404.html assets robots.txt sitemap.xml apple-touch-icon.png _site/
+          cp favicon* icon-*.png _site/
+          # Fail when a page refers to a local file that did not make it into the artifact.
+          missing=0
+          for page in _site/index.html _site/get-started/index.html _site/404.html; do
+            dir=$(dirname "$page")
+            for ref in $(grep -oE '(href|src)="[^"]*"' "$page" | sed -E 's/^(href|src)="//; s/"$//; s/[?#].*$//' | sort -u); do
+              case "$ref" in ""|/*|*:*) continue ;; esac
+              base=$dir; [ "$page" = _site/404.html ] && base=_site
+              target="$base/$ref"; [ -d "$target" ] && target="$target/index.html"
+              [ -e "$target" ] || { echo "missing: $ref (from $page)"; missing=1; }
+            done
+          done
+          exit $missing
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
