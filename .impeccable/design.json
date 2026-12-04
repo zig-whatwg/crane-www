@@ -955,7 +955,7 @@
       },
       "brand": {
         "displayName": "Wordmark",
-        "purpose": "CRANE beside the proposed mark in the masthead and title block."
+        "purpose": "CRANE beside the mark in the masthead and title block."
       },
       "lede": {
         "displayName": "Lede",
@@ -1043,7 +1043,7 @@
       "axis-dash": "14 4 2 4"
     },
     "mark": {
-      "status": "proposal",
+      "status": "approved",
       "description": "Three stacked isometric plates, the lower two filled, the top one dashed. Awaiting the user's approval; do not treat as settled.",
       "files": [
         "assets/mark.svg",
@@ -1182,7 +1182,7 @@
       "**Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames and title blocks.",
       "**Do** set reading text in Source Serif 4 at 64ch and lettering in condensed Archivo caps at 0.78rem.",
       "**Do** keep every figure in tabular lining numerals, with its run and date beside it.",
-      "**Do** keep the mark flagged as a proposal until the user approves it."
+      "**Do** use the approved mark as drawn: three plates, the top one dashed, never filled."
     ],
     "donts": [
       "**Don't** use shadows, gradients or rounded cards; depth is drawn, and corners are square except the 2px hairline radius and the circular balloons.",

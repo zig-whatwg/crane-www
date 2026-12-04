@@ -321,13 +321,13 @@ Flat. There are no shadows and no gradients; depth is drawn. The exploded view b
 
 Square corners and hairlines. Frames, panels, tabs, tables, the detail view and the title block are all square, ruled in ink (1 to 1.5px) or in `rule`. The only rounding is a 2px hairline radius on command blocks, the copy button and the focus outline. Circles are reserved for callout balloons (part balloons 2.1rem, step balloons 3rem, inline balloons 1.35rem). Dashed strokes mean absence (7 5 on plates, 4 3 on balloons, 8 6 in the band drawing); a dashed `rule-strong` frame marks a note.
 
-The proposed mark is three stacked isometric plates, the lower two filled, the top one dashed, scaled to the wordmark in the masthead and title block, and as the favicon with its own light and dark colours. It remains a proposal until the user approves it.
+The mark (approved by the user, 2026-12-03) is three stacked isometric plates, the lower two filled, the top one dashed, scaled to the wordmark in the masthead and title block, and as the favicon with its own light and dark colours. 
 
 ## Components
 
 ### Navigation (the masthead)
 - **Character:** the top strip of a drawing's title block.
-- **Style:** paper ground, 1px ink bottom rule; the wordmark cell (proposed mark plus CRANE at 800, width 118%) is ruled off on the right; nav cells are ruled off on the left in `rule`.
+- **Style:** paper ground, 1px ink bottom rule; the wordmark cell (the mark plus CRANE at 800, width 118%) is ruled off on the right; nav cells are ruled off on the left in `rule`.
 - **States:** hover fills `paper-2`; the current page turns link blue with a 3px inset underline.
 - **Mobile:** the sheet number hides; nav cells tighten to 0.55rem padding.
 
@@ -374,7 +374,7 @@ Each step opens under a 1.5px ink rule with a 3rem document blue balloon beside 
 - **Do** build structure from ink and hairline rules, square corners and ruled tables: schedules, frames and title blocks.
 - **Do** set reading text in Source Serif 4 at 64ch and lettering in condensed Archivo caps at 0.78rem.
 - **Do** keep every figure in tabular lining numerals, with its run and date beside it.
-- **Do** keep the mark flagged as a proposal until the user approves it.
+- **Do** use the approved mark as drawn: three plates, the top one dashed, never filled.
 
 ### Don't:
 - **Don't** use shadows, gradients or rounded cards; depth is drawn, and corners are square except the 2px hairline radius and the circular balloons.

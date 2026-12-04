@@ -90,7 +90,7 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - Name: Crane. Tagline: "the browser, minus the pixels" (README: "A headless web platform engine written
   in Zig - the browser, minus the pixels").
 - Voice: plain, exact, evidential - sentences that name the spec, the run and the date; no hype.
-- No logo exists yet. Do not invent a mark silently; any mark proposed is flagged as a proposal.
+- Mark: three stacked isometric plates, the lower two filled, the top one dashed ("minus the pixels"), `assets/mark.svg` and `favicon.svg`. Approved by the user, 2026-12-03 ("the logo is fine").
 - The results site's "Living Standard" world (crane/tools/wpt_site/DESIGN.md) is the evidence site's
   identity. crane-www must not clash with it - a visitor crossing from one to the other should feel the
   same project (the user, 2026-12-03) - yet must not read as dry or spec-document-like either. Its
@@ -98,7 +98,6 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   crane-www shows results.
 - The user, 2026-12-03, named as wrong: a generic dev-tool look (dark + neon, gradients, terminal
   costume, "blazing fast"), overclaiming, clashing with the results site, and a dry spec-like page.
-- Mark: the user asked for a proposed mark (2026-12-03); it ships flagged as a proposal until approved.
 
 ## Evidence on Hand
 
