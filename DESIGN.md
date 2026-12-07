@@ -19,6 +19,13 @@ colors:
   face-left: "#23262b"
   face-right: "#1b1d21"
   str: "#d8d2c2"
+  syn-kw: "oklch(0.8 0.08 300)"
+  syn-str: "oklch(0.84 0.07 80)"
+  syn-num: "oklch(0.82 0.08 45)"
+  syn-fn: "oklch(0.86 0.06 235)"
+  syn-key: "oklch(0.83 0.06 195)"
+  syn-fl: "oklch(0.8 0.05 255)"
+  syn-var: "oklch(0.84 0.07 80)"
   proto: "oklch(0.74 0.14 335)"
   proto-tint: "oklch(0.34 0.07 335)"
   proto-mid: "oklch(0.42 0.09 335)"
@@ -431,6 +438,14 @@ Hairline-topped columns on paper: the about column (wordmark, one paragraph, Doc
 - **Don't** pull consulting anywhere but DockYard, or put a number on the page that is not dated.
 - **Don't** reintroduce the retired light sheet: framed sheet, zone rails, column strip, title block, revision table or a bill of materials on the home page.
 - **Don't** make plates tab stops, or put the only route to information in hover.
+
+## Syntax highlighting
+
+Code blocks are highlighted at build time by `tools/highlight.py` (shell, JavaScript, JSON, TOML, Zig): commands and
+function calls in `syn-fn`, keywords in `syn-kw`, strings in `syn-str`, numbers in `syn-num`, keys and assignments in
+`syn-key`, flags in `syn-fl`, variables in `syn-var` (italic), operators in ink-2, comments in ink-2 italic. Every
+token colour is low-chroma, never the pass green, and reads at 7:1 or more on the code ground. The `$ ` prompt and the
+`.ln` / `.ln.c` line structure stay; Copy copies the plain command from `data-copy`.
 
 ## Workflows
 

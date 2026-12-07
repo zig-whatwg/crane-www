@@ -16,6 +16,7 @@ Node toolchain:
 | `assets/weekly/` | Crane Weekly covers (960w and 480w WebP), each with a `.json` sidecar saying where it came from |
 | `tools/facts.py` | Writes the published figures into the pages |
 | `tools/drawings.py` | Draws the technical figures into the pages and stamps the asset version |
+| `tools/highlight.py` | Syntax-highlights every code block (shell, JS, JSON, TOML, Zig) at build time; `--check` verifies |
 
 Every URL in the pages is relative, so the site works under any path (it is a project site, under `/crane-www/`).
 The only absolute URLs are the canonical and social-card addresses in each page's `<head>`, `robots.txt` and
@@ -53,6 +54,11 @@ keeps what it had, the script names it, and it exits 1. Python 3 standard librar
 The site never names a nightly tag or date (nightlies change every night; the user, 2026-12-04): it links the Releases
 page instead. In the browser, `assets/site.js` shows the GitHub star count when the GitHub API answers; when it does
 not, the count stays hidden.
+
+## Syntax highlighting: `tools/highlight.py`
+
+Run `python3 tools/highlight.py` after editing any code block (the language comes from `data-lang` on the `<pre>`, set
+from the box label the first time), then `python3 tools/drawings.py` to restamp the asset version.
 
 ## The drawings: `tools/drawings.py`
 

@@ -31,6 +31,14 @@
   --face-left: #23262b;
   --face-right: #1b1d21;
   --str: #d8d2c2;
+  /* Syntax colours: low-chroma, never the pass green; every pair at least 7:1 on the code ground. */
+  --syn-kw: oklch(0.8 0.08 300);
+  --syn-str: oklch(0.84 0.07 80);
+  --syn-num: oklch(0.82 0.08 45);
+  --syn-fn: oklch(0.86 0.06 235);
+  --syn-key: oklch(0.83 0.06 195);
+  --syn-fl: oklch(0.8 0.05 255);
+  --syn-var: oklch(0.84 0.07 80);
   --scrim: color-mix(in srgb, var(--paper) 88%, transparent);
 
   /* Part groups: the hue sits on balloons, the key and the lifted plate only; tints are dark (L 0.34). */
@@ -689,3 +697,14 @@ footer .about .btn { color: var(--ink); }
 .video .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .video figcaption a { font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .video-frame .media { border: 0; }
+
+/* Syntax highlighting, written into the pages by tools/highlight.py. */
+.t-kw { color: var(--syn-kw); }
+.t-str { color: var(--syn-str); }
+.t-num { color: var(--syn-num); }
+.t-fn { color: var(--syn-fn); }
+.t-key { color: var(--syn-key); }
+.t-fl { color: var(--syn-fl); }
+.t-var { color: var(--syn-var); font-style: italic; }
+.t-op { color: var(--ink-2); }
+.t-cm { color: var(--ink-2); font-style: italic; }

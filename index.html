@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=727ad1c2">
+<link rel="stylesheet" href="assets/site.css?v=7cc4017d">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=727ad1c2" defer></script>
+<script src="assets/site.js?v=7cc4017d" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,7 +103,7 @@
         <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
         <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
       </div>
-      <pre><code><span class="ln"><span class="nw">curl -fsSL</span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw">| bash</span></span><span class="ln">crane-nightly --version</span><span class="ln c"># prints the nightly's date and commit</span></code></pre>
+      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span><span class="ln c"># prints the nightly's date and commit</span></code></pre>
     </div>
     <p class="status"><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases">Nightly builds of <code>main</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> · pre-0.1</span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
     <p class="status">
@@ -147,7 +147,7 @@
         <div class="panel-code">
           <div class="code">
             <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div>
-            <pre><code><span class="ln">crane-nightly https://example.com</span><span class="ln c"># no URL: about:blank</span></code></pre>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">crane-nightly</span> https://example.com</span><span class="ln c"># no URL: about:blank</span></code></pre>
           </div>
           <figure class="transcript compact">
             <div class="box-head"><span class="what">What it prints</span></div>
@@ -168,7 +168,7 @@
         <div class="panel-code">
           <div class="code">
             <div class="box-head"><span class="what">Claude Code</span><button class="copy" type="button" data-what="the Claude Code command" data-copy="claude mcp add crane -- crane-nightly --mcp"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Claude Code command</span></button></div>
-            <pre><code><span class="ln">claude mcp add crane -- crane-nightly --mcp</span></code></pre>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">claude</span> mcp add crane -- crane-nightly <span class="t-fl">--mcp</span></span></code></pre>
           </div>
           <p class="after">Then ask your agent to open a page.</p>
         </div>
@@ -186,8 +186,8 @@
         <div class="panel-code">
           <div class="code">
             <div class="box-head"><span class="what">Playwright · playwright-core</span><button class="copy" type="button" data-what="the Playwright lines" data-copy='import { chromium } from "playwright-core";&#10;const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Playwright lines</span></button></div>
-<pre><code><span class="kw">import</span> { chromium } <span class="kw">from</span> <span class="str">"playwright-core"</span>;
-<span class="kw">const</span> browser = <span class="kw">await</span> chromium.connectOverCDP(<span class="str">"http://127.0.0.1:9222"</span>);</code></pre>
+<pre data-lang="js"><code><span class="t-kw">import</span> { chromium } <span class="t-kw">from</span> <span class="t-str">"playwright-core"</span>;
+<span class="t-kw">const</span> browser = <span class="t-kw">await</span> chromium.<span class="t-fn">connectOverCDP</span>(<span class="t-str">"http://127.0.0.1:9222"</span>);</code></pre>
           </div>
         </div>
       </section>
@@ -205,19 +205,19 @@
         <div class="panel-code">
           <div class="code">
             <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/zig-whatwg/crane#main"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
-            <pre><code><span class="ln">zig fetch --save <span class="nw">git+https://github.com</span><wbr><span class="nw">/zig-whatwg/crane#main</span></span></code></pre>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/zig-whatwg/crane#main</span></span></code></pre>
           </div>
           <div class="code">
             <div class="box-head"><span class="what">main.zig · excerpt</span><button class="copy" type="button" data-what="the Zig excerpt" data-copy='const crane = @import("crane");&#10;&#10;var rt = try crane.initRuntime(.{ .snapshot_path = "" });&#10;defer rt.deinit();&#10;var browser = try crane.Browser.create(allocator, .{});&#10;defer browser.deinit();&#10;try browser.navigate("data:text/html,&lt;title&gt;Hello&lt;/title&gt;");&#10;var result = try browser.eval("\"ran \" + (6 * 7)");&#10;defer result.deinit();'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Zig excerpt</span></button></div>
-<pre><code><span class="kw">const</span> crane = @import(<span class="str">"crane"</span>);
+<pre data-lang="zig"><code><span class="t-kw">const</span> crane = <span class="t-fn">@import</span>(<span class="t-str">"crane"</span>);
 
-<span class="kw">var</span> rt = <span class="kw">try</span> crane.initRuntime(.{ .snapshot_path = <span class="str">""</span> });
-<span class="kw">defer</span> rt.deinit();
-<span class="kw">var</span> browser = <span class="kw">try</span> crane.Browser.create(allocator, .{});
-<span class="kw">defer</span> browser.deinit();
-<span class="kw">try</span> browser.navigate(<span class="str">"data:text/html,&lt;title&gt;Hello&lt;/title&gt;"</span>);
-<span class="kw">var</span> result = <span class="kw">try</span> browser.eval(<span class="str">"\"ran \" + (6 * 7)"</span>);
-<span class="kw">defer</span> result.deinit();</code></pre>
+<span class="t-kw">var</span> rt = <span class="t-kw">try</span> crane.<span class="t-fn">initRuntime</span>(.{ .<span class="t-key">snapshot_path</span> = <span class="t-str">""</span> });
+<span class="t-kw">defer</span> rt.<span class="t-fn">deinit</span>();
+<span class="t-kw">var</span> browser = <span class="t-kw">try</span> crane.Browser.<span class="t-fn">create</span>(allocator, .{});
+<span class="t-kw">defer</span> browser.<span class="t-fn">deinit</span>();
+<span class="t-kw">try</span> browser.<span class="t-fn">navigate</span>(<span class="t-str">"data:text/html,&lt;title&gt;Hello&lt;/title&gt;"</span>);
+<span class="t-kw">var</span> result = <span class="t-kw">try</span> browser.<span class="t-fn">eval</span>(<span class="t-str">"\"ran \" + (6 * 7)"</span>);
+<span class="t-kw">defer</span> result.<span class="t-fn">deinit</span>();</code></pre>
           </div>
         </div>
       </section>
@@ -295,27 +295,27 @@
 
         <div class="step first">
           <div class="s-spec"><span class="n">1.</span><span>Ensure pre-insert validity given <var>node</var>, <var>parent</var>, <var>child</var>, and « ».</span></div>
-          <pre class="s-src"><code><span class="cm">// Step 1: Ensure pre-insertion validity</span>
-<span class="kw">try</span> ensurePreInsertValidity(node, parent, child);</code></pre>
+          <pre class="s-src" data-lang="shell"><code><span class="t-fn">//</span> Step 1: Ensure pre-insertion validity
+<span class="t-fn">try</span> ensurePreInsertValidity(node, parent, child);</code></pre>
         </div>
         <div class="step">
           <div class="s-spec"><span class="n">2.</span><span>Let <var>referenceChild</var> be <var>child</var>.</span></div>
-          <pre class="s-src"><code><span class="cm">// Step 2: Let referenceChild be child</span></code></pre>
+          <pre class="s-src" data-lang="shell"><code><span class="t-fn">//</span> Step 2: Let referenceChild be child</code></pre>
         </div>
         <div class="step">
           <div class="s-spec"><span class="n">3.</span><span>If <var>referenceChild</var> is <var>node</var>, then set <var>referenceChild</var> to <var>node</var>'s next sibling.</span></div>
-          <pre class="s-src"><code><span class="cm">// Step 3: If referenceChild is node, set to node's next sibling</span>
-<span class="kw">const</span> referenceChild = <span class="kw">if</span> (child != <span class="kw">null</span> <span class="kw">and</span> child.? == node) node.next_sibling <span class="kw">else</span> child;</code></pre>
+          <pre class="s-src" data-lang="shell"><code><span class="t-fn">//</span> Step 3: If referenceChild is node, set to node's next sibling
+<span class="t-fn">const</span> referenceChild = if (child != null and child.? == node) node.next_sibling else child;</code></pre>
         </div>
         <div class="step">
           <div class="s-spec"><span class="n">4.</span><span>Insert <var>node</var> into <var>parent</var> before <var>referenceChild</var>.</span></div>
-          <pre class="s-src"><code><span class="cm">// Step 4: Insert node into parent before referenceChild</span>
-<span class="kw">try</span> insert(node, parent, referenceChild, <span class="kw">false</span>);</code></pre>
+          <pre class="s-src" data-lang="shell"><code><span class="t-fn">//</span> Step 4: Insert node into parent before referenceChild
+<span class="t-fn">try</span> insert(node, parent, referenceChild, false);</code></pre>
         </div>
         <div class="step">
           <div class="s-spec"><span class="n">5.</span><span>Return <var>node</var>.</span></div>
-          <pre class="s-src"><code><span class="cm">// Step 5: Return node</span>
-<span class="kw">return</span> node;</code></pre>
+          <pre class="s-src" data-lang="shell"><code><span class="t-fn">//</span> Step 5: Return node
+<span class="t-fn">return</span> node;</code></pre>
         </div>
       </div>
       <div class="spec-foot">
@@ -553,7 +553,7 @@
         <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
         <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
       </div>
-      <pre><code><span class="ln"><span class="nw">curl -fsSL</span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw">| bash</span></span><span class="ln">crane-nightly --version</span></code></pre>
+      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span></code></pre>
     </div>
     <p class="paths-row">
       <a class="ext" href="https://github.com/zig-whatwg/crane/blob/main/install">Read the installer<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>

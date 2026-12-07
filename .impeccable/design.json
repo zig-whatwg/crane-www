@@ -558,6 +558,41 @@
           "oklch(0.836 0.012 262.0)",
           "oklch(0.950 0.007 262.0)"
         ]
+      },
+      "syn-kw": {
+        "displayName": "Syntax Keyword",
+        "value": "oklch(0.8 0.08 300)",
+        "role": "code token"
+      },
+      "syn-str": {
+        "displayName": "Syntax String",
+        "value": "oklch(0.84 0.07 80)",
+        "role": "code token"
+      },
+      "syn-num": {
+        "displayName": "Syntax Number",
+        "value": "oklch(0.82 0.08 45)",
+        "role": "code token"
+      },
+      "syn-fn": {
+        "displayName": "Syntax Command / Function",
+        "value": "oklch(0.86 0.06 235)",
+        "role": "code token"
+      },
+      "syn-key": {
+        "displayName": "Syntax Key",
+        "value": "oklch(0.83 0.06 195)",
+        "role": "code token"
+      },
+      "syn-fl": {
+        "displayName": "Syntax Flag",
+        "value": "oklch(0.8 0.05 255)",
+        "role": "code token"
+      },
+      "syn-var": {
+        "displayName": "Syntax Variable",
+        "value": "oklch(0.84 0.07 80)",
+        "role": "code token"
       }
     },
     "typographyMeta": {
@@ -716,7 +751,8 @@
       "drawings": "python3 tools/drawings.py writes the exploded view and the small figures between <!--NAME:start--> and <!--NAME:end--> markers, then stamps ?v=<hash of site.css+site.js> on both. Rerun after any CSS or JS edit.",
       "deploy": ".github/workflows/pages.yml publishes on push to main through an allow-list (index.html, get-started/, 404.html, assets/, favicon*, apple-touch-icon.png, icon-*.png, robots.txt, sitemap.xml) and fails if a page refers to a local file that did not publish. .impeccable/, PRODUCT.md, DESIGN.md, tools/ and README.md never ship.",
       "urls": "Relative everywhere; only canonical, social-card, robots.txt and sitemap.xml addresses are absolute.",
-      "overview-video": "figure#overview holds a static click-to-play cover (a.media[data-play=\"QjbuYSkM1QU\"], self-hosted assets/video/intro.webp); a click swaps in the privacy-enhanced YouTube embed with autoplay; nothing loads from YouTube before that."
+      "overview-video": "figure#overview holds a static click-to-play cover (a.media[data-play=\"QjbuYSkM1QU\"], self-hosted assets/video/intro.webp); a click swaps in the privacy-enhanced YouTube embed with autoplay; nothing loads from YouTube before that.",
+      "highlight": "python3 tools/highlight.py writes syntax-token spans (.t-kw .t-str .t-num .t-fn .t-key .t-fl .t-var .t-op .t-cm) into every <pre data-lang> block of index.html and get-started/index.html; idempotent; --check exits 1 when a page would change."
     }
   },
   "components": [
