@@ -199,26 +199,10 @@ def caption_under(I, u, v, z, text, sub=None):
     return label(x, y + 22, text, sub, "middle")
 
 
-def fig_download():
-    I = iso(170, 300)
-    parts = [block(I, 0, 0, 130, 90, 34, "blk")]
-    items = ["bin/crane-nightly", "whatwg_snapshot.bin", "lib/libcrane.a", "include/crane.h"]
-    for k, name in enumerate(items):
-        z = 70 + k * 52
-        parts.append(block(I, 25, 20, 80, 50, 12, "blk part", z))
-    for k, name in enumerate(items):
-        z = 70 + k * 52
-        x, y = I(105, 45, z + 6)
-        parts.append(leader(x, y, 318, y) + balloon(331, y, k + 1) + f'<text class="path" x="350" y="{f(y + 5)}">{name}</text>')
-    x, y = I(130, 45, 17)
-    parts.append(leader(x, y, 318, y) + f'<text class="path" x="326" y="{f(y + 5)}">crane-&lt;tag&gt;-&lt;target&gt;.tar.gz</text>')
-    return figure("fig21", 600, 400, "A nightly archive drawn apart: bin/crane-nightly, the V8 startup snapshot, lib/libcrane.a and include/crane.h lifted out of the .tar.gz.", "".join(parts))
-
-
 
 FIGURES = {
     "index.html": {"fig1": fig1},
-    "get-started/index.html": {"fig21": fig_download},
+    "get-started/index.html": {},
 }
 STAMPED = list(FIGURES) + ["404.html"]
 

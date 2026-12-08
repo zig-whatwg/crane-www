@@ -54,8 +54,12 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 
 - Distribution: nightly pre-releases of `main` on GitHub Releases (`nightly-YYYY-MM-DD`, last three kept)
   until 0.1 is tagged; four targets (linux-x86_64, linux-arm64 with glibc 2.31+, macos-arm64,
-  macos-x86_64, macOS 13+). Each archive: `bin/crane`, the V8 snapshot, `lib/libcrane.a`,
-  `include/crane.h`, licences and `BUILD_INFO.txt`, checked with SHA256SUMS.
+  macos-x86_64, macOS 13+), checked with SHA256SUMS. Three archives per target (since 2026-12-08):
+  `crane-<tag>-<target>.tar.gz` (`bin/crane-nightly` with the startup snapshot compiled in - renamed from
+  whatwg_snapshot.bin to crane_snapshot.bin - licences, BUILD_INFO.txt); `crane-<tag>-<target>-symbols.tar.gz`
+  (optional debug info: .dSYM on macOS, .debug on Linux); and a separate `libcrane-<tag>` release with
+  `libcrane-<tag>-<target>.tar.gz` (self-contained `lib/libcrane.a`, `lib/crane-link.txt`, `lib/crane_snapshot.bin`,
+  `include/crane.h`; Crane issue #116 closed 2026-12-08).
 - Install (the user, 2026-12-04; README since 2026-12-03): one line, `curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash`, then `crane-nightly --version`. The installer picks the newest nightly for the machine, checks SHA256SUMS, unpacks into `~/.crane/nightly/<tag>/` and links `~/.local/bin/crane-nightly`; options after `bash -s --` (`--version`, `--bin-dir`, `--modify-path`, `--list`, `--rollback`, `--uninstall`). Nightlies install as `crane-nightly`, a release (none yet) as `crane`; they never share a name. Installation must be one of the first things a visitor sees (the user, 2026-12-04).
 - Use: `crane-nightly [url]` (a release: `crane [url]`) starts a daemon - CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223/mcp (or stdio with
   `--mcp`); Playwright `chromium.connectOverCDP`, Puppeteer `connect({browserURL})`, or crane as the
