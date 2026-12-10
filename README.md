@@ -60,6 +60,15 @@ not, the count stays hidden.
 Run `python3 tools/highlight.py` after editing any code block (the language comes from `data-lang` on the `<pre>`, set
 from the box label the first time), then `python3 tools/drawings.py` to restamp the asset version.
 
+## Adding a Crane Weekly episode
+
+1. Make the covers from the episode's `thumbnail.png`: `cwebp -q 82 -resize 960 540 thumbnail.png -o assets/weekly/epNN.webp`
+   and `cwebp -q 80 -resize 480 270 thumbnail.png -o assets/weekly/epNN-480.webp`, then record their origin with
+   `impeccable embed-prompt <file> --prompt "Origin: ..."` (the `.json` sidecars).
+2. In `index.html` `#weekly`: the new episode becomes the `ep-latest` article (video id, title, dates, one-line
+   summary); the previous latest moves to the top of the `.eps` list; the list keeps three, so drop the oldest.
+3. Run `python3 tools/drawings.py` and commit.
+
 ## The drawings: `tools/drawings.py`
 
 ```bash
